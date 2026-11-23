@@ -198,8 +198,11 @@ Administrator overrides belong in:
 /etc/denial/session.conf
 ```
 
-The launcher normally chooses the connected boot GPU. Split-GPU machines can
-keep display control on one device and rendering on another:
+The launcher normally chooses the connected boot GPU, and Denial renders on the
+GPU that drives the displays. On a machine with two GPUs, such as a laptop with
+a dedicated one, you can keep display control on one device and render on the
+other. Every frame then crosses between the GPUs and the dedicated GPU stays
+awake, so it usually costs more power than it saves:
 
 ```ini
 DENIAL_DRM_DEVICE=/dev/dri/card0
