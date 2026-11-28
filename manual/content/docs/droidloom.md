@@ -19,10 +19,29 @@ Startup is manual: launching an app does not start a stopped runtime.
 
 Droidloom does not use closed-source libraries. Its original code is
 [GPL-3.0-or-later](https://github.com/denialwm/droidloom/blob/main/LICENSE).
-No proprietary translation binaries are used. Google apps are not included.
-An APK you install keeps its own terms.
+No proprietary translation binaries are used. Google apps are a separate,
+optional package under Google's own terms. An APK you install keeps its own
+terms.
 
-Install the preview from the upstream guide:
+## Install
+
+On Arch Linux (x86_64) or Arch Linux ARM (aarch64), with Google apps:
+
+```console
+curl -fLO https://denialwm.github.io/droidloom/install.sh
+less install.sh
+sh install.sh --gapps
+droidloomctl start
+```
+
+Leave out `--gapps` for Droidloom without Google apps. Updates, Google apps
+included, come with `sudo pacman -Syu`. To add Google apps later, run
+`sudo pacman -S droidloom-gapps`: they turn on by themselves if Android has
+never started; otherwise they need fresh Android storage
+([how](https://github.com/denialwm/droidloom/blob/main/docs/INSTALL.md#google-apps)).
+On a phone, flash them with the system: [Install on a phone](../install-on-a-phone/#google-apps).
+
+The full guide, with first-time setup and APKs:
 [docs/INSTALL.md](https://github.com/denialwm/droidloom/blob/main/docs/INSTALL.md).
 
 Droidloom's text-input contract covers Android IME and Denial keyboard

@@ -579,9 +579,10 @@
               <h3 data-i18n="droidloomPage.try.install.title">Install the packages</h3>
               <p data-i18n-html="droidloomPage.try.install.copy">
                 Download and read the installer, then run it. It adds the
-                Droidloom pacman repository and installs the runtime and the
-                Android image. Updates arrive through your normal
-                <strong>pacman -Syu</strong>.
+                Droidloom pacman repository and installs Droidloom with Google
+                apps (Play Store and Play services); leave out
+                <strong>--gapps</strong> for Droidloom alone. Updates arrive
+                through your normal <strong>pacman -Syu</strong>.
               </p>
             </div>
             <div class="code-panel code-panel--compact">
@@ -596,7 +597,7 @@
                   <span class="copy-label" aria-live="polite" data-i18n="common.copy">Copy</span>
                 </button>
               </div>
-              <pre><code id="droidloom-install"><span class="code-line"><span class="syntax-command">curl</span> <span class="syntax-option">-fLO</span> <span class="syntax-url">https://denialwm.github.io/droidloom/install.sh</span></span><span class="code-line"><span class="syntax-command">less</span> <span class="syntax-package">install.sh</span></span><span class="code-line"><span class="syntax-command">sh</span> <span class="syntax-package">install.sh</span></span></code></pre>
+              <pre><code id="droidloom-install"><span class="code-line"><span class="syntax-command">curl</span> <span class="syntax-option">-fLO</span> <span class="syntax-url">https://denialwm.github.io/droidloom/install.sh</span></span><span class="code-line"><span class="syntax-command">less</span> <span class="syntax-package">install.sh</span></span><span class="code-line"><span class="syntax-command">sh</span> <span class="syntax-package">install.sh</span> <span class="syntax-option">--gapps</span></span></code></pre>
             </div>
           </li>
           <li class="install-step">

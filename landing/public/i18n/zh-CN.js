@@ -574,7 +574,7 @@ window.denialTranslations = {
         intro: "预构建软件包同时提供 x86_64 Arch Linux 和 ARM64 Arch Linux ARM 版本，见<a class=\"text-link\" href=\"https://github.com/denialwm/droidloom/releases/latest\">最新发布</a>。你需要一个 Wayland 会话以及约 20 GiB 的可用空间。AMD 和 Intel GPU 原生渲染；NVIDIA GPU 在 x86_64 上通过 <a class=\"text-link\" href=\"#nvidia\">GPU 转发</a>渲染。",
         install: {
           title: "安装软件包",
-          copy: "先下载并阅读安装脚本，然后运行它。脚本会添加 Droidloom 的 pacman 软件仓库，并安装运行时和 Android 镜像。之后通过常规的 <strong>pacman -Syu</strong> 获取更新。",
+          copy: "先下载并阅读安装脚本，然后运行它。脚本会添加 Droidloom 的 pacman 软件仓库，并安装带 Google 应用（Play 商店和 Play 服务）的 Droidloom；去掉 <strong>--gapps</strong> 即只安装 Droidloom。之后通过常规的 <strong>pacman -Syu</strong> 获取更新。",
           panel: "shell · 安装",
           copyLabel: "复制安装命令",
         },

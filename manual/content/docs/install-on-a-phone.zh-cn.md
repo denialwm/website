@@ -120,19 +120,26 @@ fastboot reboot
 
 ### Google 应用
 
-Droidloom 运行 Android 应用时不带 Google 应用。如需 Play 商店和 Play 服务，从
-[packages.denialwm.org/gapps/aarch64/](https://packages.denialwm.org/gapps/aarch64/)
-下载软件包，在写入系统之后、重启之前刷入：
+如需 Play 商店和 Play 服务，下载
+[denialwm.github.io/droidloom](https://denialwm.github.io/droidloom/) 上链接的
+aarch64 Google 应用软件包，在写入系统之后、重启之前刷入：
+
+```console
+sh flash.sh droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
+```
+
+或者手动刷入：
 
 ```console
 fastboot flash userdata userdata.img
-fastboot flash package droidloom-gapps-4.9.20260513-1-aarch64.pkg.tar.zst
+fastboot flash package droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
 fastboot reboot
 ```
 
-或者运行 `sh flash.sh droidloom-gapps-4.9.20260513-1-aarch64.pkg.tar.zst`。手机
-会在首次启动时安装它。Google 应用必须在 Android 第一次启动之前就位：它们无法
-加入已经存在的 Android 数据。
+手机会在首次启动时安装它，之后 `sudo pacman -Syu` 会随 Droidloom 一起更新它。
+Google 应用必须在 Android 第一次启动之前就位：它们无法加入已经存在的 Android
+数据。如果手机已经运行 Denial 但从未启动过 Android，`sudo pacman -S
+droidloom-gapps` 效果相同。
 
 ### SSH 密钥
 

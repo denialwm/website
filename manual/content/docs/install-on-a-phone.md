@@ -131,21 +131,27 @@ userdata.img`) and keeps `userdata`; `flash.sh` picks it by itself.
 
 ### Google apps
 
-Droidloom runs Android apps without Google apps. To have the Play Store and
-Play services, download the package from
-[packages.denialwm.org/gapps/aarch64/](https://packages.denialwm.org/gapps/aarch64/)
+For the Play Store and Play services, download the aarch64 Google apps
+package linked on [denialwm.github.io/droidloom](https://denialwm.github.io/droidloom/)
 and flash it after the system, before the reboot:
 
 ```console
+sh flash.sh droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
+```
+
+or by hand:
+
+```console
 fastboot flash userdata userdata.img
-fastboot flash package droidloom-gapps-4.9.20260513-1-aarch64.pkg.tar.zst
+fastboot flash package droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
 fastboot reboot
 ```
 
-or `sh flash.sh droidloom-gapps-4.9.20260513-1-aarch64.pkg.tar.zst`. The
-phone installs it as it first starts. Google apps have to be there before
-Android starts for the first time: they cannot join Android data that
-already exists.
+The phone installs it as it first starts, and `sudo pacman -Syu` keeps it up
+to date with Droidloom. Google apps have to be there before Android starts
+for the first time: they cannot join Android data that already exists. On a
+phone that already runs Denial but has never started Android,
+`sudo pacman -S droidloom-gapps` does the same.
 
 ### An SSH key
 
