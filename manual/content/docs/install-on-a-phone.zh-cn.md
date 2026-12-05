@@ -20,6 +20,7 @@ boot 镜像，里面是它的内核。
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-149.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-149.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
+| Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 
 维护者把该设备带到 Linux Perpetua，并负责它的 boot 镜像。
 
@@ -51,6 +52,9 @@ cd denial-mobile-2026.12.05 && sha256sum -c SHA256SUMS
 2. 把 `boot.img` 写入当前活动槽位的 `boot`，把 `init_boot.img` 写入它的
    `init_boot`。
 
+Google Pixel 6 没有 `init_boot` 分区。它的 `boot.img` 已经包含安装程序，所以只写入
+`boot.img`，不需要 `init_boot.img`。
+
 如果手机自带的 bootloader 能通过 fastboot 写入这两个分区，上表会注明，命令是：
 
 ```console
@@ -58,6 +62,8 @@ fastboot flash boot boot.img
 fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
+
+在 Google Pixel 6 上，省略 `init_boot` 那一行。
 
 名称里不带槽位时，`fastboot` 写入当前活动槽位，也就是手机启动所用的那个。只有
 想把 Denial 装到另一个槽位时，才需要写明（`boot_a`、`boot_b`）。
@@ -162,8 +168,8 @@ fastboot flash boot boot.img
 fastboot reboot
 ```
 
-安装界面的 fastboot 在所有手机上都能写入 `boot` 和 `init_boot`，包括 bootloader
-自身不能写入的手机。它始终写入手机启动所用的槽位，并拒绝写入另一个槽位。
+安装界面的 fastboot 在所有手机上都能写入 `boot`，以及手机上有的 `init_boot`，
+包括 bootloader 自身不能写入的手机。它始终写入手机启动所用的槽位，并拒绝写入另一个槽位。
 
 RedMagic 11 Pro 的通话回声消除需要 FastRPC 音频服务和 399 版或 406 及更新版本的
 boot 镜像（405 版不含回声消除）；肩键和 RGB 灯需要 406 版 boot 镜像。先运行

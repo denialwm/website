@@ -22,6 +22,7 @@ want to keep first.
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-149.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-149.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
+| Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | Yes, `boot` only | [noswad](https://github.com/TheNoswad) |
 
 The maintainer brought the device to Linux Perpetua and looks after its boot image.
 
@@ -54,6 +55,9 @@ Two things are yours to do, and this guide does not cover them:
 2. Write `boot.img` to `boot` and `init_boot.img` to `init_boot`, on the
    active slot.
 
+The Google Pixel 6 has no `init_boot` partition. Its `boot.img` already
+carries the installer, so write only `boot.img` and skip `init_boot.img`.
+
 Where a phone's own bootloader accepts both from fastboot, the table above
 says so, and the commands are:
 
@@ -62,6 +66,8 @@ fastboot flash boot boot.img
 fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
+
+On the Google Pixel 6, leave out the `init_boot` line.
 
 Without a slot in the name, `fastboot` writes the active slot, the one the
 phone starts from. Name the other one (`boot_a`, `boot_b`) only if that is
@@ -177,8 +183,8 @@ fastboot flash boot boot.img
 fastboot reboot
 ```
 
-The install screen's fastboot writes `boot` and `init_boot` on every phone,
-also where the bootloader's own does not. It always writes the slot the phone
+The install screen's fastboot writes `boot`, and `init_boot` where the phone
+has one, on every phone, also where the bootloader's own does not. It always writes the slot the phone
 started from, and refuses the other one.
 
 On the RedMagic 11 Pro, call echo cancellation needs the FastRPC audio
