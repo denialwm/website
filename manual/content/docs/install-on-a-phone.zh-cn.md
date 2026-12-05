@@ -30,15 +30,15 @@ boot 镜像，里面是它的内核。
 
 | 文件 | 内容 |
 | --- | --- |
-| [denial-mobile-2026.11.15.zip](https://packages.denialwm.org/images/denial-mobile-2026.11.15.zip)（1.8 GB） | `userdata.img`，系统；`init_boot.img`，所有手机共用的安装程序；`flash.sh`；`SHA256SUMS` |
+| [denial-mobile-2026.12.05.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.05.zip)（2.4 GB） | `userdata.img`，系统；`init_boot.img`，所有手机共用的安装程序；`flash.sh`；`SHA256SUMS` |
 | 上表中你的设备的 boot 镜像 | `boot.img`，内核；`SHA256SUMS` |
 
 每个下载旁边都有一个 `.sha256` 文件。先校验下载，解压，再校验里面的文件：
 
 ```console
-sha256sum -c denial-mobile-2026.11.15.zip.sha256
-unzip denial-mobile-2026.11.15.zip
-cd denial-mobile-2026.11.15 && sha256sum -c SHA256SUMS
+sha256sum -c denial-mobile-2026.12.05.zip.sha256
+unzip denial-mobile-2026.12.05.zip
+cd denial-mobile-2026.12.05 && sha256sum -c SHA256SUMS
 ```
 
 电脑上还需要 Android platform tools 里的 `fastboot`。
@@ -120,26 +120,8 @@ fastboot reboot
 
 ### Google 应用
 
-如需 Play 商店和 Play 服务，下载
-[denialwm.github.io/droidloom](https://denialwm.github.io/droidloom/) 上链接的
-aarch64 Google 应用软件包，在写入系统之后、重启之前刷入：
-
-```console
-sh flash.sh droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
-```
-
-或者手动刷入：
-
-```console
-fastboot flash userdata userdata.img
-fastboot flash package droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
-fastboot reboot
-```
-
-手机会在首次启动时安装它，之后 `sudo pacman -Syu` 会随 Droidloom 一起更新它。
-Google 应用必须在 Android 第一次启动之前就位：它们无法加入已经存在的 Android
-数据。如果手机已经运行 Denial 但从未启动过 Android，`sudo pacman -S
-droidloom-gapps` 效果相同。
+镜像已包含 Play 商店和 Play 服务：Android 第一次启动时 Droidloom 会启用它们，
+之后 `sudo pacman -Syu` 会保持更新。无需另外刷入任何内容。
 
 ### SSH 密钥
 

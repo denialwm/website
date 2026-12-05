@@ -32,16 +32,16 @@ join this table as their images are published.
 
 | File | Holds |
 | --- | --- |
-| [denial-mobile-2026.11.15.zip](https://packages.denialwm.org/images/denial-mobile-2026.11.15.zip) (1.8 GB) | `userdata.img`, the system; `init_boot.img`, the installer every phone shares; `flash.sh`; `SHA256SUMS` |
+| [denial-mobile-2026.12.05.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.05.zip) (2.4 GB) | `userdata.img`, the system; `init_boot.img`, the installer every phone shares; `flash.sh`; `SHA256SUMS` |
 | Your device's boot image, from the table above | `boot.img`, the kernel; `SHA256SUMS` |
 
 Every download has a `.sha256` file beside it. Check the download, unpack it,
 then check the files inside:
 
 ```console
-sha256sum -c denial-mobile-2026.11.15.zip.sha256
-unzip denial-mobile-2026.11.15.zip
-cd denial-mobile-2026.11.15 && sha256sum -c SHA256SUMS
+sha256sum -c denial-mobile-2026.12.05.zip.sha256
+unzip denial-mobile-2026.12.05.zip
+cd denial-mobile-2026.12.05 && sha256sum -c SHA256SUMS
 ```
 
 You also need `fastboot` on your computer, from Android's platform tools.
@@ -131,27 +131,9 @@ userdata.img`) and keeps `userdata`; `flash.sh` picks it by itself.
 
 ### Google apps
 
-For the Play Store and Play services, download the aarch64 Google apps
-package linked on [denialwm.github.io/droidloom](https://denialwm.github.io/droidloom/)
-and flash it after the system, before the reboot:
-
-```console
-sh flash.sh droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
-```
-
-or by hand:
-
-```console
-fastboot flash userdata userdata.img
-fastboot flash package droidloom-gapps-4.9.20260513-49-aarch64.pkg.tar.zst
-fastboot reboot
-```
-
-The phone installs it as it first starts, and `sudo pacman -Syu` keeps it up
-to date with Droidloom. Google apps have to be there before Android starts
-for the first time: they cannot join Android data that already exists. On a
-phone that already runs Denial but has never started Android,
-`sudo pacman -S droidloom-gapps` does the same.
+The image carries the Play Store and Play services: Droidloom turns them on
+the first time Android starts, and `sudo pacman -Syu` keeps them up to date.
+Nothing else to flash.
 
 ### An SSH key
 
