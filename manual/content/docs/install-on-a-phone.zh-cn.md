@@ -16,11 +16,11 @@ boot 镜像，里面是它的内核。
 | 设备 | boot 镜像 | 测试所用的原厂固件 | bootloader 的 fastboot 能否写入 `boot` 和 `init_boot` | 维护者 |
 | --- | --- | --- | :---: | --- |
 | RedMagic 11 Pro | [nx809j-boot-509.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-509.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | 否 | [Doctor Logix](https://github.com/doctorlogix) |
-| OnePlus Pad 4 | [iceland-boot-525.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-525.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
+| OnePlus Pad 4 | [iceland-boot-526.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-526.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
-| OnePlus Pad 3 | [erhai-boot-149.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-149.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
+| OnePlus Pad 3 | [erhai-boot-150.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-150.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 
 维护者把该设备带到 Linux Perpetua，并负责它的 boot 镜像。
