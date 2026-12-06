@@ -19,6 +19,7 @@ boot 镜像，里面是它的内核。
 | OnePlus Pad 4 | [iceland-boot-525.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-525.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
+| OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-149.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-149.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 
@@ -31,15 +32,15 @@ boot 镜像，里面是它的内核。
 
 | 文件 | 内容 |
 | --- | --- |
-| [denial-mobile-2026.12.05.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.05.zip)（2.4 GB） | `userdata.img`，系统；`init_boot.img`，所有手机共用的安装程序；`flash.sh`；`SHA256SUMS` |
+| [denial-mobile-2026.12.06.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.06.zip)（2.4 GB） | `userdata.img`，系统；`init_boot.img`，所有手机共用的安装程序；`flash.sh`；`SHA256SUMS` |
 | 上表中你的设备的 boot 镜像 | `boot.img`，内核；`SHA256SUMS` |
 
 每个下载旁边都有一个 `.sha256` 文件。先校验下载，解压，再校验里面的文件：
 
 ```console
-sha256sum -c denial-mobile-2026.12.05.zip.sha256
-unzip denial-mobile-2026.12.05.zip
-cd denial-mobile-2026.12.05 && sha256sum -c SHA256SUMS
+sha256sum -c denial-mobile-2026.12.06.zip.sha256
+unzip denial-mobile-2026.12.06.zip
+cd denial-mobile-2026.12.06 && sha256sum -c SHA256SUMS
 ```
 
 电脑上还需要 Android platform tools 里的 `fastboot`。
@@ -52,8 +53,8 @@ cd denial-mobile-2026.12.05 && sha256sum -c SHA256SUMS
 2. 把 `boot.img` 写入当前活动槽位的 `boot`，把 `init_boot.img` 写入它的
    `init_boot`。
 
-Google Pixel 6 没有 `init_boot` 分区。它的 `boot.img` 已经包含安装程序，所以只写入
-`boot.img`，不需要 `init_boot.img`。
+Google Pixel 6 和 OnePlus Nord CE 2 5G 没有 `init_boot` 分区。它们的 `boot.img`
+已经包含安装程序，所以只写入 `boot.img`，不需要 `init_boot.img`。
 
 如果手机自带的 bootloader 能通过 fastboot 写入这两个分区，上表会注明，命令是：
 
@@ -63,7 +64,7 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-在 Google Pixel 6 上，省略 `init_boot` 那一行。
+在 Google Pixel 6 和 OnePlus Nord CE 2 5G 上，省略 `init_boot` 那一行。
 
 名称里不带槽位时，`fastboot` 写入当前活动槽位，也就是手机启动所用的那个。只有
 想把 Denial 装到另一个槽位时，才需要写明（`boot_a`、`boot_b`）。
