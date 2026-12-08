@@ -1,0 +1,158 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { LINKS } from "../data/links";
+import { getCopy, type Locale } from "../i18n/utils";
+
+interface Sponsor {
+  login: string;
+  name?: string | null;
+  avatar: string;
+  url: string;
+  org?: boolean;
+}
+
+interface Props {
+  locale: Locale;
+  variant?: "compact" | "full";
+}
+
+const { locale, variant = "compact" } = Astro.props;
+const t = getCopy(locale);
+
+let sponsors: Sponsor[] = [];
+try {
+  const raw = fs.readFileSync(path.resolve("public/data/sponsors.json"), "utf8");
+  const parsed = JSON.parse(raw);
+  if (Array.isArray(parsed)) sponsors = parsed;
+} catch {}
+
+const companies = sponsors.filter((s) => s.org);
+const people = sponsors.filter((s) => !s.org);
+---
+
+<div class="sponsor-wall-wrap" data-sponsor-wall-root data-you-label={t.community.you}>
+  {
+    variant === "full" ? (
+      <div class="sponsor-tiers">
+        <div class="sponsor-tier" data-tier-companies hidden={companies.length === 0}>
+          <p class="ed-tag">{t.supportPage.sponsors.companies}</p>
+          <ul class="sponsor-grid sponsor-grid--companies" data-list-companies>
+            {companies.map((s) => (
+              <li>
+                <a class="sponsor-pill sponsor-pill--org" href={s.url} target="_blank" rel="noopener noreferrer">
+                  <img src={s.avatar} alt="" width="34" height="34" loading="lazy" decoding="async" />
+                  <span>{s.name || s.login}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sponsor-tier" data-tier-people hidden={people.length === 0}>
+          <p class="ed-tag">{t.supportPage.sponsors.individuals}</p>
+          <ul class="sponsor-grid" data-list-people>
+            {people.map((s) => (
+              <li>
+                <a class="sponsor-pill" href={s.url} target="_blank" rel="noopener noreferrer">
+                  <img src={s.avatar} alt="" width="28" height="28" loading="lazy" decoding="async" />
+                  <span>{s.name || s.login}</span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="sponsor-pill sponsor-pill--you" href={LINKS.githubSponsors} target="_blank" rel="noopener noreferrer">
+                <span>+ {t.community.you}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    ) : (
+      <div class="sponsor-compact" hidden={sponsors.length === 0}>
+        <p class="ed-tag">{t.community.sponsorWallLabel}</p>
+        <ul class="sponsor-grid" data-list-people>
+          {companies.concat(people).map((s) => (
+            <li>
+              <a class:list={["sponsor-pill", { "sponsor-pill--org": s.org }]} href={s.url} target="_blank" rel="noopener noreferrer">
+                <img src={s.avatar} alt="" width="26" height="26" loading="lazy" decoding="async" />
+                <span>{s.name || s.login}</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="sponsor-pill sponsor-pill--you" href={LINKS.githubSponsors} target="_blank" rel="noopener noreferrer">
+              <span>+ {t.community.you}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .sponsor-tiers {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .sponsor-compact {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .sponsor-grid {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .sponsor-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.38rem 0.85rem 0.38rem 0.42rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--hairline);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .sponsor-pill:hover {
+    border-color: var(--accent-border);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .sponsor-pill img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .sponsor-pill--org {
+    padding: 0.45rem 1rem 0.45rem 0.45rem;
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .sponsor-pill--org img {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+
+  .sponsor-pill--you {
+    padding-inline: 0.9rem;
+    border-style: dashed;
+    color: var(--accent);
+  }
+</style>

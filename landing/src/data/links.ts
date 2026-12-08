@@ -1,0 +1,32 @@
+export const LINKS = {
+  site: "https://denialwm.org",
+  manual: "https://manual.denialwm.org/",
+  manualZh: "https://manual.denialwm.org/zh-cn/",
+  sponsorEn: "https://sponsor.denialwm.org/en",
+  sponsorCn: "https://sponsor.denialwm.org/cn",
+  githubSponsors: "https://github.com/sponsors/doctorlogix",
+  kofi: "https://ko-fi.com/E5P523D5FN",
+  githubDenial: "https://github.com/denialwm/denial",
+  githubDenialIssues: "https://github.com/denialwm/denial/issues",
+  githubDenialLicense: "https://github.com/denialwm/denial/blob/main/LICENSE",
+  githubDenialPlugins: "https://github.com/denialwm/denial-plugins",
+  githubDroidloom: "https://github.com/denialwm/droidloom",
+  githubDroidloomInstall: "https://github.com/denialwm/droidloom/blob/main/docs/INSTALL.md",
+  githubDroidloomBuild: "https://github.com/denialwm/droidloom/blob/main/docs/BUILDING.md",
+  githubDroidloomContracts: "https://github.com/denialwm/droidloom/tree/main/docs/contracts",
+  githubTeto: "https://github.com/denialwm/teto",
+  githubPerpetua: "https://github.com/denialwm/linux-perpetua",
+  githubPerpetuaRequests: "https://github.com/denialwm/linux-perpetua/discussions/categories/device-requests",
+  githubPerpetuaNewRequest:
+    "https://github.com/denialwm/linux-perpetua/discussions/new?category=device-requests&title=Device%20request%3A%20&body=%3C%21--%20Search%20the%20existing%20requests%20first%3A%20if%20your%20device%20is%20already%20there%2C%20upvote%20it%20instead.%0APorts%20work%20best%20on%20devices%20from%202022%20onward%20with%20a%20Snapdragon%207%20Gen%201%20or%20newer%2C%20or%20a%20comparable%20MediaTek%20Dimensity.%0AA%20request%20shows%20what%20people%20want.%20It%20isn%27t%20a%20promise.%20--%3E%0A%0A%23%23%20Device%0AName%20and%20model%3A%0A%0ACodename%20%28if%20known%29%3A%0A%0ASoC%3A%0A%0A%23%23%20Kernel%20source%0AManufacturer%20kernel%20source%2C%20or%20an%20existing%20mainline%20or%20LineageOS%20kernel%3A%0A%0A%23%23%20Bootloader%0ACan%20it%20be%20unlocked%3F%20Is%20yours%20unlocked%3F%0A%0A%23%23%20Notes%0A",
+  githubWaydroid: "https://github.com/waydroid",
+  discord: "https://discord.gg/4Fjjg3Q55r",
+  reddit: "https://www.reddit.com/r/denialwm/",
+  installerScript: "https://install.denialwm.org",
+  qqGroup: "1105410423",
+  email: "doctor.logix@gmail.com",
+  emailDeviceSponsor:
+    "mailto:doctor.logix@gmail.com?subject=Sponsoring%20a%20device%20for%20Denial%20Mobile&body=Device%20model%3A%0A%0ACodename%20%28if%20known%29%3A%0A%0AIs%20the%20bootloader%20unlocked%3F%0A%0AWhere%20you%20are%20%28for%20shipping%29%3A%0A%0AHow%20you%27d%20like%20to%20be%20credited%20%28name%2C%20handle%2C%20or%20anonymous%29%3A%0A%0ALink%20to%20the%20device%20request%20%28if%20there%20is%20one%29%3A%0A",
+  emailCompany:
+    "mailto:doctor.logix@gmail.com?subject=Working%20with%20Denial&body=Who%20you%20are%3A%0AWhat%20you%27re%20building%3A%0A%28how%20Denial%20or%20Droidloom%20might%20help%29%0A%0ADevices%20/%20platforms%3A%0AContact%3A",
+} as const;

@@ -1,0 +1,60 @@
+---
+import { getCopy, getManualUrl, getPagePath, type Locale, type PageKey } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const t = getCopy(locale);
+const otherLocale: Locale = locale === "en" ? "zh-CN" : "en";
+const switchHref = getPagePath(page, otherLocale);
+const switchLabel = locale === "en" ? "简体中文" : "English";
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="site-header-inner">
+      <a class="site-logo" href={getPagePath("home", locale)} aria-label={t.nav.logoLabel}>
+        <svg class="wordmark" viewBox="338 73 484 144" aria-hidden="true">
+          <use class="mark-word" href="#denial-word"></use>
+          <use class="mark-caret" href="#denial-caret"></use>
+        </svg>
+      </a>
+
+      <nav class="site-nav" aria-label={t.nav.primary}>
+        <a href={getPagePath("home", locale)} class={page === "home" ? "is-active" : undefined} aria-current={page === "home" ? "page" : undefined}>
+          {t.nav.home}
+        </a>
+        <a href={getPagePath("mobile", locale)} class={page === "mobile" ? "is-active" : undefined} aria-current={page === "mobile" ? "page" : undefined}>
+          {t.nav.mobile}
+        </a>
+        <a href={getPagePath("droidloom", locale)} class={page === "droidloom" ? "is-active" : undefined} aria-current={page === "droidloom" ? "page" : undefined}>
+          {t.nav.droidloom}
+        </a>
+        <a href={getPagePath("support", locale)} class:list={["nav-support", { "is-active": page === "support" }]} aria-current={page === "support" ? "page" : undefined}>
+          {t.nav.support}
+        </a>
+        <a href={getManualUrl(locale)} target="_blank" rel="noopener noreferrer">
+          {t.nav.manual} <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="site-header-tools">
+        <a class="lang-switch" href={switchHref} hreflang={otherLocale === "zh-CN" ? "zh-Hans" : "en"} aria-label={t.nav.languageLabel}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M10 2.25a7.75 7.75 0 1 0 0 15.5 7.75 7.75 0 0 0 0-15.5Zm0 0c1.7 1.75 2.58 4.34 2.58 7.75S11.7 16 10 17.75M10 2.25C8.3 4 7.42 6.59 7.42 10S8.3 16 10 17.75M2.25 10h15.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.3"
+            ></path>
+          </svg>
+          <span>{switchLabel}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

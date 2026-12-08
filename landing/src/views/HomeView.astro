@@ -1,0 +1,663 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LayoutDemo from "../components/LayoutDemo.astro";
+import FeatureCinema from "../components/FeatureCinema.astro";
+import StagecraftDiagram from "../components/StagecraftDiagram.astro";
+import CodePanel from "../components/CodePanel.astro";
+import InstallerDialog from "../components/InstallerDialog.astro";
+import SponsorWall from "../components/SponsorWall.astro";
+import { LINKS } from "../data/links";
+import { getCopy, getManualUrl, getPagePath, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+
+const distros = [
+  { id: "arch", label: t.install.package.tabs.arch, cmd: "sudo pacman -Syu denial", note: t.install.package.notes.arch },
+  { id: "apt", label: t.install.package.tabs.apt, cmd: "sudo apt update && sudo apt install denial", note: t.install.package.notes.apt },
+  { id: "fedora", label: t.install.package.tabs.fedora, cmd: "sudo dnf install denial", note: t.install.package.notes.fedora },
+  { id: "nixos", label: t.install.package.tabs.nixos, cmd: "programs.denial.enable = true;", note: t.install.package.notes.nixos },
+  { id: "alpine", label: t.install.package.tabs.alpine, cmd: "doas apk add --allow-untrusted ./denial-flutter-engine-*.apk ./denial-*.apk", note: t.install.package.notes.alpine },
+] as const;
+---
+
+<BaseLayout locale={locale} page="home">
+  <!-- Wide 2-column Hero -->
+  <section class="hero container">
+    <div class="hero-copy">
+      <div class="hero-wordmark" aria-hidden="true">
+        <svg viewBox="338 73 484 144">
+          <use class="mark-word" href="#denial-word"></use>
+          <use class="mark-caret" href="#denial-caret"></use>
+          <g clip-path="url(#denial-mark-clip)">
+            <rect class="mark-shine" x="338" y="53" width="150" height="184" fill="url(#denial-shine-gradient)"></rect>
+          </g>
+        </svg>
+      </div>
+
+      <p class="kicker">{t.hero.badge}</p>
+
+      <h1>
+        {t.hero.headlineStart} <span class="accent">{t.hero.headlineAccent}</span>
+      </h1>
+
+      <p class="page-lede">{t.hero.copy}</p>
+
+      <div class="actions" style="margin-top:1.5rem">
+        <a class="button button-primary" href="#install">
+          <span>{t.hero.installCta}</span>
+          <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+        </a>
+        <a class="button" href={getPagePath("mobile", locale)}>{t.hero.mobileCta}</a>
+        <a class="button" href={getManualUrl(locale)} target="_blank" rel="noopener noreferrer">{t.hero.manualCta} ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-video">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/assets/home-main.webp"
+        width="1280"
+        height="720"
+        aria-label={t.hero.previewLabel}
+      >
+        <source src="/assets/home-main.mp4" type="video/mp4" />
+        <span>{t.common.videoUnsupported}</span>
+      </video>
+    </div>
+  </section>
+
+  <!-- Feature Cinema (vertical tab view) -->
+  <section class="container page-section" id="desktop" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{t.gallery.eyebrow}</p>
+        <h2>{t.gallery.heading}</h2>
+      </div>
+      <p class="section-intro">{t.gallery.intro}</p>
+    </div>
+    <FeatureCinema locale={locale} />
+  </section>
+
+  <!-- Editorial Architecture Overview (zero card clutter) -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{t.bento.eyebrow}</p>
+        <h2>{t.bento.heading}</h2>
+      </div>
+      <p class="section-intro">{t.bento.intro}</p>
+    </div>
+
+    <div class="arch-split">
+      <div class="arch-demo">
+        <p class="ed-tag">{t.bento.layouts.tag}</p>
+        <h3>{t.bento.layouts.title}</h3>
+        <p class="arch-copy">{t.bento.layouts.copy}</p>
+        <LayoutDemo
+          stackingLabel={t.bento.layouts.stacking}
+          tilingLabel={t.bento.layouts.tiling}
+          scrollingLabel={t.bento.layouts.scrolling}
+        />
+      </div>
+
+      <div class="arch-pillars">
+        <div class="ed-item">
+          <p class="ed-tag">{t.bento.stagecraft.tag}</p>
+          <h3>{t.bento.stagecraft.title}</h3>
+          <p>{t.bento.stagecraft.copy}</p>
+        </div>
+        <div class="ed-item">
+          <p class="ed-tag">{t.bento.color.tag}</p>
+          <h3>{t.bento.color.title}</h3>
+          <p>{t.bento.color.copy}</p>
+        </div>
+        <div class="ed-item">
+          <p class="ed-tag">{t.bento.batteries.tag}</p>
+          <h3>{t.bento.batteries.title}</h3>
+          <p>{t.bento.batteries.copy}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stagecraft renderer & Direct Scanout -->
+  <section class="container page-section" id="stagecraft" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{t.stagecraft.eyebrow}</p>
+        <h2>{t.stagecraft.heading}</h2>
+      </div>
+      <p class="section-intro">{t.stagecraft.intro}</p>
+    </div>
+    <StagecraftDiagram locale={locale} />
+  </section>
+
+  <!-- Install -->
+  <section class="container page-section" id="install" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{t.install.eyebrow}</p>
+        <h2>{t.install.heading}</h2>
+      </div>
+      <p class="section-intro">{t.install.intro}</p>
+    </div>
+
+    <ol class="install-list">
+      <li class="install-row">
+        <div class="step-copy">
+          <span class="step-num">01</span>
+          <div>
+            <h3>{t.install.repository.title}</h3>
+            <p>{t.install.repository.copy}</p>
+            <button class="source-trigger" type="button" data-installer-open>
+              {t.install.repository.source} →
+            </button>
+          </div>
+        </div>
+        <CodePanel
+          id="repo-setup-cmd"
+          title={t.install.repository.panel}
+          code="curl -fsSL https://install.denialwm.org | sh"
+          copyLabel={t.install.repository.copyLabel}
+          copiedLabel={t.common.copied}
+          copyButtonText={t.common.copy}
+        />
+      </li>
+
+      <li class="install-row" data-distro-switcher>
+        <div class="step-copy">
+          <span class="step-num">02</span>
+          <div>
+            <h3>{t.install.package.title}</h3>
+            <p>{t.install.package.copy}</p>
+          </div>
+        </div>
+        <div class="distro-panel">
+          <div class="distro-tabs" role="tablist">
+            {
+              distros.map((d, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={["distro-tab", { "is-active": idx === 0 }]}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  data-distro-tab={d.id}
+                >
+                  {d.label}
+                </button>
+              ))
+            }
+          </div>
+          {
+            distros.map((d, idx) => (
+              <div class="distro-pane" data-distro-pane={d.id} hidden={idx !== 0}>
+                <CodePanel
+                  id={`install-cmd-${d.id}`}
+                  title={d.label}
+                  code={d.cmd}
+                  copyLabel={t.install.package.copyLabel}
+                  copiedLabel={t.common.copied}
+                  copyButtonText={t.common.copy}
+                />
+                <p class="distro-note">{d.note}</p>
+              </div>
+            ))
+          }
+        </div>
+      </li>
+
+      <li class="install-row">
+        <div class="step-copy">
+          <span class="step-num">03</span>
+          <div>
+            <h3>{t.install.session.title}</h3>
+            <p>{t.install.session.copy}</p>
+          </div>
+        </div>
+        <div class="session-menu" aria-hidden="true">
+          <span class="session-label">{t.install.session.menu}</span>
+          <ul>
+            <li>Hyprland</li>
+            <li class="is-chosen"><span>Denial</span><i>Wayland</i></li>
+            <li>niri</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+
+    <div class="nudge-bar">
+      <p><strong>{t.install.nudge.lead}</strong> {t.install.nudge.body}</p>
+      <a class="button" href={getPagePath("support", locale)}>{t.install.nudge.cta}</a>
+    </div>
+  </section>
+
+  <!-- Beyond the desktop (clean borderless rounded media) -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">{t.beyond.eyebrow}</p>
+      <h2>{t.beyond.heading}</h2>
+    </div>
+
+    <div class="cols-2">
+      <a class="eco-feature" href={getPagePath("mobile", locale)}>
+        <div class="media-rounded eco-media">
+          <img src="/assets/mobile-card.webp" width="1018" height="720" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="eco-text">
+          <p class="ed-tag">{t.beyond.mobileBadge}</p>
+          <h3>{t.beyond.mobileTitle}</h3>
+          <p>{t.beyond.mobileCopy}</p>
+          <span class="eco-link">{t.beyond.mobileLink} →</span>
+        </div>
+      </a>
+
+      <a class="eco-feature" href={getPagePath("droidloom", locale)}>
+        <div class="media-rounded eco-media">
+          <img src="/assets/droidloom-desktop-teto.webp" width="2000" height="1124" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="eco-text">
+          <p class="ed-tag">{t.beyond.droidloomBadge}</p>
+          <h3>{t.beyond.droidloomTitle}</h3>
+          <p>{t.beyond.droidloomCopy}</p>
+          <span class="eco-link">{t.beyond.droidloomLink} →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Community + Sponsors -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{t.community.eyebrow}</p>
+        <h2>{t.community.heading}</h2>
+      </div>
+      <p class="section-intro">{t.community.copy}</p>
+    </div>
+
+    <div class="comm-strip">
+      <a class="comm-link" href={LINKS.githubDenial} target="_blank" rel="noopener noreferrer">
+        <div class="comm-top">
+          <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+          <strong>GitHub</strong>
+          <span>↗</span>
+        </div>
+        <p>{t.community.githubDesc}</p>
+      </a>
+
+      {
+        locale === "zh-CN" && (
+          <a class="comm-link" href="#qq" role="button" data-copy-text={LINKS.qqGroup} data-copy-toast={t.qq.copied}>
+            <div class="comm-top">
+              <svg aria-hidden="true"><use href="#qq-icon"></use></svg>
+              <strong>{t.qq.name}</strong>
+              <span>⧉</span>
+            </div>
+            <p>{t.qq.community}</p>
+          </a>
+        )
+      }
+
+      <a class="comm-link" href={LINKS.discord} target="_blank" rel="noopener noreferrer">
+        <div class="comm-top">
+          <svg aria-hidden="true"><use href="#discord-icon"></use></svg>
+          <strong>Discord</strong>
+          <span>↗</span>
+        </div>
+        <p>{t.community.discordDesc}</p>
+      </a>
+
+      <a class="comm-link" href={getManualUrl(locale)} target="_blank" rel="noopener noreferrer">
+        <div class="comm-top">
+          <span class="comm-glyph" aria-hidden="true">§</span>
+          <strong>{t.nav.manual}</strong>
+          <span>↗</span>
+        </div>
+        <p>{t.community.manualDesc}</p>
+      </a>
+
+      <a class="comm-link" href={getPagePath("support", locale)}>
+        <div class="comm-top">
+          <span class="comm-glyph" aria-hidden="true">✦</span>
+          <strong>{t.nav.support}</strong>
+          <span>→</span>
+        </div>
+        <p>{t.community.supportDesc}</p>
+      </a>
+    </div>
+
+    <SponsorWall locale={locale} variant="compact" />
+  </section>
+
+  <InstallerDialog locale={locale} />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(2.2rem, 4.5vw, 3.8rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .hero-wordmark {
+    width: min(210px, 48vw);
+    margin-bottom: 1rem;
+  }
+
+  .hero-wordmark svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .mark-shine {
+    animation: shine-sweep 6s var(--ease) infinite;
+    transform: translateX(-220px);
+  }
+
+  @keyframes shine-sweep {
+    0%, 64% { transform: translateX(-220px); opacity: 0; }
+    72% { opacity: 1; }
+    100% { transform: translateX(680px); opacity: 0; }
+  }
+
+  .hero-video {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #0b0a10;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .hero-video video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Architecture split */
+  .arch-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: 2rem 3.5rem;
+    align-items: start;
+  }
+
+  .arch-demo {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .arch-copy {
+    margin: 0.5rem 0 1.25rem;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  .arch-pillars {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  /* Install rows */
+  .install-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .install-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .step-copy {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  .step-copy p {
+    margin: 0.4rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 0.15rem;
+  }
+
+  .source-trigger {
+    margin-top: 0.7rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 0.86rem;
+    font-weight: 540;
+    cursor: pointer;
+  }
+
+  .source-trigger:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .distro-panel {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .distro-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .distro-tab {
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .distro-tab:hover {
+    color: var(--ink);
+  }
+
+  .distro-tab.is-active {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--hairline-strong);
+    color: var(--ink);
+  }
+
+  .distro-note {
+    margin: 0.55rem 0 0;
+    font-size: 0.83rem;
+    color: var(--ink-3);
+  }
+
+  .session-menu {
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+    max-width: 360px;
+  }
+
+  .session-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin-bottom: 0.5rem;
+  }
+
+  .session-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .session-menu li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--ink-3);
+  }
+
+  .session-menu li.is-chosen {
+    color: #fff;
+    font-weight: 580;
+    background: rgba(111, 78, 230, 0.28);
+    border: 1px solid rgba(184, 158, 247, 0.35);
+  }
+
+  .session-menu li i {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  /* Beyond the desktop */
+  .eco-feature {
+    display: grid;
+    gap: 1.05rem;
+  }
+
+  .eco-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .eco-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .eco-feature:hover .eco-media img {
+    transform: scale(1.02);
+  }
+
+  .eco-text p {
+    margin: 0.4rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  .eco-link {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-size: 0.88rem;
+    font-weight: 560;
+    color: var(--accent);
+  }
+
+  /* Community strip */
+  .comm-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem 2.25rem;
+  }
+
+  .comm-link {
+    display: block;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+    transition: border-color 0.18s ease;
+  }
+
+  .comm-link:hover {
+    border-top-color: var(--hairline-strong);
+  }
+
+  .comm-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .comm-top svg {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+  }
+
+  .comm-glyph {
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .comm-top span:last-child {
+    margin-left: auto;
+    color: var(--ink-3);
+  }
+
+  .comm-link p {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 980px) {
+    .hero,
+    .arch-split,
+    .install-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-distro-switcher]").forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-distro-tab]");
+    const panes = root.querySelectorAll<HTMLElement>("[data-distro-pane]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.distroTab;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        panes.forEach((p) => {
+          p.hidden = p.dataset.distroPane !== id;
+        });
+      });
+    });
+  });
+</script>

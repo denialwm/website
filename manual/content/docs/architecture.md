@@ -31,37 +31,70 @@ The embedded Dart shell owns:
   profiles;
 - composition of application textures and shell UI into the desktop scene.
 
-`denial-settings` is a separate Flutter Wayland application. It communicates
-with `deniald` over the versioned control socket, so its rendering work is
-isolated from the embedded shell and the compositor remains authoritative for
-validation and persistence. `denial-portal` exposes the committed colour
-scheme and accent through the standard desktop Settings portal.
+`denial-settings` (and Welcome) is a separate native GPUI Wayland application
+drawn with Vulkan (`org.denialwm.Settings` and `org.denialwm.Welcome`), shared
+across desktops and phones. It communicates with `deniald` over the versioned
+control socket, so its rendering work is isolated from the embedded shell and
+the compositor remains authoritative for validation and persistence.
+`denial-portal` exposes the committed colour scheme, accent, and access prompts
+through the standard desktop portals.
 
-## Frame path
+## Stagecraft and the frame path
 
-Wayland client buffers stay native and are imported as Flutter external
-textures. Dart builds one logical scene spanning every output. Denial's
-Flutter fork projects the relevant part of that retained scene into a
-compositor-owned framebuffer from each physical output's own pool:
+Stagecraft is how Denial renders. On Vulkan, Denial skips Impeller completely:
+Flutter runs the Dart widget tree, layout, gestures, and animations, and hands
+an ordered scene of direct-draw operations, external textures, and material
+cuts straight to `denial-stagecraft` inside `deniald`. Stagecraft renders the
+shell UI, zero-copy client windows, blur, real glass, and 10-bit color grading
+in a single Vulkan pass. Shells and plugins stay plain Flutter and need no
+Stagecraft-specific code.
 
 ```text
-Wayland clients ──> Rust / Smithay ──> external textures ──> logical Flutter scene
-      input  <──── native routing  <──── shell hit regions <───────────┘
-                                                                    │
-Display A <── Volition / atomic KMS <── native fence <── output A pool
-Display B <── Volition / atomic KMS <── native fence <── output B pool
+Wayland / Xwayland clients ──> native DMA-BUFs ───┐
+                                                  ├──> denial-stagecraft (Vulkan) ──> output pool ──> Volition / atomic KMS
+Flutter / Dart shell ──> direct-draw ops & cuts ──┘       (Impeller skipped)                               ▲
+                                                                                                           │
+Opaque fullscreen client ────────────────────── direct scanout (primary plane) ────────────────────────────┘
 ```
 
-There is no shared scanout atlas in the normal Flutter path. Each output has a
-rotating pool at that connector's physical mode size: three buffers, or four
-when the output renders ahead. The
-embedder's `FlutterCompositor` backing-store callbacks lend an authorized
-framebuffer to Flutter and return the completed buffer, damage, and native GPU
-fence to Rust. A buffer cannot be rendered into while KMS still owns it.
+Stagecraft has two halves:
 
-Denial assembles the current output buffers into a temporary desktop atlas
-when a screenshot or whole-desktop screencopy needs one unified image. That
-capture representation is not used for normal scanout.
+- **Scene staging (Flutter fork):** during preroll, the layer tree emits direct
+  draw records (shapes, rounded rects, paths, clips, text glyph atlases, and
+  images) alongside **cuts** at client windows (`WindowSurfaceLayer`), backdrop
+  blur/glass (`BackdropFilterLayer`), and external textures (`TextureLayer`).
+  External client buffers and video wallpapers are never rasterized into shell
+  surfaces.
+- **Direct-draw Vulkan renderer (`denial-stagecraft`):** executes the staged
+  display list directly on Vulkan with zero-SSBO fast paths, occlusion culling,
+  hardware clear folding, 37-tap blur, cached frosts, real glass refraction,
+  zero-copy client DMA-BUF sampling, and 10-bit EDID gamut conversion or 3D
+  `.cube` LUTs in one submission with explicit `IN_FENCE_FD` synchronization.
+  Impeller is skipped on Vulkan; only where Vulkan cannot open the GPU does
+  Denial fall back to Impeller GLES.
+
+Each output owns a rotating pool at that connector's physical mode size (three
+buffers, or four when rendering ahead). A buffer is never rendered into while
+KMS still owns it. When a screenshot or whole-desktop screencopy needs one
+unified image, Denial composes the outputs on demand rather than keeping a
+shared scanout atlas.
+
+## Direct scanout and display planes
+
+When a focused fullscreen client's buffer is opaque, covers an entire output,
+and has no software cursor above it, Denial bypasses composition and places the
+client's DMA-BUF directly on the display's KMS primary plane. It switches to
+direct scanout after the driver accepts the arrangement in an atomic test commit
+and the arrangement holds steady for half a second.
+
+- Shell elements drawn above fullscreen content, such as the mobile gesture
+  handle, go into a transparent buffer on a hardware overlay plane.
+- YCbCr video (such as video wallpapers) as well as scaled or pre-rotated
+  buffers can scan out directly when the display hardware accepts them.
+- Screen captures, screenshots, and screen wakes automatically receive composed
+  frames. If a display driver refuses an arrangement, Denial composes that
+  buffer cleanly; eight consecutive refusals disable direct scanout for the rest
+  of the session. Set `DENIAL_PLANES=observe` or `off` to force composition.
 
 ## Independent output clocks
 

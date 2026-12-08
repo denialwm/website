@@ -5,7 +5,16 @@
     <meta http-equiv="refresh" content="0; url=/">
     <link rel="canonical" href="https://denialwm.org/">
     <title>Redirecting to Denial</title>
-    <script>location.replace("/" + location.search + location.hash);</script>
+    <script>
+      (function () {
+        var p = new URLSearchParams(location.search);
+        var l = (p.get("lang") || "").toLowerCase();
+        var isZh = l === "zh-cn" || l === "zh" || l === "zh-hans";
+        var target = isZh ? "/zh-cn/" : "/";
+        if (location.hash && target.indexOf("#") === -1) target += location.hash;
+        location.replace(target);
+      })();
+    </script>
   </head>
   <body>
     <p><a href="/">Denial</a></p>

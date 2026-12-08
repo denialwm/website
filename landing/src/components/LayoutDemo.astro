@@ -1,0 +1,213 @@
+---
+interface Props {
+  stackingLabel: string;
+  tilingLabel: string;
+  scrollingLabel: string;
+}
+
+const { stackingLabel, tilingLabel, scrollingLabel } = Astro.props;
+---
+
+<div class="layout-demo" data-layout-demo data-mode="tiling">
+  <div class="layout-tabs" role="tablist">
+    <button type="button" role="tab" class="layout-tab" data-layout-btn="stacking" aria-selected="false">
+      {stackingLabel}
+    </button>
+    <button type="button" role="tab" class="layout-tab is-active" data-layout-btn="tiling" aria-selected="true">
+      {tilingLabel}
+    </button>
+    <button type="button" role="tab" class="layout-tab" data-layout-btn="scrolling" aria-selected="false">
+      {scrollingLabel}
+    </button>
+  </div>
+
+  <div class="layout-stage" aria-hidden="true">
+    <div class="layout-topbar">
+      <span class="lt-dot"></span>
+      <span class="lt-pill"></span>
+      <span class="lt-clock">12:08</span>
+    </div>
+    <div class="layout-canvas">
+      <div class="win win-a">
+        <div class="win-bar"><span></span><span></span><span></span></div>
+        <div class="win-lines">
+          <i style="width:66%"></i>
+          <i style="width:45%"></i>
+          <i style="width:80%"></i>
+        </div>
+      </div>
+      <div class="win win-b">
+        <div class="win-bar"><span></span><span></span><span></span></div>
+        <div class="win-lines">
+          <i style="width:52%"></i>
+          <i style="width:72%"></i>
+        </div>
+      </div>
+      <div class="win win-c">
+        <div class="win-bar"><span></span><span></span><span></span></div>
+        <div class="win-lines">
+          <i style="width:68%"></i>
+          <i style="width:40%"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .layout-demo {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .layout-tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    width: fit-content;
+  }
+
+  .layout-tab {
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .layout-tab:hover {
+    color: var(--ink);
+  }
+
+  .layout-tab.is-active {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--hairline-strong);
+    color: var(--ink);
+  }
+
+  .layout-stage {
+    position: relative;
+    height: 196px;
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(240px 140px at 20% 20%, rgba(111, 78, 230, 0.22), transparent 72%),
+      radial-gradient(220px 150px at 84% 85%, rgba(109, 158, 222, 0.14), transparent 72%),
+      #0c0b12;
+    border: 1px solid var(--hairline);
+    overflow: hidden;
+  }
+
+  .layout-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .lt-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .lt-pill {
+    width: 30px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .lt-clock {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--ink-3);
+  }
+
+  .layout-canvas {
+    position: relative;
+    height: calc(100% - 24px);
+    width: 100%;
+  }
+
+  .win {
+    position: absolute;
+    border-radius: 9px;
+    background: rgba(22, 20, 32, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 10px;
+    transition:
+      left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .win-a {
+    border-color: rgba(184, 158, 247, 0.4);
+  }
+
+  .win-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .win-bar span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .win-a .win-bar span:first-child {
+    background: var(--accent);
+  }
+
+  .win-lines {
+    display: grid;
+    gap: 6px;
+  }
+
+  .win-lines i {
+    display: block;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  [data-mode="tiling"] .win-a { left: 10px; top: 10px; width: calc(56% - 14px); height: calc(100% - 20px); }
+  [data-mode="tiling"] .win-b { left: calc(56% + 4px); top: 10px; width: calc(44% - 14px); height: calc(50% - 14px); }
+  [data-mode="tiling"] .win-c { left: calc(56% + 4px); top: calc(50% + 4px); width: calc(44% - 14px); height: calc(50% - 14px); }
+
+  [data-mode="stacking"] .win-b { left: 10%; top: 10%; width: 52%; height: 62%; z-index: 1; }
+  [data-mode="stacking"] .win-c { left: 38%; top: 24%; width: 52%; height: 64%; z-index: 2; }
+  [data-mode="stacking"] .win-a { left: 22%; top: 18%; width: 54%; height: 66%; z-index: 3; }
+
+  [data-mode="scrolling"] .win-a { left: 10px; top: 10px; width: 46%; height: calc(100% - 20px); }
+  [data-mode="scrolling"] .win-b { left: calc(46% + 20px); top: 10px; width: 38%; height: calc(100% - 20px); }
+  [data-mode="scrolling"] .win-c { left: calc(84% + 30px); top: 10px; width: 34%; height: calc(100% - 20px); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-layout-demo]").forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>("[data-layout-btn]");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.layoutBtn || "tiling";
+        root.dataset.mode = mode;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,357 @@
+---
+import { DESKTOP_GALLERY } from "../data/gallery";
+import { getCopy, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const first = DESKTOP_GALLERY[0];
+const firstMeta = t.gallery.items[first.id];
+---
+
+<div class="cinema" data-cinema>
+  <div class="cinema-stage">
+    <div class="cinema-screen">
+      <video
+        data-cinema-video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={first.poster}
+      >
+        <source src={first.src} type="video/mp4" />
+        <span>{t.common.videoUnsupported}</span>
+      </video>
+    </div>
+
+    <div class="cinema-bar">
+      <div class="cinema-caption">
+        <strong data-cinema-title>{firstMeta.title}</strong>
+        <span data-cinema-kind>{firstMeta.kind}</span>
+      </div>
+      <button class="cinema-expand" type="button" data-cinema-fullscreen aria-label={t.gallery.openFullscreen}>
+        {t.gallery.openFullscreen} ↗
+      </button>
+    </div>
+  </div>
+
+  <div class="cinema-list" role="tablist">
+    {
+      DESKTOP_GALLERY.map((clip, i) => {
+        const meta = t.gallery.items[clip.id];
+        return (
+          <button
+            type="button"
+            role="tab"
+            class:list={["cinema-item", { "is-active": i === 0 }]}
+            aria-selected={i === 0 ? "true" : "false"}
+            data-cinema-item
+            data-src={clip.src}
+            data-poster={clip.poster}
+            data-title={meta.title}
+            data-kind={meta.kind}
+          >
+            <img src={clip.poster} alt="" width="160" height="90" loading="lazy" decoding="async" />
+            <div class="cinema-item-copy">
+              <div class="cinema-item-top">
+                <span class="cinema-item-title">{meta.title}</span>
+                {clip.shortcut && <kbd>{clip.shortcut}</kbd>}
+              </div>
+              <span class="cinema-item-kind">{meta.kind}</span>
+            </div>
+          </button>
+        );
+      })
+    }
+  </div>
+
+  <dialog class="cinema-dialog" data-cinema-dialog>
+    <div class="cinema-dialog-box">
+      <div class="cinema-dialog-head">
+        <div>
+          <strong data-dialog-title>{firstMeta.title}</strong>
+          <p data-dialog-kind>{firstMeta.kind}</p>
+        </div>
+        <button type="button" class="copy-btn" data-dialog-close>{t.common.close}</button>
+      </div>
+      <video data-dialog-video controls autoplay muted loop playsinline poster={first.poster}>
+        <source src={first.src} type="video/mp4" />
+      </video>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .cinema {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.85fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .cinema-screen {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #0b0a10;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  .cinema-screen video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .cinema-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.85rem;
+  }
+
+  .cinema-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .cinema-caption strong {
+    color: var(--ink);
+  }
+
+  .cinema-caption span {
+    color: var(--ink-3);
+  }
+
+  .cinema-expand {
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .cinema-expand:hover {
+    color: var(--ink);
+  }
+
+  .cinema-list {
+    display: grid;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .cinema-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: center;
+    text-align: left;
+    padding: 0.72rem 0.65rem 0.72rem 0.9rem;
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+  }
+
+  .cinema-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background-color 0.18s ease;
+  }
+
+  .cinema-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .cinema-item.is-active {
+    background: rgba(255, 255, 255, 0.045);
+  }
+
+  .cinema-item.is-active::before {
+    background: var(--accent);
+  }
+
+  .cinema-item img {
+    width: 76px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .cinema-item-copy {
+    display: grid;
+    gap: 0.14rem;
+    min-width: 0;
+  }
+
+  .cinema-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .cinema-item-title {
+    font-size: 0.9rem;
+    font-weight: 580;
+    color: var(--ink);
+  }
+
+  .cinema-item kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.1rem 0.38rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cinema-item-kind {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cinema-dialog {
+    padding: 0;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    background: #0d0c13;
+    color: var(--ink);
+    width: min(1080px, calc(100vw - 2rem));
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+  }
+
+  .cinema-dialog::backdrop {
+    background: rgba(5, 4, 9, 0.82);
+    backdrop-filter: blur(10px);
+  }
+
+  .cinema-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .cinema-dialog-head p {
+    margin: 0.12rem 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-3);
+  }
+
+  .cinema-dialog video {
+    width: 100%;
+    max-height: 78vh;
+    background: #000;
+  }
+
+  @media (max-width: 980px) {
+    .cinema {
+      grid-template-columns: 1fr;
+    }
+    .cinema-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cinema-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-cinema]").forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>("[data-cinema-video]");
+    const titleEl = root.querySelector<HTMLElement>("[data-cinema-title]");
+    const kindEl = root.querySelector<HTMLElement>("[data-cinema-kind]");
+    const items = root.querySelectorAll<HTMLButtonElement>("[data-cinema-item]");
+    const openBtn = root.querySelector<HTMLButtonElement>("[data-cinema-fullscreen]");
+    const dialog = root.querySelector<HTMLDialogElement>("[data-cinema-dialog]");
+    const dVideo = root.querySelector<HTMLVideoElement>("[data-dialog-video]");
+    const dTitle = root.querySelector<HTMLElement>("[data-dialog-title]");
+    const dKind = root.querySelector<HTMLElement>("[data-dialog-kind]");
+    const closeBtn = root.querySelector<HTMLButtonElement>("[data-dialog-close]");
+
+    let current = {
+      src: items[0]?.dataset.src || "",
+      poster: items[0]?.dataset.poster || "",
+      title: items[0]?.dataset.title || "",
+      kind: items[0]?.dataset.kind || "",
+    };
+
+    items.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        current = {
+          src: btn.dataset.src || "",
+          poster: btn.dataset.poster || "",
+          title: btn.dataset.title || "",
+          kind: btn.dataset.kind || "",
+        };
+        items.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        if (titleEl) titleEl.textContent = current.title;
+        if (kindEl) kindEl.textContent = current.kind;
+        if (video) {
+          video.poster = current.poster;
+          const source = video.querySelector("source");
+          if (source) source.src = current.src;
+          video.load();
+          video.play().catch(() => {});
+        }
+      });
+    });
+
+    openBtn?.addEventListener("click", () => {
+      if (!dialog) return;
+      if (dTitle) dTitle.textContent = current.title;
+      if (dKind) dKind.textContent = current.kind;
+      if (dVideo) {
+        dVideo.poster = current.poster;
+        const source = dVideo.querySelector("source");
+        if (source) source.src = current.src;
+        dVideo.load();
+        dVideo.play().catch(() => {});
+      }
+      dialog.showModal();
+    });
+
+    const close = () => {
+      dialog?.close();
+      dVideo?.pause();
+    };
+    closeBtn?.addEventListener("click", close);
+    dialog?.addEventListener("click", (e) => {
+      if (e.target === dialog) close();
+    });
+  });
+</script>

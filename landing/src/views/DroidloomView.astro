@@ -1,0 +1,829 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CodePanel from "../components/CodePanel.astro";
+import { LINKS } from "../data/links";
+import { getCopy, getPagePath, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const d = t.droidloomPage;
+
+const gpuOutput = `NVIDIA GPU 0000:04:00.0 (nvidia, /dev/dri/renderD128)
+AMD GPU 0000:0a:00.0 (amdgpu, /dev/dri/renderD129)
+GPU choice auto: Android renders on the NVIDIA GPU
+  0000:04:00.0 through droidloom-gpu-server (GPU forwarding)`;
+
+const installCmds = `curl -fLO https://denialwm.github.io/droidloom/install.sh
+less install.sh
+sh install.sh --gapps`;
+
+const runCmds = `droidloomctl start
+droidloomctl install ~/Downloads/app.apk
+droidloomctl launch com.android.settings`;
+---
+
+<BaseLayout locale={locale} page="droidloom">
+  <!-- Hero -->
+  <section class="dl-hero container">
+    <div>
+      <p class="kicker">{d.hero.badge}</p>
+
+      <h1>
+        {d.hero.titleLine1}<br />
+        {d.hero.titleStart}<span class="accent">{d.hero.titleAccent}</span>{d.hero.titleEnd}
+      </h1>
+
+      <p class="page-lede">{d.hero.lede}</p>
+
+      <div class="actions" style="margin-top:1.5rem">
+        <a class="button button-primary" href="#try">
+          <span>{d.hero.tryCta}</span>
+          <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+        </a>
+        <a class="button" href={LINKS.githubDroidloom} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <a class="media-rounded" href="/assets/droidloom-pad-apps.webp" target="_blank" rel="noopener noreferrer">
+        <img
+          src="/assets/droidloom-pad-apps.webp"
+          width="2000"
+          height="1415"
+          alt={d.hero.shotAlt}
+          decoding="async"
+          fetchpriority="high"
+        />
+      </a>
+      <figcaption>{d.hero.shotCaption}</figcaption>
+    </figure>
+  </section>
+
+  <!-- Architecture: 4 horizontal hairline columns -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{d.why.eyebrow}</p>
+        <h2>{d.why.heading}</h2>
+      </div>
+      <p class="section-intro">{d.why.intro}</p>
+    </div>
+
+    <div class="cols-4">
+      {
+        d.why.cards.map((card) => (
+          <div class="ed-item">
+            <p class="ed-tag">{card.index}</p>
+            <h3>{card.title}</h3>
+            <p>{card.copy}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Desktop integration -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">{d.integration.eyebrow}</p>
+      <h2>{d.integration.heading}</h2>
+    </div>
+
+    <div class="dl-split">
+      <div class="dl-feature-grid">
+        {
+          d.integration.items.map((item) => (
+            <div class="ed-item">
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <figure class="shot dl-sticky-shot">
+        <a class="media-rounded" href="/assets/droidloom-pad-quad.webp" target="_blank" rel="noopener noreferrer">
+          <img
+            src="/assets/droidloom-pad-quad.webp"
+            width="1600"
+            height="1132"
+            alt={d.integration.shotAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <figcaption>{d.integration.shotCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Denial protocols -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{d.denial.eyebrow}</p>
+        <h2>{d.denial.heading}</h2>
+      </div>
+      <p class="section-intro">{d.denial.intro}</p>
+    </div>
+
+    <div class="dl-protocol-split">
+      <div class="dl-protocols">
+        {
+          d.denial.protocols.map((proto) => (
+            <div class="ed-item">
+              <p class="proto-name"><code>{proto.name}</code></p>
+              <h3>{proto.title}</h3>
+              <p>{proto.copy}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <figure class="shot dl-phone-shot">
+        <a class="media-rounded" href="/assets/droidloom-phone-insets.webp" target="_blank" rel="noopener noreferrer">
+          <img
+            src="/assets/droidloom-phone-insets.webp"
+            width="900"
+            height="2001"
+            alt={d.denial.shotAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <figcaption>{d.denial.shotCaption}</figcaption>
+      </figure>
+    </div>
+
+    <p class="note-line">
+      {d.denial.notePrefix}<a class="text-link" href={LINKS.githubDroidloomContracts} target="_blank" rel="noopener noreferrer">{d.denial.noteLink}</a>{d.denial.noteSuffix}
+    </p>
+  </section>
+
+  <!-- ARM64 + x86_64/Teto: two balanced horizontal rows (no stretched cards!) -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">{d.runs.eyebrow}</p>
+      <h2>{d.runs.heading}</h2>
+    </div>
+
+    <div class="platform-rows">
+      <div class="platform-row">
+        <div class="platform-copy">
+          <p class="ed-tag">{d.runs.arm.tag}</p>
+          <h3>{d.runs.arm.title}</h3>
+          <p>{d.runs.arm.copy}</p>
+        </div>
+        <figure class="shot">
+          <a class="media-rounded" href="/assets/droidloom-pad-endfield.webp" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/droidloom-pad-endfield.webp" width="1600" height="1132" alt={d.runs.arm.shotAlt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{d.runs.arm.shotCaption}</figcaption>
+        </figure>
+      </div>
+
+      <div class="platform-row">
+        <div class="platform-copy">
+          <a class="teto-banner" href={LINKS.githubTeto} target="_blank" rel="noopener noreferrer">
+            <img src="/assets/teto-banner.webp" width="2000" height="667" alt={d.runs.x86.bannerAlt} loading="lazy" decoding="async" />
+          </a>
+          <p class="ed-tag">{d.runs.x86.tag}</p>
+          <h3>{d.runs.x86.title}</h3>
+          <p>
+            {d.runs.x86.copyPrefix}<a class="text-link" href={LINKS.githubTeto} target="_blank" rel="noopener noreferrer">{d.runs.x86.copyLink}</a>{d.runs.x86.copySuffix}
+          </p>
+          <div class="game-list">
+            <span>Neverness to Everness</span>
+            <span>Brawl Stars</span>
+            <span>Clash of Clans</span>
+          </div>
+        </div>
+        <figure class="shot">
+          <a class="media-rounded" href="/assets/droidloom-desktop-teto.webp" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/droidloom-desktop-teto.webp" width="2000" height="1124" alt={d.runs.x86.shotAlt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{d.runs.x86.shotCaption}</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="nudge-bar">
+      <p><strong>{d.runs.nudgeLead}</strong> {d.runs.nudgeBody}</p>
+      <a class="button" href={getPagePath("support", locale)}>{d.runs.nudgeCta}</a>
+    </div>
+  </section>
+
+  <!-- NVIDIA GPU forwarding -->
+  <section class="container page-section" id="nvidia" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{d.nvidia.eyebrow}</p>
+        <h2>{d.nvidia.heading}</h2>
+      </div>
+      <p class="section-intro">{d.nvidia.intro}</p>
+    </div>
+
+    <div class="kpi-strip">
+      {
+        d.nvidia.stats.map((st) => (
+          <div class="kpi-cell">
+            <div class="kpi-val">
+              {st.value}{st.unit && <small>{st.unit}</small>}
+            </div>
+            <p>{st.label}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="fwd-journey">
+      <figure class="shot fwd-diagram-wrap">
+        <svg viewBox="0 0 800 730" role="img" aria-label={d.nvidia.diagram.label}>
+          <rect class="fwd-zone" x="40" y="16" width="720" height="330" rx="14"></rect>
+          <text class="fwd-zone-label" x="62" y="42">{d.nvidia.diagram.cell}</text>
+          <rect class="fwd-zone fwd-zone--host" x="40" y="406" width="720" height="306" rx="14"></rect>
+          <text class="fwd-zone-label fwd-zone-label--host" x="62" y="432">{d.nvidia.diagram.host}</text>
+
+          <g aria-hidden="true">
+            <rect class="fwd-slot is-full" x="132" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot is-full" x="150" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot is-full" x="168" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot" x="186" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot" x="204" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot" x="222" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot" x="240" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot" x="258" y="362" width="14" height="14" rx="3"></rect>
+            <rect class="fwd-slot" x="276" y="362" width="14" height="14" rx="3"></rect>
+            <text class="fwd-band" x="132" y="396">{d.nvidia.diagram.ring}</text>
+            <text class="fwd-band" x="440" y="374">{d.nvidia.diagram.socket1}</text>
+            <text class="fwd-band" x="440" y="392">{d.nvidia.diagram.socket2}</text>
+          </g>
+
+          <path id="fwd-route" class="fwd-wire" d="M220,86 L220,646 L580,646 L580,466"></path>
+          <path id="fwd-side" class="fwd-wire fwd-wire--side" d="M440,176 C 400,176 400,266 360,266"></path>
+
+          <g class="fwd-node"><rect x="80" y="56" width="280" height="60" rx="10"></rect><text class="fwd-num" x="338" y="82">1</text><text class="fwd-name" x="100" y="82">{d.nvidia.steps[0].title}</text><text class="fwd-sub" x="100" y="102">{d.nvidia.diagram.appSub}</text></g>
+          <g class="fwd-node"><rect x="80" y="146" width="280" height="60" rx="10"></rect><text class="fwd-num" x="338" y="172">2</text><text class="fwd-name" x="100" y="172">ANGLE</text><text class="fwd-sub" x="100" y="192">OpenGL ES 3.2 → Vulkan</text></g>
+          <g class="fwd-node"><rect x="80" y="236" width="280" height="60" rx="10"></rect><text class="fwd-num" x="338" y="262">3</text><text class="fwd-name" x="100" y="262">vulkan.droidloom</text><text class="fwd-sub" x="100" y="282">{d.nvidia.diagram.icdSub}</text></g>
+          <g class="fwd-node"><rect x="440" y="146" width="280" height="60" rx="10"></rect><text class="fwd-name" x="460" y="172">SurfaceFlinger</text><text class="fwd-sub" x="460" y="192">{d.nvidia.diagram.sfSub}</text></g>
+          <g class="fwd-node fwd-node--host"><rect x="80" y="436" width="280" height="60" rx="10"></rect><text class="fwd-num" x="338" y="462">4</text><text class="fwd-name" x="100" y="462">droidloom-gpu-server</text><text class="fwd-sub" x="100" y="482">{d.nvidia.diagram.serverSub}</text></g>
+          <g class="fwd-node fwd-node--host"><rect x="80" y="526" width="280" height="60" rx="10"></rect><text class="fwd-num" x="338" y="552">5</text><text class="fwd-name" x="100" y="552">{d.nvidia.steps[4].title}</text><text class="fwd-sub" x="100" y="572">{d.nvidia.diagram.driverSub}</text></g>
+          <g class="fwd-node fwd-node--host"><rect x="80" y="616" width="280" height="60" rx="10"></rect><text class="fwd-num" x="338" y="642">6</text><text class="fwd-name" x="100" y="642">{d.nvidia.steps[5].title}</text><text class="fwd-sub" x="100" y="662">{d.nvidia.diagram.gpuSub}</text></g>
+          <g class="fwd-node fwd-node--host"><rect x="440" y="616" width="280" height="60" rx="10"></rect><text class="fwd-num" x="698" y="642">7</text><text class="fwd-name" x="460" y="642">{d.nvidia.steps[6].title}</text><text class="fwd-sub" x="460" y="662">{d.nvidia.diagram.bufferSub}</text></g>
+          <g class="fwd-node fwd-node--host"><rect x="440" y="526" width="280" height="60" rx="10"></rect><text class="fwd-num" x="698" y="552">8</text><text class="fwd-name" x="460" y="552">droidloom-wayland</text><text class="fwd-sub" x="460" y="572">{d.nvidia.diagram.presenterSub}</text></g>
+          <g class="fwd-node fwd-node--host"><rect x="440" y="436" width="280" height="60" rx="10"></rect><text class="fwd-num" x="698" y="462">9</text><text class="fwd-name" x="460" y="462">{d.nvidia.steps[8].title}</text><text class="fwd-sub" x="460" y="482">{d.nvidia.diagram.compositorSub}</text></g>
+
+          <g aria-hidden="true">
+            <circle class="fwd-packet" r="5"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;0.62" keyTimes="0;1" calcMode="linear"><mpath href="#fwd-route"></mpath></animateMotion></circle>
+            <circle class="fwd-packet" r="5"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" keyPoints="0;0.62" keyTimes="0;1" calcMode="linear"><mpath href="#fwd-route"></mpath></animateMotion></circle>
+            <circle class="fwd-packet" r="5"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" keyPoints="0;0.62" keyTimes="0;1" calcMode="linear"><mpath href="#fwd-route"></mpath></animateMotion></circle>
+            <circle class="fwd-packet" r="5"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" keyPoints="0;0.62" keyTimes="0;1" calcMode="linear"><mpath href="#fwd-route"></mpath></animateMotion></circle>
+            <circle class="fwd-packet" r="4"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#fwd-side"></mpath></animateMotion></circle>
+            <rect class="fwd-packet fwd-packet--frame" x="-7" y="-5" width="14" height="10" rx="2"><animateMotion dur="3.2s" begin="1.2s" repeatCount="indefinite" keyPoints="0.62;1" keyTimes="0;1" calcMode="linear"><mpath href="#fwd-route"></mpath></animateMotion></rect>
+            <rect class="fwd-packet fwd-packet--frame" x="-7" y="-5" width="14" height="10" rx="2"><animateMotion dur="3.2s" begin="2.8s" repeatCount="indefinite" keyPoints="0.62;1" keyTimes="0;1" calcMode="linear"><mpath href="#fwd-route"></mpath></animateMotion></rect>
+          </g>
+        </svg>
+        <figcaption>{d.nvidia.diagram.caption}</figcaption>
+      </figure>
+
+      <ol class="fwd-steps">
+        {
+          d.nvidia.steps.map((st, idx) => (
+            <li>
+              <span class="fwd-step-num">{idx + 1}</span>
+              <div>
+                <h3>{st.title}</h3>
+                <p>{st.copy}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <h3 class="sub-heading">{d.nvidia.addsTitle}</h3>
+    <div class="cols-4">
+      {
+        d.nvidia.adds.map((item) => (
+          <div class="ed-item">
+            <p class="ed-tag">{item.tag}</p>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="cols-2" style="margin-top:2.25rem">
+      <div class="ed-item">
+        <p class="ed-tag">{d.nvidia.cost.tag}</p>
+        <h3>{d.nvidia.cost.title}</h3>
+        <div class="meter-group">
+          <p class="meter-label">{d.nvidia.cost.draw}</p>
+          <div class="meter-row"><span>{d.nvidia.cost.direct}</span><div class="meter-track"><div class="meter-fill" style="width:94.4%"></div></div><span class="meter-val">34 ns</span></div>
+          <div class="meter-row"><span>{d.nvidia.cost.forwarded}</span><div class="meter-track"><div class="meter-fill meter-fill--fwd" style="width:100%"></div></div><span class="meter-val">36 ns</span></div>
+        </div>
+        <div class="meter-group">
+          <p class="meter-label">{d.nvidia.cost.timeline}</p>
+          <div class="meter-row"><span>{d.nvidia.cost.direct}</span><div class="meter-track"><div class="meter-fill" style="width:66%"></div></div><span class="meter-val">37.6 µs</span></div>
+          <div class="meter-row"><span>{d.nvidia.cost.forwarded}</span><div class="meter-track"><div class="meter-fill meter-fill--fwd" style="width:100%"></div></div><span class="meter-val">57 µs</span></div>
+        </div>
+      </div>
+
+      <div class="ed-item">
+        <p class="ed-tag">{d.nvidia.setup.tag}</p>
+        <h3>{d.nvidia.setup.title}</h3>
+        <p style="margin-bottom:1rem">{d.nvidia.setup.copy}</p>
+        <CodePanel
+          id="droidloom-gpu-out"
+          title="droidloomctl gpu"
+          code={gpuOutput}
+          copyLabel=""
+          copiedLabel=""
+          copyButtonText=""
+          showCopy={false}
+        />
+      </div>
+    </div>
+
+    <p class="note-line">{d.nvidia.note}</p>
+  </section>
+
+  <!-- Waydroid comparison (3-column clean typographic grid, zero card clutter) -->
+  <section class="container page-section" id="waydroid" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{d.waydroid.eyebrow}</p>
+        <h2>{d.waydroid.heading}</h2>
+      </div>
+      <p class="section-intro">{d.waydroid.intro}</p>
+    </div>
+
+    <div class="cols-2">
+      <div class="ed-item">
+        <p class="ed-tag">{d.waydroid.sameTag}</p>
+        <h3>{d.waydroid.sameTitle}</h3>
+        <ul class="bullet-list">
+          {d.waydroid.sameItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="ed-item">
+        <p class="ed-tag">{d.waydroid.theirsTag}</p>
+        <h3>{d.waydroid.theirsTitle}</h3>
+        <ul class="bullet-list">
+          {d.waydroid.theirsItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">{d.waydroid.oursTitle}</h3>
+    <div class="cols-3">
+      {
+        d.waydroid.oursItems.map((item) => (
+          <div class="ed-item">
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="note-line">
+      {d.waydroid.notePrefix}<a class="text-link" href={LINKS.githubWaydroid} target="_blank" rel="noopener noreferrer">{d.waydroid.noteLink}</a>{d.waydroid.noteSuffix}
+    </p>
+  </section>
+
+  <!-- Try the preview -->
+  <section class="container page-section" id="try" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{d.try.eyebrow}</p>
+        <h2>{d.try.heading}</h2>
+      </div>
+      <p class="section-intro">
+        {d.try.introPrefix}<a class="text-link" href={`${LINKS.githubDroidloomInstall}#nixos`} target="_blank" rel="noopener noreferrer">{d.try.introLink}</a>{d.try.introSuffix}
+      </p>
+    </div>
+
+    <div class="try-list">
+      <div class="try-row">
+        <div>
+          <p class="ed-tag">01</p>
+          <h3>{d.try.installTitle}</h3>
+          <p class="try-copy">{d.try.installCopy}</p>
+        </div>
+        <CodePanel
+          id="dl-install-cmds"
+          title={d.try.installPanel}
+          code={installCmds}
+          copyLabel={d.try.installCopyLabel}
+          copiedLabel={t.common.copied}
+          copyButtonText={t.common.copy}
+        />
+      </div>
+
+      <div class="try-row">
+        <div>
+          <p class="ed-tag">02</p>
+          <h3>{d.try.runTitle}</h3>
+          <p class="try-copy">{d.try.runCopy}</p>
+        </div>
+        <CodePanel
+          id="dl-run-cmds"
+          title={d.try.runPanel}
+          code={runCmds}
+          copyLabel={d.try.runCopyLabel}
+          copiedLabel={t.common.copied}
+          copyButtonText={t.common.copy}
+        />
+      </div>
+    </div>
+
+    <div class="actions" style="margin-top:1.5rem">
+      <a class="button button-primary" href={LINKS.githubDroidloomInstall} target="_blank" rel="noopener noreferrer">
+        <span>{d.try.guide}</span>
+        <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+      </a>
+      <a class="button" href={LINKS.githubDroidloomBuild} target="_blank" rel="noopener noreferrer">
+        {d.try.build} ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dl-hero {
+    padding-block: clamp(2.2rem, 4.5vw, 3.8rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .dl-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+    gap: 2rem 3rem;
+    align-items: start;
+  }
+
+  .dl-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 2rem;
+  }
+
+  .dl-sticky-shot {
+    position: sticky;
+    top: 5rem;
+  }
+
+  .dl-protocol-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.5fr);
+    gap: 2rem 3.5rem;
+    align-items: center;
+  }
+
+  .dl-protocols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.25rem;
+  }
+
+  .proto-name {
+    margin: 0 0 0.55rem !important;
+  }
+
+  .dl-phone-shot {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  /* Two horizontal platform rows (fixes stretched cards completely) */
+  .platform-rows {
+    display: grid;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .platform-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+    gap: 2rem 3.5rem;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .platform-copy p {
+    margin: 0.55rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+
+  .teto-banner {
+    display: block;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .game-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.84rem;
+    color: var(--accent);
+  }
+
+  /* KPI strip (no card boxes) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 2.25rem;
+  }
+
+  .kpi-cell {
+    padding: 1.35rem 1.5rem 1.35rem 0;
+  }
+
+  .kpi-cell + .kpi-cell {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .kpi-val {
+    font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+    font-weight: 660;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .kpi-val small {
+    font-size: 0.56em;
+    margin-left: 0.14em;
+    color: var(--accent);
+  }
+
+  .kpi-cell p {
+    margin: 0.45rem 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+
+  /* NVIDIA diagram + steps */
+  .fwd-journey {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .fwd-diagram-wrap {
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+  }
+
+  .fwd-zone {
+    fill: rgba(184, 158, 247, 0.04);
+    stroke: rgba(184, 158, 247, 0.25);
+    stroke-width: 1.3;
+  }
+
+  .fwd-zone--host {
+    fill: rgba(125, 211, 252, 0.035);
+    stroke: rgba(125, 211, 252, 0.25);
+  }
+
+  .fwd-zone-label {
+    fill: #bba6f7;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  .fwd-zone-label--host {
+    fill: #8ecae6;
+  }
+
+  .fwd-slot {
+    fill: rgba(255, 255, 255, 0.05);
+    stroke: rgba(255, 255, 255, 0.16);
+  }
+
+  .fwd-slot.is-full {
+    fill: rgba(184, 158, 247, 0.5);
+    stroke: #bba6f7;
+  }
+
+  .fwd-band {
+    fill: #8c86a3;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .fwd-wire {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 2.2;
+    stroke-dasharray: 5 5;
+  }
+
+  .fwd-wire--side {
+    stroke: rgba(184, 158, 247, 0.35);
+  }
+
+  .fwd-node rect {
+    fill: #141220;
+    stroke: rgba(184, 158, 247, 0.3);
+    stroke-width: 1.2;
+  }
+
+  .fwd-node--host rect {
+    fill: #101520;
+    stroke: rgba(125, 211, 252, 0.3);
+  }
+
+  .fwd-num {
+    fill: rgba(255, 255, 255, 0.35);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .fwd-name {
+    fill: #f4f2f8;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 580;
+  }
+
+  .fwd-sub {
+    fill: #948ea8;
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+
+  .fwd-packet {
+    fill: #c4b5fd;
+  }
+
+  .fwd-packet--frame {
+    fill: #7dd3fc;
+  }
+
+  .fwd-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .fwd-steps li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.72rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .fwd-step-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 0.1rem;
+  }
+
+  .fwd-steps h3 {
+    font-size: 0.94rem;
+  }
+
+  .fwd-steps p {
+    margin: 0.18rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+
+  .sub-heading {
+    margin: 2.25rem 0 1.25rem;
+    font-size: clamp(1.22rem, 1.9vw, 1.5rem);
+  }
+
+  .meter-group {
+    margin-top: 1.15rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .meter-label {
+    margin: 0 !important;
+    font-size: 0.83rem !important;
+    font-weight: 580;
+    color: var(--ink) !important;
+  }
+
+  .meter-row {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) 56px;
+    gap: 0.7rem;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+  }
+
+  .meter-track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .meter-fill--fwd {
+    background: var(--accent-solid);
+  }
+
+  .meter-val {
+    font-family: var(--font-mono);
+    text-align: right;
+    color: var(--ink);
+  }
+
+  .bullet-list {
+    margin: 0.75rem 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.48rem;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  .try-list {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .try-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .try-copy {
+    margin: 0.45rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 1024px) {
+    .kpi-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kpi-cell + .kpi-cell {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .dl-hero,
+    .dl-split,
+    .dl-protocol-split,
+    .platform-row,
+    .fwd-journey,
+    .try-row {
+      grid-template-columns: 1fr;
+    }
+    .dl-feature-grid,
+    .dl-protocols {
+      grid-template-columns: 1fr;
+    }
+    .dl-sticky-shot {
+      position: static;
+    }
+  }
+</style>

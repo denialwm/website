@@ -1,0 +1,387 @@
+---
+import { DEVICES, type DeviceEntry, type SupportState } from "../data/devices";
+import { getCopy, getManualUrl, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const d = t.mobilePage.devices;
+const installUrl = getManualUrl(locale, "docs/install-on-a-phone/");
+
+const phoneCount = DEVICES.filter((x) => x.kind === "phone").length;
+const tabletCount = DEVICES.filter((x) => x.kind === "tablet").length;
+const installableCount = DEVICES.filter((x) => x.installable).length;
+
+type FeatureKey =
+  | "touchShell"
+  | "wifi"
+  | "bluetooth"
+  | "speakers"
+  | "fastCharging"
+  | "microphone"
+  | "camera"
+  | "fingerprint"
+  | "mobileData"
+  | "modem"
+  | "displayOut";
+
+const featureKeys: FeatureKey[] = [
+  "touchShell",
+  "wifi",
+  "bluetooth",
+  "speakers",
+  "fastCharging",
+  "microphone",
+  "camera",
+  "fingerprint",
+  "mobileData",
+  "modem",
+  "displayOut",
+];
+
+function summarize(dev: DeviceEntry) {
+  const items = featureKeys
+    .map((key) => ({ key, state: dev[key] as SupportState }))
+    .filter((x) => x.state !== "na" && x.state !== "unknown");
+  const working = items.filter((x) => x.state === "yes" || x.state === "supervooc").length;
+  const total = items.length;
+  const pct = total > 0 ? Math.round((working / total) * 100) : 0;
+  return { items, working, total, pct };
+}
+
+function statusKind(state: SupportState): "yes" | "partial" | "no" {
+  if (state === "yes" || state === "supervooc") return "yes";
+  if (state === "partial") return "partial";
+  return "no";
+}
+---
+
+<div class="roster" data-device-matrix>
+  <div class="roster-bar">
+    <div class="roster-tabs" role="tablist">
+      <button type="button" class="roster-tab is-active" data-dm-filter="all" aria-selected="true">
+        {d.filters.all} <span>{DEVICES.length}</span>
+      </button>
+      <button type="button" class="roster-tab" data-dm-filter="phone" aria-selected="false">
+        {d.filters.phone} <span>{phoneCount}</span>
+      </button>
+      <button type="button" class="roster-tab" data-dm-filter="tablet" aria-selected="false">
+        {d.filters.tablet} <span>{tabletCount}</span>
+      </button>
+      <button type="button" class="roster-tab" data-dm-filter="installable" aria-selected="false">
+        {d.filters.installable} <span>{installableCount}</span>
+      </button>
+    </div>
+
+    <div class="roster-legend" aria-hidden="true">
+      <span><i class="dot dot--yes"></i>{d.states.yes}</span>
+      <span><i class="dot dot--partial"></i>{d.states.partial}</span>
+      <span><i class="dot dot--no"></i>{d.states.notYet}</span>
+    </div>
+  </div>
+
+  <ul class="roster-list">
+    {
+      DEVICES.map((dev) => {
+        const { items, working, total, pct } = summarize(dev);
+        return (
+          <li class="roster-row" data-kind={dev.kind} data-installable={dev.installable ? "true" : "false"}>
+            <div class="roster-id">
+              <div class="roster-name-line">
+                <h3>{dev.name}</h3>
+                {dev.installable && (
+                  <a class="roster-install" href={installUrl} target="_blank" rel="noopener noreferrer">
+                    {d.install} ↗
+                  </a>
+                )}
+              </div>
+              <div class="roster-sub">
+                <span>{dev.kind === "phone" ? d.phone : d.tablet}</span>
+                <span aria-hidden="true">·</span>
+                {dev.credit.url ? (
+                  <a class="roster-credit" href={dev.credit.url} target="_blank" rel="noopener noreferrer">
+                    {dev.credit.name}
+                  </a>
+                ) : (
+                  <span>{dev.credit.name}</span>
+                )}
+              </div>
+            </div>
+
+            <div class="roster-score" aria-label={`${working} / ${total}`}>
+              <span class="roster-ratio">{working}/{total}</span>
+              <div class="roster-track">
+                <div class:list={["roster-fill", { "is-full": working === total }]} style={`width:${pct}%`}></div>
+              </div>
+            </div>
+
+            <div class="roster-caps">
+              {items.map(({ key, state }) => {
+                const kind = statusKind(state);
+                const label =
+                  state === "supervooc"
+                    ? `${d.columns[key]} (${d.states.supervooc})`
+                    : state === "untested"
+                      ? `${d.columns[key]} · ${d.states.untested}`
+                      : d.columns[key];
+                return (
+                  <span class:list={["cap", `cap--${kind}`]}>
+                    <i class:list={["dot", `dot--${kind}`]} aria-hidden="true"></i>
+                    <span>{label}</span>
+                  </span>
+                );
+              })}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .roster-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .roster-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .roster-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .roster-tab span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-3);
+  }
+
+  .roster-tab:hover {
+    color: var(--ink);
+  }
+
+  .roster-tab.is-active {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.065);
+    border-color: var(--hairline-strong);
+  }
+
+  .roster-tab.is-active span {
+    color: var(--accent);
+  }
+
+  .roster-legend {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+  }
+
+  .roster-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot--yes {
+    background: var(--emerald);
+  }
+
+  .dot--partial {
+    background: var(--amber);
+  }
+
+  .dot--no {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .roster-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .roster-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 270px) 108px minmax(0, 1fr);
+    gap: 0.85rem 2rem;
+    align-items: center;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .roster-row:last-child {
+    border-bottom: 0;
+  }
+
+  .roster-row[hidden] {
+    display: none;
+  }
+
+  .roster-name-line {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .roster-name-line h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  .roster-install {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--emerald);
+    transition: opacity 0.15s ease;
+  }
+
+  .roster-install:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .roster-sub {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.22rem;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+  }
+
+  .roster-credit {
+    color: var(--ink-2);
+  }
+
+  .roster-credit:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .roster-score {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .roster-ratio {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .roster-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .roster-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .roster-fill.is-full {
+    background: var(--emerald);
+  }
+
+  .roster-caps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem 1.05rem;
+  }
+
+  .cap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.81rem;
+    line-height: 1.4;
+  }
+
+  .cap--yes {
+    color: var(--ink);
+  }
+
+  .cap--partial {
+    color: #f3d58d;
+  }
+
+  .cap--no {
+    color: var(--ink-3);
+    opacity: 0.72;
+  }
+
+  @media (max-width: 960px) {
+    .roster-row {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 0.65rem 1rem;
+    }
+    .roster-caps {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-device-matrix]").forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>("[data-dm-filter]");
+    const rows = root.querySelectorAll<HTMLLIElement>(".roster-row");
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.dmFilter || "all";
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        rows.forEach((row) => {
+          const match =
+            mode === "all" ||
+            (mode === "installable" && row.dataset.installable === "true") ||
+            row.dataset.kind === mode;
+          row.hidden = !match;
+        });
+      });
+    });
+  });
+</script>

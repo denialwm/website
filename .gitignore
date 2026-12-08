@@ -2,4 +2,7 @@
 /manual/resources/_gen/
 /manual/.hugo_build.lock
 /landing/_fragments/
+/landing/dist/
+/landing/node_modules/
+/landing/.astro/
 */launch.json

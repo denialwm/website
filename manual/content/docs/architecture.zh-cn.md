@@ -26,31 +26,51 @@ Rust、Smithay 与仓库内的 Volition 显示组件负责：
 - 网络、蓝牙、媒体、电池与电源模式的桌面服务客户端；
 - 把应用纹理和桌面外壳界面合成为桌面场景。
 
-`denial-settings` 是独立的 Flutter Wayland 应用，通过带版本的控制套接字与
-`deniald` 通信，因此它的渲染负载与嵌入式桌面外壳隔离，验证和持久化仍由合成器负责。
-`denial-portal` 通过标准桌面 Settings Portal 公布已提交的配色与强调色。
+`denial-settings`（以及欢迎应用）是独立的原生 GPUI Wayland 应用，使用 Vulkan 绘制
+（`org.denialwm.Settings` 与 `org.denialwm.Welcome`），在桌面和手机上共用同一程序。它通过带版本的控制套接字与
+`deniald` 通信，因此渲染负载与嵌入式外壳隔离，验证与持久化仍由合成器负责。
+`denial-portal` 通过标准桌面 Portal 公布已提交的配色、强调色以及权限弹窗。
 
-## 帧路径
+## Stagecraft 与帧路径
 
-Wayland 客户端缓冲区保持为原生资源，并作为 Flutter 外部纹理导入。Dart 构建一个跨越
-全部输出的逻辑场景。Denial 的 Flutter 分支会把该保留场景中的对应部分投影到各物理
-输出自己的合成器帧缓冲池：
+Stagecraft 是 Denial 的渲染架构。在 Vulkan 上，Denial 完全跳过 Impeller：
+Flutter 负责运行 Dart 组件树、布局、手势与动画，并将包含直接绘制指令、外部纹理和材质切口的
+有序场景直接交给 `deniald` 内的 `denial-stagecraft`。Stagecraft 在单个 Vulkan 通道中直接渲染
+外壳界面、零拷贝客户端窗口、模糊、实时玻璃与 10-bit 色彩调色。外壳和插件保持普通 Flutter 写法，
+无需任何 Stagecraft 专用代码。
 
 ```text
-Wayland 客户端 ──> Rust / Smithay ──> 外部纹理 ──> 逻辑 Flutter 场景
-        输入  <──── 原生路由  <──── 桌面外壳命中区域 <──────────┘
-                                                               │
-显示器 A <── Volition / 原子 KMS <── 原生栅栏 <── 输出 A 缓冲池
-显示器 B <── Volition / 原子 KMS <── 原生栅栏 <── 输出 B 缓冲池
+Wayland / Xwayland 客户端 ──> 原生 DMA-BUF ──┐
+                                              ├──> denial-stagecraft (Vulkan) ──> 输出缓冲池 ──> Volition / 原子 KMS
+Flutter / Dart 外壳 ──> 直接绘制指令与切口 ───┘         （跳过 Impeller）                                 ▲
+                                                                                                         │
+不透明全屏客户端 ────────────────────────── Direct scanout（主显示平面）─────────────────────────────────┘
 ```
 
-正常 Flutter 路径不再使用共享扫描图集。每个输出都在该连接器的物理模式尺寸下拥有轮换的
-缓冲池：三个缓冲区，输出提前渲染时为四个。Embedder 的 `FlutterCompositor` backing-store 回调把已授权的帧缓冲借给
-Flutter，并把完成的缓冲区、损伤区域和原生 GPU 栅栏交回 Rust。KMS 仍占有的缓冲区不会
-被再次渲染。
+Stagecraft 由两部分组成：
 
-当截图或整个桌面的 screencopy 需要统一图像时，Denial 会临时把当前输出缓冲区组装为
-桌面图集。该捕获表示不会用于正常扫描显示。
+- **场景编排（Flutter 分支）：**在 preroll 阶段，层树直接输出绘制记录（形状、圆角矩形、路径、
+  裁剪、文字字形图集与图片），并在客户端窗口（`WindowSurfaceLayer`）、背景模糊/玻璃
+  （`BackdropFilterLayer`）与外部纹理（`TextureLayer`）处标记**切口**。外部客户端缓冲区和
+  视频壁纸绝不会被光栅化进外壳表面。
+- **直接绘制 Vulkan 渲染器（`denial-stagecraft`）：**在单个 Vulkan 提交中直接执行编排好的
+  显示列表，具备无 SSBO 快速路径、遮挡剔除、硬件清屏折叠、37-tap 模糊、磨砂缓存、实时玻璃折射、
+  零拷贝客户端 DMA-BUF 采样以及 10-bit EDID 色域校正或 3D `.cube` LUT，并通过 `IN_FENCE_FD`
+  进行显式 GPU 同步。Vulkan 路径完全跳过 Impeller；仅在无法开启 Vulkan 的设备上回退到 Impeller GLES。
+
+每个输出在连接器的物理模式尺寸下拥有独立的轮换缓冲池（三个缓冲区，提前渲染时为四个）。
+KMS 仍占有的缓冲区绝不会被再次渲染。截图或整桌面 screencopy 按需组装统一图像，正常显示不使用共享图集。
+
+## Direct scanout 与显示平面
+
+当焦点全屏客户端的缓冲区不透明、覆盖整块输出且上方没有软件光标时，Denial 会绕过合成，
+直接把客户端的 DMA-BUF 放到显示器的 KMS 主平面上。驱动在原子测试提交中接受该排列并稳定保持半秒后，
+即切换为直出。
+
+- 绘制在全屏内容上方的外壳元素（例如移动端手势条）会放入透明缓冲区，由硬件叠加平面显示。
+- 只要显示硬件支持，YCbCr 视频（如动态壁纸）以及缩放或预旋转的缓冲区同样可以直接扫描输出。
+- 屏幕捕获、截图与亮屏唤醒会自动切回合成帧。若驱动拒绝某个排列，Denial 会安全回退为合成；
+  连续拒绝八次则在当前会话中关闭直出。可设置 `DENIAL_PLANES=observe` 或 `off` 强制走合成路径。
 
 ## 独立输出时钟
 

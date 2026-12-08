@@ -1,0 +1,123 @@
+---
+import { LINKS } from "../data/links";
+import { getCopy, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+---
+
+<dialog
+  class="installer-dialog"
+  id="installer-dialog"
+  data-installer-dialog
+  data-loading-text={t.install.installer.loading}
+  data-error-text={t.install.installer.loadError}
+  data-source-url={LINKS.installerScript}
+>
+  <div class="installer-box">
+    <div class="installer-head">
+      <div>
+        <p class="ed-tag" style="margin-bottom:0.2rem">{t.install.installer.sourceLabel}</p>
+        <h3>{t.install.installer.title}</h3>
+      </div>
+      <div class="actions">
+        <button
+          class="copy-btn"
+          type="button"
+          data-copy-target="installer-source-code"
+          data-copied-label={t.common.copied}
+        >
+          <svg class="icon-copy" aria-hidden="true"><use href="#copy-icon"></use></svg>
+          <svg class="icon-check" aria-hidden="true"><use href="#check-icon"></use></svg>
+          <span data-copy-label>{t.common.copy}</span>
+        </button>
+        <button class="copy-btn" type="button" data-installer-close>{t.common.close}</button>
+      </div>
+    </div>
+    <pre class="installer-pre"><code id="installer-source-code">{t.install.installer.loading}</code></pre>
+  </div>
+</dialog>
+
+<style>
+  .installer-dialog {
+    padding: 0;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    background: #0d0c13;
+    color: var(--ink);
+    width: min(860px, calc(100vw - 2rem));
+    max-height: 82vh;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+  }
+
+  .installer-dialog::backdrop {
+    background: rgba(5, 4, 9, 0.82);
+    backdrop-filter: blur(10px);
+  }
+
+  .installer-box {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: 82vh;
+  }
+
+  .installer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .installer-pre {
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    background: #07060b;
+  }
+
+  .installer-pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-installer-dialog]");
+  const codeEl = document.getElementById("installer-source-code");
+  let loaded = false;
+
+  document.querySelectorAll<HTMLButtonElement>("[data-installer-open]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!dialog) return;
+      dialog.showModal();
+      if (loaded || !codeEl) return;
+      const url = dialog.dataset.sourceUrl || "https://install.denialwm.org";
+      try {
+        const res = await fetch(url, { mode: "cors" });
+        if (!res.ok) throw new Error("Failed");
+        codeEl.textContent = await res.text();
+        loaded = true;
+      } catch {
+        codeEl.textContent = dialog.dataset.errorText || "Could not load install.sh.";
+      }
+    });
+  });
+
+  dialog?.querySelector("[data-installer-close]")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

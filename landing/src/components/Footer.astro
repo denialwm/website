@@ -1,0 +1,84 @@
+---
+import { LINKS } from "../data/links";
+import { getCopy, getManualUrl, getPagePath, getSponsorUrl, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="wordmark" viewBox="338 73 484 144" role="img" aria-label="Denial">
+          <use class="mark-word" href="#denial-word"></use>
+          <use class="mark-caret" href="#denial-caret"></use>
+        </svg>
+        <p>{t.footer.tagline}</p>
+      </div>
+
+      <div class="footer-groups">
+        <nav class="footer-group" aria-label={t.footer.project}>
+          <p class="footer-group-title">{t.footer.project}</p>
+          <ul>
+            <li><a href={getPagePath("home", locale)}>{t.nav.home}</a></li>
+            <li><a href={getPagePath("mobile", locale)}>{t.nav.mobile}</a></li>
+            <li><a href={getPagePath("droidloom", locale)}>{t.nav.droidloom}</a></li>
+            <li><a href={getPagePath("support", locale)}>{t.nav.support}</a></li>
+            <li><a href={getManualUrl(locale)} target="_blank" rel="noopener noreferrer">{t.footer.manual} ↗</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-group" aria-label={t.footer.community}>
+          <p class="footer-group-title">{t.footer.community}</p>
+          <ul>
+            <li>
+              <a href={getSponsorUrl(locale)} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">✦</span>
+                <span>{t.footer.supportLink}</span>
+              </a>
+            </li>
+            <li>
+              <a href={LINKS.githubDenial} target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+                GitHub
+              </a>
+            </li>
+            {
+              locale === "zh-CN" && (
+                <li>
+                  <a href="#qq" role="button" data-copy-text={LINKS.qqGroup} data-copy-toast={t.qq.copied}>
+                    <svg aria-hidden="true"><use href="#qq-icon"></use></svg>
+                    <span>{t.qq.footer}</span>
+                  </a>
+                </li>
+              )
+            }
+            <li>
+              <a href={LINKS.discord} target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#discord-icon"></use></svg>
+                Discord
+              </a>
+            </li>
+            <li>
+              <a href={LINKS.reddit} target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#reddit-icon"></use></svg>
+                Reddit
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        {t.footer.licensePrefix}<a class="text-link" href={LINKS.githubDenialLicense} target="_blank" rel="noopener noreferrer">{t.footer.licenseLink}</a>{t.footer.licenseSuffix}
+      </span>
+    </div>
+  </div>
+</footer>

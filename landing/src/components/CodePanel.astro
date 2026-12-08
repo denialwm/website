@@ -1,0 +1,48 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  code: string;
+  copyLabel: string;
+  copiedLabel: string;
+  copyButtonText: string;
+  prompt?: string;
+  showCopy?: boolean;
+}
+
+const {
+  id,
+  title,
+  code,
+  copyLabel,
+  copiedLabel,
+  copyButtonText,
+  prompt = "$",
+  showCopy = true,
+} = Astro.props;
+---
+
+<div class="code-panel">
+  <div class="code-panel-head">
+    <span class="code-panel-id">
+      <span class="code-panel-prompt" aria-hidden="true">{prompt}</span>
+      <span>{title}</span>
+    </span>
+    {
+      showCopy && (
+        <button
+          class="copy-btn"
+          type="button"
+          data-copy-target={id}
+          data-copied-label={copiedLabel}
+          aria-label={copyLabel}
+        >
+          <svg class="icon-copy" aria-hidden="true"><use href="#copy-icon"></use></svg>
+          <svg class="icon-check" aria-hidden="true"><use href="#check-icon"></use></svg>
+          <span data-copy-label>{copyButtonText}</span>
+        </button>
+      )
+    }
+  </div>
+  <pre><code id={id}>{code}</code></pre>
+</div>

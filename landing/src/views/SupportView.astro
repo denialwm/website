@@ -1,0 +1,451 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SponsorWall from "../components/SponsorWall.astro";
+import { LINKS } from "../data/links";
+import { getCopy, getPagePath, getSponsorUrl, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const s = t.supportPage;
+const sponsorUrl = getSponsorUrl(locale);
+
+let goal = { currency: "EUR", raised: 0, target: 0 };
+try {
+  const raw = fs.readFileSync(path.resolve("public/data/goal.json"), "utf8");
+  goal = { ...goal, ...JSON.parse(raw) };
+} catch {}
+
+const showGoal = goal.target > 0;
+const pct = showGoal ? Math.min(100, Math.round((goal.raised / goal.target) * 100)) : 0;
+---
+
+<BaseLayout locale={locale} page="support">
+  <!-- Asymmetric Hero with Immediate Frictionless Sponsor Console -->
+  <section class="sp-hero container">
+    <div class="sp-hero-copy">
+      <p class="kicker">{s.hero.badge}</p>
+
+      <h1>
+        {s.hero.titleStart}<span class="accent">{s.hero.titleAccent1}</span>{s.hero.titleMid}<span class="accent">{s.hero.titleAccent2}</span>{s.hero.titleEnd}
+      </h1>
+
+      <p class="page-lede">{s.hero.lede}</p>
+    </div>
+
+    <aside class="sponsor-console" id="give" aria-label={s.hero.panelTitle}>
+      <p class="ed-tag">{s.hero.panelTag}</p>
+      <h2>{s.hero.panelTitle}</h2>
+      <p class="console-note">{s.hero.panelNote}</p>
+
+      <ul class="impact-list">
+        {
+          s.hero.tiers.map((tier) => (
+            <li class="impact-row">
+              <strong class="impact-amount">{tier.amount}</strong>
+              <span class="impact-label">{tier.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="console-actions">
+        <a class="button button-primary console-primary" href={sponsorUrl} target="_blank" rel="noopener noreferrer">
+          <span>{s.hero.cta}</span>
+          <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+        </a>
+        <div class="console-alts">
+          <a class="button" href={LINKS.githubSponsors} target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+            <span>{s.hero.githubCta}</span>
+          </a>
+          <a class="button" href={LINKS.kofi} target="_blank" rel="noopener noreferrer" aria-label={s.give.kofiAria}>
+            <span>{s.hero.kofiCta} ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="console-hint">{s.hero.wallHint}</p>
+    </aside>
+  </section>
+
+  <!-- Concrete Proof Strip -->
+  <section class="container proof-section" data-reveal>
+    <div class="proof-strip">
+      {
+        s.stats.map((st) => (
+          <div class="proof-cell">
+            <div class="proof-val">{st.value}</div>
+            <p>{st.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- What you're backing -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">{s.funding.eyebrow}</p>
+      <h2>{s.funding.heading}</h2>
+    </div>
+
+    <div class="cols-2">
+      <a class="sp-project" href={getPagePath("home", locale)}>
+        <div class="media-rounded sp-img">
+          <img src="/assets/desktop-purple.webp" width="1600" height="902" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <h3>Denial</h3>
+          <p>{s.funding.denial}</p>
+          <span class="sp-link">{s.funding.denialLink} →</span>
+        </div>
+      </a>
+
+      <a class="sp-project" href={getPagePath("droidloom", locale)}>
+        <div class="media-rounded sp-img">
+          <img src="/assets/droidloom-pad-quad.webp" width="1600" height="1132" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <h3>Droidloom</h3>
+          <p>{s.funding.droidloom}</p>
+          <span class="sp-link">{s.funding.droidloomLink} →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Where it goes + Device goal -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{s.where.eyebrow}</p>
+        <h2>{s.goal.heading}</h2>
+      </div>
+      <p class="section-intro">{s.goal.copy}</p>
+    </div>
+
+    {
+      showGoal && (
+        <div class="goal-meter">
+          <div class="goal-nums">
+            <strong>{goal.raised} {goal.currency}</strong>
+            <span>{s.goal.of} {goal.target} {goal.currency}</span>
+          </div>
+          <div class="goal-bar" role="progressbar" aria-label={s.goal.progressAria} aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct}>
+            <span style={`width:${pct}%`}></span>
+          </div>
+        </div>
+      )
+    }
+
+    <div class="cols-3" style="margin-top:1.85rem">
+      {
+        s.where.items.map((item) => (
+          <div class="ed-item">
+            <p class="ed-tag">{item.index}</p>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Wall of sponsors -->
+  <section class="container page-section" id="sponsors" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{s.sponsors.eyebrow}</p>
+        <h2>{s.sponsors.heading}</h2>
+      </div>
+      <p class="section-intro">
+        {s.sponsors.wallNotePrefix}<a class="text-link" href={LINKS.githubSponsors} target="_blank" rel="noopener noreferrer">{s.sponsors.wallNoteLink}</a>{s.sponsors.wallNoteSuffix}
+      </p>
+    </div>
+
+    <SponsorWall locale={locale} variant="full" />
+  </section>
+
+  <!-- Companies, Device Bring-up, & Free ways to help -->
+  <section class="container page-section" id="companies" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">{s.companies.eyebrow}</p>
+      <h2>{s.companies.heading}</h2>
+    </div>
+
+    <div class="cols-3">
+      <div class="ed-item">
+        <h3>{s.companies.sponsorTitle}</h3>
+        <p>{s.companies.sponsorCopy}</p>
+        <div class="actions" style="margin-top:1.15rem">
+          <a class="button button-primary" href={LINKS.githubSponsors} target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+            <span>{s.companies.sponsorCta}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ed-item">
+        <h3>{s.companies.integrationTitle}</h3>
+        <p>{s.companies.integrationCopy}</p>
+        <div class="actions" style="margin-top:1.15rem">
+          <a class="button" href={LINKS.emailCompany} aria-label={s.companies.emailLabel}>
+            {LINKS.email}
+          </a>
+        </div>
+      </div>
+
+      <div class="ed-item">
+        <h3>{s.port.heading}</h3>
+        <p>{s.port.copy}</p>
+        <div class="actions" style="margin-top:1.15rem">
+          <a class="button" href={`${getPagePath("mobile", locale)}#bring-device`}>
+            <span>{s.port.cta}</span>
+            <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="free-band">
+      <h3>{s.give.freeTitle}</h3>
+      <ul class="free-list">
+        <li>
+          {s.give.freeStarPre}<a class="text-link" href={LINKS.githubDenial} target="_blank" rel="noopener noreferrer">Denial</a>{s.give.freeStarMid}<a class="text-link" href={LINKS.githubDroidloom} target="_blank" rel="noopener noreferrer">Droidloom</a>{s.give.freeStarPost}
+        </li>
+        <li>{s.give.freeShare}</li>
+        <li>
+          {s.give.freeTestPre}<a class="text-link" href={LINKS.githubDenialIssues} target="_blank" rel="noopener noreferrer">{s.give.freeTestLink}</a>{s.give.freeTestPost}
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sp-hero {
+    padding-block: clamp(2.4rem, 4.5vw, 3.8rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: center;
+  }
+
+  /* Single focused donation console */
+  .sponsor-console {
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.85rem;
+    background: linear-gradient(180deg, rgba(111, 78, 230, 0.1) 0%, rgba(255, 255, 255, 0.025) 100%);
+    border: 1px solid rgba(184, 158, 247, 0.28);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+
+  .sponsor-console h2 {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+  }
+
+  .console-note {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .impact-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .impact-row {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .impact-amount {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .impact-label {
+    font-size: 0.87rem;
+    color: var(--ink-2);
+  }
+
+  .console-actions {
+    margin-top: 1.35rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .console-primary {
+    width: 100%;
+    padding-block: 0.8rem;
+  }
+
+  .console-alts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .console-alts .button {
+    width: 100%;
+  }
+
+  .console-hint {
+    margin: 0.95rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  /* Proof strip */
+  .proof-section {
+    padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .proof-cell {
+    padding: 1.35rem 1.5rem 1.35rem 0;
+  }
+
+  .proof-cell + .proof-cell {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .proof-val {
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+    font-weight: 660;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .proof-cell p {
+    margin: 0.4rem 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+
+  .sp-project {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sp-img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .sp-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .sp-project:hover .sp-img img {
+    transform: scale(1.02);
+  }
+
+  .sp-project p {
+    margin: 0.4rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  .sp-link {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-size: 0.88rem;
+    font-weight: 560;
+    color: var(--accent);
+  }
+
+  .goal-meter {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 480px;
+  }
+
+  .goal-nums {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+
+  .goal-nums strong {
+    color: var(--ink);
+  }
+
+  .goal-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .goal-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent-solid);
+  }
+
+  .free-band {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: minmax(220px, 0.45fr) minmax(0, 1fr);
+    gap: 1rem 3rem;
+    align-items: start;
+  }
+
+  .free-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 1024px) {
+    .proof-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .proof-cell + .proof-cell {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .sp-hero,
+    .free-band {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

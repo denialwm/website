@@ -1,0 +1,462 @@
+---
+import { getCopy, getManualUrl, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const sc = t.stagecraft;
+---
+
+<div class="sc-wrap" data-stagecraft data-mode="composed">
+  <div class="sc-left">
+    <div class="sc-toolbar">
+      <div class="sc-modes" role="tablist">
+        <button type="button" role="tab" class="sc-mode is-active" data-sc-mode="composed" aria-selected="true">
+          {sc.modes.composed}
+        </button>
+        <button type="button" role="tab" class="sc-mode" data-sc-mode="scanout" aria-selected="false">
+          {sc.modes.scanout}
+        </button>
+      </div>
+      <span class="sc-status" data-sc-status data-composed-text={sc.status.composed} data-scanout-text={sc.status.scanout}>
+        {sc.status.composed}
+      </span>
+    </div>
+
+    <figure class="shot sc-diagram-box">
+      <svg viewBox="0 0 800 540" role="img" aria-label={sc.diagram.aria}>
+        <!-- Zone 1: Flutter / Impeller (left top) -->
+        <g class="sc-group sc-composed-only">
+          <rect class="sc-zone sc-zone--flutter" x="28" y="20" width="460" height="148" rx="14"></rect>
+          <text class="sc-zone-label" x="48" y="45">{sc.diagram.flutterZone}</text>
+
+          <g class="sc-node">
+            <rect x="48" y="62" width="204" height="86" rx="10"></rect>
+            <text class="sc-badge" x="64" y="84">{sc.diagram.cachedBadge}</text>
+            <text class="sc-name" x="64" y="108">{sc.diagram.slicesTitle}</text>
+            <text class="sc-sub" x="64" y="128">{sc.diagram.slicesSub}</text>
+          </g>
+
+          <g class="sc-node">
+            <rect x="268" y="62" width="200" height="86" rx="10"></rect>
+            <text class="sc-badge" x="284" y="84">{sc.diagram.glassBadge}</text>
+            <text class="sc-name" x="284" y="108">{sc.diagram.materialsTitle}</text>
+            <text class="sc-sub" x="284" y="128">{sc.diagram.materialsSub}</text>
+          </g>
+        </g>
+
+        <!-- Zone 2: Wayland / Xwayland client DMA-BUFs (right top) -->
+        <g class="sc-group sc-always-active">
+          <rect class="sc-zone sc-zone--client" x="512" y="20" width="260" height="148" rx="14"></rect>
+          <text class="sc-zone-label sc-zone-label--client" x="532" y="45">{sc.diagram.clientZone}</text>
+
+          <g class="sc-node sc-node--client">
+            <rect x="532" y="62" width="220" height="86" rx="10"></rect>
+            <text class="sc-badge sc-badge--client" x="548" y="84">{sc.diagram.zeroCopyBadge}</text>
+            <text class="sc-name" x="548" y="108">{sc.diagram.clientTitle}</text>
+            <text class="sc-sub" x="548" y="128">{sc.diagram.clientSub}</text>
+          </g>
+        </g>
+
+        <!-- Wires: Composed path -->
+        <g class="sc-wires-composed">
+          <path id="sc-wire-slice" class="sc-wire sc-wire--violet" d="M150,148 L150,214 L270,214 L270,234"></path>
+          <path id="sc-wire-mat" class="sc-wire sc-wire--violet" d="M368,148 L368,234"></path>
+          <path id="sc-wire-client-comp" class="sc-wire sc-wire--ice" d="M600,148 L600,214 L468,214 L468,234"></path>
+          <path id="sc-wire-vulkan-out" class="sc-wire sc-wire--ice" d="M368,342 L368,430"></path>
+
+          <circle class="sc-pkt sc-pkt--violet" r="4.5">
+            <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#sc-wire-slice"></mpath></animateMotion>
+          </circle>
+          <circle class="sc-pkt sc-pkt--violet" r="4.5">
+            <animateMotion dur="2.6s" begin="0.5s" repeatCount="indefinite"><mpath href="#sc-wire-mat"></mpath></animateMotion>
+          </circle>
+          <circle class="sc-pkt sc-pkt--ice" r="5">
+            <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#sc-wire-client-comp"></mpath></animateMotion>
+          </circle>
+          <circle class="sc-pkt sc-pkt--ice" r="5">
+            <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite"><mpath href="#sc-wire-client-comp"></mpath></animateMotion>
+          </circle>
+          <rect class="sc-pkt sc-pkt--ice" x="-7" y="-4.5" width="14" height="9" rx="2.5">
+            <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#sc-wire-vulkan-out"></mpath></animateMotion>
+          </rect>
+        </g>
+
+        <!-- Wires: Direct scanout bypass path -->
+        <g class="sc-wires-scanout">
+          <path id="sc-wire-direct" class="sc-wire sc-wire--emerald" d="M642,148 L642,374 L368,374 L368,430"></path>
+          <path id="sc-wire-overlay" class="sc-wire sc-wire--violet" d="M108,148 L108,358 L630,358 L630,430"></path>
+
+          <rect class="sc-pkt sc-pkt--emerald" x="-8" y="-5" width="16" height="10" rx="2.5">
+            <animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#sc-wire-direct"></mpath></animateMotion>
+          </rect>
+          <rect class="sc-pkt sc-pkt--emerald" x="-8" y="-5" width="16" height="10" rx="2.5">
+            <animateMotion dur="1.7s" begin="0.85s" repeatCount="indefinite"><mpath href="#sc-wire-direct"></mpath></animateMotion>
+          </rect>
+          <circle class="sc-pkt sc-pkt--violet" r="4">
+            <animateMotion dur="3s" repeatCount="indefinite"><mpath href="#sc-wire-overlay"></mpath></animateMotion>
+          </circle>
+        </g>
+
+        <!-- Zone 3: Stagecraft Vulkan Composer (middle) -->
+        <g class="sc-group sc-composed-only">
+          <rect class="sc-zone sc-zone--vulkan" x="150" y="234" width="436" height="108" rx="14"></rect>
+          <text class="sc-zone-label" x="172" y="260">{sc.diagram.vulkanZone}</text>
+          <text class="sc-bypass-pill" x="564" y="260" text-anchor="end">{sc.diagram.bypassedBadge}</text>
+          <text class="sc-name sc-name--lg" x="172" y="294">{sc.diagram.vulkanTitle}</text>
+          <text class="sc-sub" x="172" y="318">{sc.diagram.vulkanSub}</text>
+        </g>
+
+        <!-- Zone 4: Volition / Atomic KMS Display Planes (bottom) -->
+        <g class="sc-group sc-always-active">
+          <rect class="sc-zone sc-zone--kms" x="28" y="390" width="744" height="130" rx="14"></rect>
+          <text class="sc-zone-label sc-zone-label--kms" x="48" y="416">{sc.diagram.kmsZone}</text>
+
+          <g class="sc-node sc-node--primary">
+            <rect x="48" y="430" width="440" height="72" rx="10"></rect>
+            <text class="sc-name" x="68" y="458">{sc.diagram.primaryTitle}</text>
+            <text class="sc-sub" x="68" y="480">{sc.diagram.primarySub}</text>
+          </g>
+
+          <g class="sc-node sc-node--overlay">
+            <rect x="508" y="430" width="244" height="72" rx="10"></rect>
+            <text class="sc-name" x="528" y="458">{sc.diagram.overlayTitle}</text>
+            <text class="sc-sub" x="528" y="480">{sc.diagram.overlaySub}</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption data-sc-caption data-composed-caption={sc.diagram.captionComposed} data-scanout-caption={sc.diagram.captionScanout}>
+        {sc.diagram.captionComposed}
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="sc-right">
+    <ol class="sc-steps">
+      {
+        sc.steps.map((st, idx) => (
+          <li>
+            <span class="sc-step-num">0{idx + 1}</span>
+            <div>
+              <h3>{st.title}</h3>
+              <p>{st.copy}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="sc-footer">
+      <a class="text-link" href={getManualUrl(locale, "docs/architecture/")} target="_blank" rel="noopener noreferrer">
+        {sc.manualLink} ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sc-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+    gap: 2rem 3.25rem;
+    align-items: start;
+  }
+
+  .sc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .sc-modes {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+
+  .sc-mode {
+    padding: 0.36rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 0.84rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .sc-mode:hover {
+    color: var(--ink);
+  }
+
+  .sc-mode.is-active {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: var(--hairline-strong);
+    color: var(--ink);
+  }
+
+  .sc-status {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  [data-mode="scanout"] .sc-status {
+    color: var(--emerald);
+  }
+
+  .sc-diagram-box {
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+  }
+
+  .sc-group {
+    transition: opacity 0.35s var(--ease);
+  }
+
+  .sc-zone {
+    fill: rgba(255, 255, 255, 0.02);
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1.3;
+  }
+
+  .sc-zone--flutter {
+    fill: rgba(184, 158, 247, 0.04);
+    stroke: rgba(184, 158, 247, 0.28);
+  }
+
+  .sc-zone--client {
+    fill: rgba(125, 211, 252, 0.045);
+    stroke: rgba(125, 211, 252, 0.3);
+  }
+
+  .sc-zone--vulkan {
+    fill: rgba(111, 78, 230, 0.085);
+    stroke: rgba(184, 158, 247, 0.42);
+  }
+
+  .sc-zone--kms {
+    fill: rgba(110, 231, 183, 0.035);
+    stroke: rgba(110, 231, 183, 0.25);
+  }
+
+  .sc-zone-label {
+    fill: #bba6f7;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  .sc-zone-label--client {
+    fill: #8ecae6;
+  }
+
+  .sc-zone-label--kms {
+    fill: #6ee7b7;
+  }
+
+  .sc-node rect {
+    fill: #141220;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1.2;
+  }
+
+  .sc-node--client rect {
+    fill: #101724;
+    stroke: rgba(125, 211, 252, 0.34);
+  }
+
+  .sc-node--primary rect {
+    fill: #0f1918;
+    stroke: rgba(110, 231, 183, 0.34);
+  }
+
+  .sc-node--overlay rect {
+    fill: #141320;
+    stroke: rgba(184, 158, 247, 0.24);
+  }
+
+  .sc-badge {
+    fill: #9b8fd1;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+  }
+
+  .sc-badge--client {
+    fill: #7dd3fc;
+  }
+
+  .sc-name {
+    fill: #f4f2f8;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .sc-name--lg {
+    font-size: 17px;
+  }
+
+  .sc-sub {
+    fill: #958fa8;
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+
+  .sc-bypass-pill {
+    fill: #6ee7b7;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .sc-wire {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-dasharray: 5 5;
+  }
+
+  .sc-wire--violet {
+    stroke: rgba(184, 158, 247, 0.42);
+  }
+
+  .sc-wire--ice {
+    stroke: rgba(125, 211, 252, 0.48);
+  }
+
+  .sc-wire--emerald {
+    stroke: rgba(110, 231, 183, 0.72);
+    stroke-width: 2.6;
+  }
+
+  .sc-pkt--violet {
+    fill: #c4b5fd;
+  }
+
+  .sc-pkt--ice {
+    fill: #7dd3fc;
+  }
+
+  .sc-pkt--emerald {
+    fill: #6ee7b7;
+  }
+
+  /* Mode toggling */
+  .sc-wires-composed,
+  .sc-wires-scanout {
+    transition: opacity 0.35s var(--ease);
+  }
+
+  [data-mode="composed"] .sc-wires-scanout {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-mode="composed"] .sc-node--overlay {
+    opacity: 0.48;
+  }
+
+  [data-mode="scanout"] .sc-wires-composed {
+    opacity: 0.08;
+  }
+
+  [data-mode="scanout"] .sc-composed-only {
+    opacity: 0.32;
+  }
+
+  [data-mode="scanout"] .sc-bypass-pill {
+    opacity: 1;
+  }
+
+  [data-mode="scanout"] .sc-node--overlay {
+    opacity: 1;
+  }
+
+  /* Right column steps */
+  .sc-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .sc-steps li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .sc-step-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 0.14rem;
+  }
+
+  .sc-steps h3 {
+    font-size: 1rem;
+  }
+
+  .sc-steps p {
+    margin: 0.35rem 0 0;
+    font-size: 0.91rem;
+    color: var(--ink-2);
+  }
+
+  .sc-footer {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 1024px) {
+    .sc-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-stagecraft]").forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>("[data-sc-mode]");
+    const status = root.querySelector<HTMLElement>("[data-sc-status]");
+    const caption = root.querySelector<HTMLElement>("[data-sc-caption]");
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.scMode === "scanout" ? "scanout" : "composed";
+        root.dataset.mode = mode;
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        if (status) {
+          status.textContent =
+            mode === "scanout" ? status.dataset.scanoutText || "" : status.dataset.composedText || "";
+        }
+        if (caption) {
+          caption.textContent =
+            mode === "scanout" ? caption.dataset.scanoutCaption || "" : caption.dataset.composedCaption || "";
+        }
+      });
+    });
+  });
+</script>

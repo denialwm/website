@@ -1,0 +1,131 @@
+---
+import "../styles/global.css";
+import Icons from "../components/Icons.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { LINKS } from "../data/links";
+import { getCopy, getPagePath, type Locale, type PageKey } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const t = getCopy(locale);
+const meta = t.meta[page];
+const enUrl = `${LINKS.site}${getPagePath(page, "en")}`;
+const zhUrl = `${LINKS.site}${getPagePath(page, "zh-CN")}`;
+const canonical = locale === "zh-CN" ? zhUrl : enUrl;
+---
+
+<!doctype html>
+<html lang={locale === "zh-CN" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content="#08070c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:image" content={meta.ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="icon" href="/assets/denial-dark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{meta.title}</title>
+    {
+      locale === "en" && (
+        <script is:inline define:vars={{ zhPath: getPagePath(page, "zh-CN") }}>
+          (function () {
+            var params = new URLSearchParams(window.location.search);
+            var lang = (params.get("lang") || "").toLowerCase();
+            if (lang === "zh-cn" || lang === "zh" || lang === "zh-hans") {
+              window.location.replace(zhPath + window.location.hash);
+            }
+          })();
+        </script>
+      )
+    }
+  </head>
+  <body data-page={page} data-locale={locale}>
+    <Icons />
+    <div class="atmosphere" aria-hidden="true"></div>
+    <Header locale={locale} page={page} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script>
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const reveals = document.querySelectorAll("[data-reveal]");
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -4% 0px", threshold: 0.02 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      const toastEl = document.querySelector<HTMLElement>("[data-toast]");
+      let toastTimer: number | undefined;
+      function showToast(msg: string) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-shown");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toastEl.classList.remove("is-shown"), 2200);
+      }
+
+      document.querySelectorAll<HTMLButtonElement>("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.dataset.copyTarget;
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          const text = target.innerText.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+            const prev = label?.textContent || "";
+            const copied = btn.dataset.copiedLabel || "Copied";
+            btn.classList.add("is-copied");
+            if (label) label.textContent = copied;
+            window.setTimeout(() => {
+              btn.classList.remove("is-copied");
+              if (label) label.textContent = prev;
+            }, 1800);
+          } catch {}
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>("[data-copy-text]").forEach((el) => {
+        el.addEventListener("click", async (e) => {
+          e.preventDefault();
+          const val = el.dataset.copyText;
+          if (!val) return;
+          try {
+            await navigator.clipboard.writeText(val);
+            showToast(el.dataset.copyToast || val);
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>
