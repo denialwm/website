@@ -22,7 +22,7 @@ want to keep first.
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
-| OnePlus Pad 3 | [erhai-boot-150.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-150.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
+| OnePlus Pad 3 | [erhai-boot-157.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-157.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | Yes, `boot` only | [noswad](https://github.com/TheNoswad) |
 
 The maintainer brought the device to Linux Perpetua and looks after its boot image.
