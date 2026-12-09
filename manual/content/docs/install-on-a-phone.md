@@ -18,7 +18,7 @@ want to keep first.
 | Device | Boot image | Tested with stock firmware | Bootloader fastboot writes `boot` and `init_boot` | Maintainer |
 | --- | --- | --- | :---: | --- |
 | RedMagic 11 Pro | [nx809j-boot-509.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-509.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | No | [Doctor Logix](https://github.com/doctorlogix) |
-| OnePlus Pad 4 | [iceland-boot-526.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-526.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
+| OnePlus Pad 4 | [iceland-boot-535.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-535.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
