@@ -20,6 +20,7 @@ boot 镜像，里面是它的内核。
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
+| Xiaomi Redmi Note 11 Pro+ 5G | [pissarro-boot-28.zip](https://packages.denialwm.org/images/boot/pissarro/pissarro-boot-28.zip) | `V816.0.15.0.TKTEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-157.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-157.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 
@@ -53,8 +54,9 @@ cd denial-mobile-2026.12.06 && sha256sum -c SHA256SUMS
 2. 把 `boot.img` 写入当前活动槽位的 `boot`，把 `init_boot.img` 写入它的
    `init_boot`。
 
-Google Pixel 6 和 OnePlus Nord CE 2 5G 没有 `init_boot` 分区。它们的 `boot.img`
-已经包含安装程序，所以只写入 `boot.img`，不需要 `init_boot.img`。
+Google Pixel 6、OnePlus Nord CE 2 5G 和 Xiaomi Redmi Note 11 Pro+ 5G 没有
+`init_boot` 分区。它们的 `boot.img` 已经包含安装程序，所以只写入 `boot.img`，
+不需要 `init_boot.img`。
 
 如果手机自带的 bootloader 能通过 fastboot 写入这两个分区，上表会注明，命令是：
 
@@ -64,7 +66,8 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-在 Google Pixel 6 和 OnePlus Nord CE 2 5G 上，省略 `init_boot` 那一行。
+在 Google Pixel 6、OnePlus Nord CE 2 5G 和 Xiaomi Redmi Note 11 Pro+ 5G 上，
+省略 `init_boot` 那一行。
 
 名称里不带槽位时，`fastboot` 写入当前活动槽位，也就是手机启动所用的那个。只有
 想把 Denial 装到另一个槽位时，才需要写明（`boot_a`、`boot_b`）。
@@ -171,6 +174,11 @@ fastboot reboot
 
 安装界面的 fastboot 在所有手机上都能写入 `boot`，以及手机上有的 `init_boot`，
 包括 bootloader 自身不能写入的手机。它始终写入手机启动所用的槽位，并拒绝写入另一个槽位。
+
+在 Xiaomi Redmi Note 11 Pro+ 5G 上，Linux 启动后 `boot` 分区处于写保护状态，
+因此更新内核时需要进入手机自带的 bootloader fastboot（关机状态下按住
+**电源键 + 音量减**，或在系统中执行 `sudo reboot bootloader`），使用
+`fastboot flash boot boot.img` 刷入，而不是在安装界面刷入。
 
 RedMagic 11 Pro 的通话回声消除需要 FastRPC 音频服务和 399 版或 406 及更新版本的
 boot 镜像（405 版不含回声消除）；肩键和 RGB 灯需要 406 版 boot 镜像。先运行
