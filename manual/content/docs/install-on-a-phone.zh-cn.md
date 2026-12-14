@@ -21,6 +21,7 @@ boot 镜像，里面是它的内核。
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi Redmi Note 11 Pro+ 5G | [pissarro-boot-28.zip](https://packages.denialwm.org/images/boot/pissarro/pissarro-boot-28.zip) | `V816.0.15.0.TKTEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
+| Xiaomi 11T Pro | [vili-boot-56.zip](https://packages.denialwm.org/images/boot/vili/vili-boot-56.zip) | `V14.0.18.0.TKDEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | Lenovo Idea Tab Pro | [tb373fu-boot-165.zip](https://packages.denialwm.org/images/boot/tb373fu/tb373fu-boot-165.zip) | `TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.057_ST_260311` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-157.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-157.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
@@ -55,9 +56,9 @@ cd denial-mobile-2026.12.06 && sha256sum -c SHA256SUMS
 2. 把 `boot.img` 写入当前活动槽位的 `boot`，把 `init_boot.img` 写入它的
    `init_boot`。
 
-Google Pixel 6、OnePlus Nord CE 2 5G 和 Xiaomi Redmi Note 11 Pro+ 5G 没有
-`init_boot` 分区。它们的 `boot.img` 已经包含安装程序，所以只写入 `boot.img`，
-不需要 `init_boot.img`。
+Google Pixel 6、OnePlus Nord CE 2 5G、Xiaomi Redmi Note 11 Pro+ 5G 和
+Xiaomi 11T Pro 没有 `init_boot` 分区。它们的 `boot.img` 已经包含安装程序，
+所以只写入 `boot.img`，不需要 `init_boot.img`。
 
 如果手机自带的 bootloader 能通过 fastboot 写入这两个分区，上表会注明，命令是：
 
@@ -67,8 +68,8 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-在 Google Pixel 6、OnePlus Nord CE 2 5G 和 Xiaomi Redmi Note 11 Pro+ 5G 上，
-省略 `init_boot` 那一行。
+在 Google Pixel 6、OnePlus Nord CE 2 5G、Xiaomi Redmi Note 11 Pro+ 5G 和
+Xiaomi 11T Pro 上，省略 `init_boot` 那一行。
 
 名称里不带槽位时，`fastboot` 写入当前活动槽位，也就是手机启动所用的那个。只有
 想把 Denial 装到另一个槽位时，才需要写明（`boot_a`、`boot_b`）。

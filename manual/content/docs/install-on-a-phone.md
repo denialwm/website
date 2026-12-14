@@ -23,6 +23,7 @@ want to keep first.
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi Redmi Note 11 Pro+ 5G | [pissarro-boot-28.zip](https://packages.denialwm.org/images/boot/pissarro/pissarro-boot-28.zip) | `V816.0.15.0.TKTEUXM` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
+| Xiaomi 11T Pro | [vili-boot-56.zip](https://packages.denialwm.org/images/boot/vili/vili-boot-56.zip) | `V14.0.18.0.TKDEUXM` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
 | Lenovo Idea Tab Pro | [tb373fu-boot-165.zip](https://packages.denialwm.org/images/boot/tb373fu/tb373fu-boot-165.zip) | `TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.057_ST_260311` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-157.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-157.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | Yes, `boot` only | [noswad](https://github.com/TheNoswad) |
@@ -58,9 +59,9 @@ Two things are yours to do, and this guide does not cover them:
 2. Write `boot.img` to `boot` and `init_boot.img` to `init_boot`, on the
    active slot.
 
-The Google Pixel 6, OnePlus Nord CE 2 5G and Xiaomi Redmi Note 11 Pro+ 5G have
-no `init_boot` partition. Their `boot.img` already carries the installer, so
-write only `boot.img` and skip `init_boot.img`.
+The Google Pixel 6, OnePlus Nord CE 2 5G, Xiaomi Redmi Note 11 Pro+ 5G and
+Xiaomi 11T Pro have no `init_boot` partition. Their `boot.img` already carries
+the installer, so write only `boot.img` and skip `init_boot.img`.
 
 Where a phone's own bootloader accepts both from fastboot, the table above
 says so, and the commands are:
@@ -71,8 +72,8 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-On the Google Pixel 6, OnePlus Nord CE 2 5G and Xiaomi Redmi Note 11 Pro+ 5G,
-leave out the `init_boot` line.
+On the Google Pixel 6, OnePlus Nord CE 2 5G, Xiaomi Redmi Note 11 Pro+ 5G and
+Xiaomi 11T Pro, leave out the `init_boot` line.
 
 Without a slot in the name, `fastboot` writes the active slot, the one the
 phone starts from. Name the other one (`boot_a`, `boot_b`) only if that is
