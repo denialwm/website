@@ -225,3 +225,14 @@
     transition: none;
   }
 }
+
+/* Wide tables (the phone list) fit the column: smaller type, and long
+   firmware names in code break anywhere instead of widening the table. */
+.content table {
+  font-size: 0.875rem;
+}
+
+.content table code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
