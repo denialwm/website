@@ -144,7 +144,7 @@ export const DEVICES: DeviceEntry[] = [
   {
     name: "Motorola Edge 40 Pro",
     kind: "phone",
-    installable: false,
+    installable: true,
     touchShell: "yes",
     wifi: "yes",
     bluetooth: "yes",
