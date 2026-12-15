@@ -56,7 +56,7 @@ tools/denial-pc flutter-test
 tools/denial-pc flutter-test test/settings/settings_application_test.dart
 ```
 
-当前耦合世代为 Flutter 3.47.5 与 Dart 3.13.4。精确的 Flutter、Skia、引擎与 ABI
+当前耦合世代为 Flutter 3.50.3 与 Dart 3.14.3。精确的 Flutter、Skia、引擎与 ABI
 修订版记录在 `prebuilt/flutter-engine/SOURCE_LOCK.json`；请勿混用其他世代或架构的
 bundle 与引擎构件。
 
@@ -79,7 +79,7 @@ tools/denial-pc remove-session
 ## 实时编辑 Flutter 桌面外壳
 
 > [!NOTE]
-> Flutter 3.47.5 代只提供发布版引擎，因此 `denial-ui-development` 软件包暂停发布。
+> Flutter 3.50.3 代只提供发布版引擎，因此 `denial-ui-development` 软件包暂停发布。
 > 下文的实时编辑和性能分析会在匹配的软件包重新发布后再次可用。
 
 实时编辑是可选功能，不需要重新构建 Rust 合成器。安装版本匹配的开发环境：

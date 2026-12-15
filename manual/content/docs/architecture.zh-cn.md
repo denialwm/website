@@ -101,7 +101,7 @@ Flutter 只渲染当前事务已授权的输出。
 ## 合成器边界上的 Impeller
 
 Denial 的 Flutter 引擎是 Slimpeller 构建：它运行 Impeller GLES，不编译 Skia 的 Ganesh
-与 Graphite 渲染器。固定版本的 Flutter 与 Skia 分支将
+与 Graphite 渲染器。固定版本的 Flutter 分支将
 Impeller 接入合成器拥有的输出 backing store，而不是另一个桌面提供的窗口。该集成
 处理精确 FBO 选择、无可用目标的帧、已有缓冲区损伤、外部纹理生命周期、原生栅栏、
 打包深度/模板存储及桌面背景效果。

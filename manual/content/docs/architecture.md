@@ -138,8 +138,8 @@ software cursor.
 
 Denial's Flutter engine is a Slimpeller build: it runs Impeller GLES, and
 Skia's Ganesh and Graphite renderers are not compiled in. The locked Flutter
-and Skia forks integrate Impeller with compositor-owned output backing stores
-rather than a window supplied by another desktop. They handle exact FBO
+fork integrates Impeller with compositor-owned output backing stores
+rather than a window supplied by another desktop. It handles exact FBO
 selection, frames with no available target, existing-buffer damage, external
 texture lifetime, native fences, packed depth/stencil storage, and desktop
 backdrop effects.

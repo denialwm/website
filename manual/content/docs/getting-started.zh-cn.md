@@ -321,5 +321,5 @@ sudo dnf remove denial
 doas apk del denial
 ```
 
-可选的 `denial-ui-development` 软件包在当前 Flutter 3.47.5 代暂停发布。卸载 Denial 不会删除
+可选的 `denial-ui-development` 软件包在当前 Flutter 3.50.3 代暂停发布。卸载 Denial 不会删除
 软件仓库配置、用户配置或可编辑的 `~/DenialUI` 检出目录。

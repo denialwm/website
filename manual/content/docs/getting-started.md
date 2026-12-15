@@ -346,5 +346,5 @@ doas apk del denial
 ```
 
 The optional `denial-ui-development` package is paused for the current
-Flutter 3.47.5 generation. Removing a package does not remove the repository
+Flutter 3.50.3 generation. Removing a package does not remove the repository
 configuration, user configuration, or an editable `~/DenialUI` checkout.

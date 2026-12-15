@@ -59,7 +59,7 @@ tools/denial-pc flutter-test
 tools/denial-pc flutter-test test/settings/settings_application_test.dart
 ```
 
-The current coupled generation is Flutter 3.47.5 and Dart 3.13.4. The exact
+The current coupled generation is Flutter 3.50.3 and Dart 3.14.3. The exact
 Flutter, Skia, engine, and ABI revisions are recorded in
 `prebuilt/flutter-engine/SOURCE_LOCK.json`; do not mix bundles or engine
 artifacts from another generation or architecture.
@@ -85,7 +85,7 @@ not replace a running compositor.
 ## Live-edit the Flutter shell
 
 > [!NOTE]
-> The Flutter 3.47.5 generation ships only the release engine, so the
+> The Flutter 3.50.3 generation ships only the release engine, so the
 > `denial-ui-development` package is paused. Live editing and profiling below
 > apply again once a matching package is published.
 
