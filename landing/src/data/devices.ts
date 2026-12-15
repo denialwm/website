@@ -156,7 +156,7 @@ export const DEVICES: DeviceEntry[] = [
     mobileData: "yes",
     modem: "yes",
     displayOut: "yes",
-    credit: { name: "noneuclidianliquid" },
+    credit: { name: "noneuclidianliquid", url: "https://github.com/kriscrossapplesauce2004" },
   },
   {
     name: "Nothing Phone (2)",
