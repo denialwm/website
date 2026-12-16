@@ -27,7 +27,7 @@ want to keep first.
 | Lenovo Idea Tab Pro | [tb373fu-boot-165.zip](https://packages.denialwm.org/images/boot/tb373fu/tb373fu-boot-165.zip) | `TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.057_ST_260311` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-157.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-157.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | Yes, `boot` only | [noswad](https://github.com/TheNoswad) |
-| Motorola Edge 40 Pro | [rtwo-boot-aa414231.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231.zip) | `W1TRS36H.56-13-1-4` | Yes | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
+| Motorola Edge 40 Pro | [rtwo-boot-aa414231-b7b3e50.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231-b7b3e50.zip) | `W1TRS36H.56-13-1-4` | Yes | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
 
 The maintainer brought the device to Linux Perpetua and looks after its boot image.
 
