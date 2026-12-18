@@ -1,5 +1,5 @@
 ---
-import { getCopy, getManualUrl, type Locale } from "../i18n/utils";
+import { getCopy, getManualUrl, getPagePath, type Locale } from "../i18n/utils";
 
 interface Props {
   locale: Locale;
@@ -150,6 +150,10 @@ const sc = t.stagecraft;
     </ol>
 
     <div class="sc-footer">
+      <a class="button" href={getPagePath("stagecraft", locale)}>
+        <span>{sc.schemaLink}</span>
+        <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+      </a>
       <a class="text-link" href={getManualUrl(locale, "docs/architecture/")} target="_blank" rel="noopener noreferrer">
         {sc.manualLink} ↗
       </a>
@@ -422,7 +426,11 @@ const sc = t.stagecraft;
   }
 
   .sc-footer {
-    margin-top: 1.25rem;
+    margin-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.35rem;
     font-size: 0.9rem;
   }
 

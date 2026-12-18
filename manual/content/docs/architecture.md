@@ -73,6 +73,10 @@ Stagecraft has two halves:
   Impeller is skipped on Vulkan; only where Vulkan cannot open the GPU does
   Denial fall back to Impeller GLES.
 
+For an interactive walkthrough of the 5-tier bypass ladder, the 34 shader
+programs, `kFeatures` pipeline specialization, and the fused LDS compute frost
+pass, see the **[Stagecraft architecture schema](https://denialwm.org/stagecraft/)**.
+
 Each output owns a rotating pool at that connector's physical mode size (three
 buffers, or four when rendering ahead). A buffer is never rendered into while
 KMS still owns it. When a screenshot or whole-desktop screencopy needs one

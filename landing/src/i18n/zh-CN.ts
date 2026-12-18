@@ -27,6 +27,12 @@ export const zhCN: SiteCopy = {
         "Denial 标志：可下载的文件、留白、构造、组合标志、颜色和小尺寸规范，以及名称和标志的使用方式。",
       ogImage: "https://denialwm.org/brand/og.png",
     },
+    stagecraft: {
+      title: "Stagecraft | Denial 的 Vulkan 场景合成器",
+      description:
+        "Stagecraft 交互式架构图：五级自适应旁路、34 套专用 Vulkan 着色器、后台线程 PSO 管线特化、融合 LDS 计算磨砂以及原子 KMS 硬件显示平面。",
+      ogImage: "https://denialwm.org/assets/desktop-glass-dashboard.webp",
+    },
     support: {
       title: "支持 | Denial",
       description:
@@ -154,6 +160,7 @@ export const zhCN: SiteCopy = {
         copy: "不透明全屏游戏或视频稳定后，Denial 通过原子 KMS 将其 DMA-BUF 直接送入显示器主平面，上方外壳浮层放入硬件叠加平面。",
       },
     ],
+    schemaLink: "探索交互式 Stagecraft 完整架构图",
     manualLink: "在手册中阅读完整架构说明",
   },
   gallery: {
@@ -267,6 +274,7 @@ export const zhCN: SiteCopy = {
     project: "项目",
     community: "社区",
     manual: "手册",
+    stagecraft: "Stagecraft",
     brand: "标志使用指南",
     supportLink: "支持 Denial",
     licensePrefix: "Denial 是自由开源软件，采用 ",
@@ -884,6 +892,35 @@ export const zhCN: SiteCopy = {
       policyPrefix: "详细内容见",
       policyLink: "商标政策（英文）",
       policySuffix: "。",
+    },
+  },
+  stagecraftPage: {
+    hero: {
+      badge: "denial-stagecraft · Vulkan 场景合成器",
+      titleStart: "上层原生 Flutter，",
+      titleAccent: "底层直驱 Vulkan。",
+      lede: "Stagecraft 将 Denial 的 Flutter 组件树、零拷贝 Wayland 客户端 DMA-BUF、实时液态玻璃与原子 KMS 硬件显示平面编译为同一条帧管线。它用直接绘制绕过 Impeller，把毛玻璃融合进单次 LDS 计算派发，在后台线程按比特掩码特化着色器，并在显示引擎可以直出时让 Flutter 与 Vulkan 彻底休眠。",
+      exploreCta: "探索交互式架构图",
+      sourceCta: "查看源码",
+      manualCta: "架构手册",
+      stats: [
+        { label: "自适应旁路", value: "5 级路径", sub: "零引擎直出到单次 Vulkan 提交" },
+        { label: "专用着色器库", value: "34 + 2", sub: "图形管线 + LDS 计算 + 旋转通道" },
+        { label: "每帧提交预算", value: "1 次提交", sub: "1 命令缓冲 · 1 SYNC_FD · 显式同步" },
+      ],
+    },
+    schema: {
+      eyebrow: "交互式架构蓝图",
+      heading: "拆解 Stagecraft 的每一帧。",
+      intro: "切换下方标签页，交互追踪五级旁路阶梯、试验 15 位 kFeatures 管线特化器，或深入了解融合共享内存计算磨砂与底层几何优化。",
+    },
+    closing: {
+      eyebrow: "深入源码",
+      heading: "完全开源，用 Rust 与 GLSL 手工打磨。",
+      copy: "阅读设计契约，在 compositor/stagecraft 查看每一个着色器与场景编译通道，或返回 Denial 桌面主页。",
+      desktopCta: "返回 Denial 主页",
+      docCta: "阅读 STAGECRAFT.md",
+      sourceCta: "浏览 compositor/stagecraft",
     },
   },
 };

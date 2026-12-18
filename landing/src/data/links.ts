@@ -7,6 +7,8 @@ export const LINKS = {
   githubSponsors: "https://github.com/sponsors/doctorlogix",
   kofi: "https://ko-fi.com/E5P523D5FN",
   githubDenial: "https://github.com/denialwm/denial",
+  githubStagecraft: "https://github.com/denialwm/denial/tree/main/compositor/stagecraft",
+  githubStagecraftDoc: "https://github.com/denialwm/denial/blob/main/docs/STAGECRAFT.md",
   githubDenialIssues: "https://github.com/denialwm/denial/issues",
   githubDenialLicense: "https://github.com/denialwm/denial/blob/main/LICENSE",
   githubDenialTrademarks: "https://github.com/denialwm/denial/blob/main/TRADEMARKS.md",

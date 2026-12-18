@@ -25,6 +25,12 @@ export const en = {
         "The Denial logo: files to download, clear space, construction, lockups, colors and small sizes, and how you may use the name and logo.",
       ogImage: "https://denialwm.org/brand/og.png",
     },
+    stagecraft: {
+      title: "Stagecraft | Denial's Vulkan scene composer",
+      description:
+        "Interactive architecture schema of Stagecraft: 5-tier execution bypasses, 34 specialized Vulkan shaders, off-thread PSO specialization, fused LDS compute frost, and atomic KMS planes.",
+      ogImage: "https://denialwm.org/assets/desktop-glass-dashboard.webp",
+    },
     support: {
       title: "Support | Denial",
       description:
@@ -152,6 +158,7 @@ export const en = {
         copy: "Once an opaque fullscreen game or video holds steady, Denial bypasses composition altogether and puts its DMA-BUF straight on the display's primary KMS plane, with shell UI on a hardware overlay plane.",
       },
     ],
+    schemaLink: "Explore the interactive Stagecraft schema",
     manualLink: "Read the full architecture in the manual",
   },
   gallery: {
@@ -265,6 +272,7 @@ export const en = {
     project: "Project",
     community: "Community",
     manual: "Manual",
+    stagecraft: "Stagecraft",
     brand: "Logo guidelines",
     supportLink: "Support Denial",
     licensePrefix: "Denial is free and open-source software, licensed under ",
@@ -882,6 +890,35 @@ export const en = {
       policyPrefix: "The details are in the ",
       policyLink: "trademark policy",
       policySuffix: ".",
+    },
+  },
+  stagecraftPage: {
+    hero: {
+      badge: "denial-stagecraft · Vulkan scene composer",
+      titleStart: "Plain Flutter on top. ",
+      titleAccent: "Direct Vulkan underneath.",
+      lede: "Stagecraft compiles Denial's Flutter widget tree, zero-copy Wayland client DMA-BUFs, real liquid glass, and atomic KMS hardware planes into one unified frame pipeline. It skips Impeller for direct-draw UI, fuses blur into one LDS compute dispatch, specializes shaders off-thread, and puts Flutter and Vulkan to sleep whenever the display engine can scan out directly.",
+      exploreCta: "Explore the schema",
+      sourceCta: "Inspect source",
+      manualCta: "Architecture manual",
+      stats: [
+        { label: "Adaptive bypass", value: "5 Tiers", sub: "Zero-engine scanout to 1-submit Vulkan" },
+        { label: "Shader arsenal", value: "34 + 2", sub: "Graphics + LDS compute + rotation" },
+        { label: "Submission budget", value: "1 Submit", sub: "1 CmdBuf · 1 SYNC_FD · explicit sync" },
+      ],
+    },
+    schema: {
+      eyebrow: "Interactive blueprint",
+      heading: "Inside a single frame of Stagecraft.",
+      intro: "Switch tabs to trace the 5-tier bypass ladder, test the 15-bit kFeatures pipeline specializer, or inspect the fused shared-memory compute frost pass.",
+    },
+    closing: {
+      eyebrow: "Go deeper",
+      heading: "Built in the open, in Rust and GLSL.",
+      copy: "Read the design contract, inspect every shader and compiler pass in compositor/stagecraft, or head back to the Denial desktop overview.",
+      desktopCta: "Back to Denial",
+      docCta: "Read STAGECRAFT.md",
+      sourceCta: "Browse compositor/stagecraft",
     },
   },
 };

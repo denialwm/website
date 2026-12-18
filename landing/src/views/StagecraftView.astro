@@ -1,0 +1,1501 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LINKS } from "../data/links";
+import { getStagecraftSchema, type NodeId } from "../data/stagecraftSchema";
+import { getCopy, getManualUrl, getPagePath, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const sp = t.stagecraftPage;
+const schema = getStagecraftSchema(locale);
+
+type AccentKey = "violet" | "ice" | "emerald" | "amber";
+
+interface SvgNodeLayout {
+  id: NodeId;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  accent: AccentKey;
+  tiers: string;
+  lineYs: number[];
+  footY: number;
+}
+
+const SVG_NODES: SvgNodeLayout[] = [
+  // Col 1: Producers
+  { id: "flutter_shell", x: 16, y: 46, w: 190, h: 110, accent: "violet", tiers: "2,3,4", lineYs: [92, 108], footY: 142 },
+  { id: "wayland_clients", x: 16, y: 186, w: 190, h: 124, accent: "emerald", tiers: "0,1,2,3,4", lineYs: [231, 247, 263], footY: 295 },
+  { id: "egl_lazy", x: 16, y: 340, w: 190, h: 86, accent: "amber", tiers: "4", lineYs: [386], footY: 412 },
+  { id: "visibility_fb", x: 16, y: 452, w: 190, h: 86, accent: "ice", tiers: "1,2,3", lineYs: [498], footY: 524 },
+
+  // Col 2: Engine & Stage
+  { id: "layered_cutter", x: 238, y: 46, w: 200, h: 136, accent: "violet", tiers: "2,3,4", lineYs: [92, 108, 126, 142], footY: 168 },
+  { id: "impeller_queue", x: 238, y: 210, w: 200, h: 130, accent: "violet", tiers: "3", lineYs: [256, 272, 294], footY: 326 },
+  { id: "retained_cache", x: 238, y: 368, w: 200, h: 170, accent: "emerald", tiers: "0,1,4", lineYs: [418, 434, 462, 478], footY: 522 },
+
+  // Col 3: Scene Compiler
+  { id: "occlusion_cull", x: 470, y: 46, w: 205, h: 122, accent: "ice", tiers: "1,2,3,4", lineYs: [92, 108, 124], footY: 154 },
+  { id: "geom_opts", x: 470, y: 194, w: 205, h: 124, accent: "ice", tiers: "1,2,3,4", lineYs: [240, 256, 272], footY: 304 },
+  { id: "frost_planner", x: 470, y: 344, w: 205, h: 194, accent: "ice", tiers: "1,2,3,4", lineYs: [392, 408, 430, 446, 468, 484], footY: 522 },
+
+  // Col 4: Vulkan Engine
+  { id: "lds_frost", x: 707, y: 46, w: 205, h: 122, accent: "violet", tiers: "1,2,3,4", lineYs: [92, 108, 124], footY: 154 },
+  { id: "shader_arsenal", x: 707, y: 194, w: 205, h: 138, accent: "violet", tiers: "1,2,3,4", lineYs: [240, 256, 272, 288], footY: 318 },
+  { id: "pso_ledger", x: 707, y: 358, w: 205, h: 180, accent: "violet", tiers: "1,2,3,4", lineYs: [406, 422, 444, 460, 482, 498], footY: 526 },
+
+  // Col 5: Output / KMS
+  { id: "one_submit", x: 944, y: 46, w: 160, h: 148, accent: "violet", tiers: "1,2,3,4", lineYs: [92, 108, 130, 146], footY: 178 },
+  { id: "rotation_pass", x: 944, y: 222, w: 160, h: 110, accent: "amber", tiers: "4", lineYs: [270, 286], footY: 318 },
+  { id: "kms_planes", x: 944, y: 360, w: 160, h: 178, accent: "emerald", tiers: "0,1,2,3,4", lineYs: [408, 424, 440, 464, 480], footY: 522 },
+];
+
+const COLUMN_HEADERS = [
+  { x: 16, w: 190, label: schema.diagram.columns[0] },
+  { x: 238, w: 200, label: schema.diagram.columns[1] },
+  { x: 470, w: 205, label: schema.diagram.columns[2] },
+  { x: 707, w: 205, label: schema.diagram.columns[3] },
+  { x: 944, w: 160, label: schema.diagram.columns[4] },
+];
+
+const defaultNode = schema.nodes.lds_frost;
+const defaultTier = schema.tiers.all;
+const defaultBits = 0x0001 | 0x0200 | 0x0800;
+const formatHex = (n: number) => "0x" + n.toString(16).toUpperCase().padStart(4, "0");
+---
+
+<BaseLayout locale={locale} page="stagecraft">
+  <!-- Hero -->
+  <section class="scx-hero container">
+    <div class="scx-hero-copy">
+      <p class="kicker">{sp.hero.badge}</p>
+      <h1>
+        {sp.hero.titleStart}<span class="accent">{sp.hero.titleAccent}</span>
+      </h1>
+      <p class="page-lede">{sp.hero.lede}</p>
+
+      <div class="actions" style="margin-top:1.5rem">
+        <a class="button button-primary" href="#schema">
+          <span>{sp.hero.exploreCta}</span>
+          <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+        </a>
+        <a class="button" href={LINKS.githubStagecraft} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+          <span>{sp.hero.sourceCta}</span>
+        </a>
+        <a class="button" href={getManualUrl(locale, "docs/architecture/")} target="_blank" rel="noopener noreferrer">
+          {sp.hero.manualCta} ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="scx-hero-stats" aria-label={sp.hero.badge}>
+      {
+        sp.hero.stats.map((stat) => (
+          <div class="scx-stat">
+            <span class="scx-stat-label">{stat.label}</span>
+            <strong class="scx-stat-value">{stat.value}</strong>
+            <span class="scx-stat-sub">{stat.sub}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive Blueprint -->
+  <section class="container page-section" id="schema" data-stagecraft-schema>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{sp.schema.eyebrow}</p>
+        <h2>{sp.schema.heading}</h2>
+      </div>
+      <p class="section-intro">{sp.schema.intro}</p>
+    </div>
+
+    <!-- Top View Tabs -->
+    <div class="scx-tabs" role="tablist" aria-label={sp.schema.eyebrow}>
+      <button type="button" role="tab" class="scx-tab is-active" aria-selected="true" data-scx-tab="architecture">
+        {schema.tabs.architecture}
+      </button>
+      <button type="button" role="tab" class="scx-tab" aria-selected="false" data-scx-tab="shaders">
+        {schema.tabs.shaders}
+      </button>
+      <button type="button" role="tab" class="scx-tab" aria-selected="false" data-scx-tab="frost">
+        {schema.tabs.frost}
+      </button>
+    </div>
+
+    <!-- PANEL 1: PIPELINE & 5-TIER BYPASS -->
+    <div class="scx-panel" data-scx-panel="architecture">
+      <!-- 5-Tier Ladder Controls -->
+      <div class="scx-box scx-ladder">
+        <div class="scx-ladder-head">
+          <div>
+            <h3>{schema.ladder.heading}</h3>
+            <p class="scx-muted">{schema.ladder.intro}</p>
+          </div>
+          <span class="scx-pill-badge" data-scx-tier-badge>{defaultTier.badge}</span>
+        </div>
+
+        <div class="scx-tier-row">
+          {
+            schema.tierOrder.map((tid) => {
+              const tier = schema.tiers[tid];
+              return (
+                <button
+                  type="button"
+                  class:list={["scx-tier", { "is-active": tid === "all" }]}
+                  aria-pressed={tid === "all" ? "true" : "false"}
+                  data-scx-tier={tid}
+                >
+                  {tier.button}
+                </button>
+              );
+            })
+          }
+        </div>
+
+        <div class="scx-tier-meta">
+          <div class="scx-meta-cell">
+            <span class="scx-meta-label">{schema.ladder.labels.trigger}</span>
+            <strong data-scx-tier-trigger>{defaultTier.trigger}</strong>
+          </div>
+          <div class="scx-meta-cell">
+            <span class="scx-meta-label">{schema.ladder.labels.awake}</span>
+            <strong data-scx-tier-awake>{defaultTier.awake}</strong>
+          </div>
+          <div class="scx-meta-cell">
+            <span class="scx-meta-label">{schema.ladder.labels.asleep}</span>
+            <strong class="scx-emerald" data-scx-tier-asleep>{defaultTier.asleep}</strong>
+          </div>
+          <div class="scx-meta-cell">
+            <span class="scx-meta-label">{schema.ladder.labels.cost}</span>
+            <strong class="scx-mono" data-scx-tier-cost>{defaultTier.cost}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schematic + Deep-Dive Inspector -->
+      <div class="scx-workbench">
+        <div class="scx-box scx-canvas-card">
+          <div class="scx-canvas-head">
+            <span class="scx-canvas-title">{schema.diagram.heading}</span>
+            <div class="scx-legend">
+              <span><i class="scx-dot scx-dot--violet"></i>{schema.diagram.legend.shell}</span>
+              <span><i class="scx-dot scx-dot--ice"></i>{schema.diagram.legend.compiler}</span>
+              <span><i class="scx-dot scx-dot--vulkan"></i>{schema.diagram.legend.vulkan}</span>
+              <span><i class="scx-dot scx-dot--emerald"></i>{schema.diagram.legend.kms}</span>
+            </div>
+          </div>
+
+          <div class="scx-svg-scroll">
+            <svg viewBox="0 0 1120 564" class="scx-svg" role="img" aria-label={schema.diagram.aria}>
+              <defs>
+                <marker id="scx-arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b89ef7"></path>
+                </marker>
+                <marker id="scx-arrow-ice" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"></path>
+                </marker>
+                <marker id="scx-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7b7"></path>
+                </marker>
+                <marker id="scx-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f6c453"></path>
+                </marker>
+              </defs>
+
+              <!-- Column Headers -->
+              <g class="scx-col-heads">
+                {
+                  COLUMN_HEADERS.map((col) => (
+                    <g>
+                      <rect x={col.x} y="10" width={col.w} height="24" rx="6"></rect>
+                      <text x={col.x + col.w / 2} y="26" text-anchor="middle">{col.label}</text>
+                    </g>
+                  ))
+                }
+              </g>
+
+              <!-- Animated Data Flow Wires -->
+              <g>
+                <path class="scx-edge is-active scx-edge--violet" data-tiers="2,3,4" d="M 206 100 C 222 100, 222 100, 238 100" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--emerald" data-tiers="2,3" d="M 206 232 C 226 232, 218 145, 238 145" marker-end="url(#scx-arrow-emerald)"></path>
+                <path class="scx-edge is-active scx-edge--emerald scx-edge--thick" data-tiers="0,1" d="M 206 270 C 228 270, 218 420, 238 420" marker-end="url(#scx-arrow-emerald)"></path>
+                <path class="scx-edge is-active scx-edge--amber" data-tiers="4" d="M 111 310 L 111 340" marker-end="url(#scx-arrow-amber)"></path>
+                <path class="scx-edge is-active scx-edge--amber" data-tiers="4" d="M 206 384 C 222 384, 222 456, 238 456" marker-end="url(#scx-arrow-amber)"></path>
+
+                <path class="scx-edge is-active scx-edge--violet" data-tiers="3" d="M 338 182 L 338 210" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--ice" data-tiers="2,3,4" d="M 438 106 C 454 106, 454 106, 470 106" marker-end="url(#scx-arrow-ice)"></path>
+                <path class="scx-edge is-active scx-edge--violet" data-tiers="3" d="M 438 268 C 454 268, 454 252, 470 252" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--emerald scx-edge--thick" data-tiers="1" d="M 438 428 C 454 428, 454 428, 470 428" marker-end="url(#scx-arrow-emerald)"></path>
+                <path class="scx-edge is-active scx-edge--emerald scx-edge--express" data-tiers="0" d="M 438 510 C 620 558, 790 558, 944 486" marker-end="url(#scx-arrow-emerald)"></path>
+
+                <path class="scx-edge is-active scx-edge--ice" data-tiers="1,2,3,4" d="M 572 168 L 572 194" marker-end="url(#scx-arrow-ice)"></path>
+                <path class="scx-edge is-active scx-edge--ice" data-tiers="1,2,3,4" d="M 572 318 L 572 344" marker-end="url(#scx-arrow-ice)"></path>
+
+                <!-- Occlusion feedback loop -->
+                <path class="scx-edge is-active scx-edge--ice scx-edge--feedback" data-tiers="1,2,3" d="M 470 144 C 446 144, 464 550, 326 550 C 228 550, 224 495, 206 495" marker-end="url(#scx-arrow-ice)"></path>
+
+                <path class="scx-edge is-active scx-edge--violet" data-tiers="1,2,3,4" d="M 675 390 C 693 390, 688 106, 707 106" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--violet scx-edge--thick" data-tiers="1,2,3,4" d="M 675 260 C 691 260, 691 260, 707 260" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--violet" data-tiers="1,2,3,4" d="M 809 168 L 809 194" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--violet" data-tiers="1,2,3,4" d="M 809 358 L 809 332" marker-end="url(#scx-arrow-violet)"></path>
+
+                <path class="scx-edge is-active scx-edge--violet scx-edge--thick" data-tiers="1,2,3,4" d="M 912 240 C 930 240, 926 120, 944 120" marker-end="url(#scx-arrow-violet)"></path>
+                <path class="scx-edge is-active scx-edge--amber" data-tiers="4" d="M 1024 194 L 1024 222" marker-end="url(#scx-arrow-amber)"></path>
+                <path class="scx-edge is-active scx-edge--emerald" data-tiers="1,2,3" d="M 944 166 C 924 166, 924 416, 944 416" marker-end="url(#scx-arrow-emerald)"></path>
+                <path class="scx-edge is-active scx-edge--amber" data-tiers="4" d="M 1024 332 L 1024 360" marker-end="url(#scx-arrow-amber)"></path>
+              </g>
+
+              <!-- 16 Interactive Nodes -->
+              <g>
+                {
+                  SVG_NODES.map((layout) => {
+                    const node = schema.nodes[layout.id];
+                    const isSelected = layout.id === "lds_frost";
+                    return (
+                      <g
+                        class:list={["scx-node", `scx-node--${layout.accent}`, { "is-selected": isSelected }]}
+                        data-scx-node={layout.id}
+                        data-tiers={layout.tiers}
+                        role="button"
+                        tabindex="0"
+                        aria-label={node.title}
+                      >
+                        <rect class="scx-node-bg" x={layout.x} y={layout.y} width={layout.w} height={layout.h} rx="10"></rect>
+                        <rect class="scx-node-bar" x={layout.x} y={layout.y} width={layout.w} height="5" rx="2.5"></rect>
+                        <text class="scx-node-title" x={layout.x + 12} y={layout.y + 26}>{node.svgTitle}</text>
+                        {
+                          node.svgLines.map((line, i) => (
+                            <text class="scx-node-line" x={layout.x + 12} y={layout.lineYs[i]}>{line}</text>
+                          ))
+                        }
+                        <text class="scx-node-foot" x={layout.x + 12} y={layout.footY}>{node.svgFoot}</text>
+                      </g>
+                    );
+                  })
+                }
+              </g>
+
+              <!-- Tier 0 Expressway Callout -->
+              <g class="scx-tier0-callout" data-scx-tier0-callout>
+                <rect x="515" y="528" width="340" height="24" rx="12"></rect>
+                <text x="685" y="544" text-anchor="middle">{schema.diagram.tier0Banner}</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Deep-Dive Node Inspector -->
+        <aside class="scx-box scx-inspector" aria-live="polite">
+          <div class="scx-insp-head">
+            <div>
+              <span class="scx-insp-stage" data-scx-insp-stage>{defaultNode.stage}</span>
+              <h3 class="scx-insp-title" data-scx-insp-title>{defaultNode.title}</h3>
+            </div>
+            <span class="scx-pill-badge" data-scx-insp-badge>{defaultNode.badge}</span>
+          </div>
+
+          <div class="scx-insp-body">
+            <div>
+              <h4>{schema.inspector.whyHeading}</h4>
+              <p class="scx-muted" data-scx-insp-why>{defaultNode.why}</p>
+            </div>
+
+            <div class="scx-insp-panel">
+              <h4>{schema.inspector.mechanicsHeading}</h4>
+              <ul data-scx-insp-bullets>
+                {defaultNode.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            </div>
+
+            <div>
+              <h4>{schema.inspector.filesHeading}</h4>
+              <div class="scx-file-list" data-scx-insp-files>
+                {defaultNode.files.map((f) => <code>{f}</code>)}
+              </div>
+            </div>
+
+            <div class="scx-insp-foot">
+              <span class="scx-muted">{schema.inspector.activeTiersLabel}</span>
+              <span class="scx-mono" data-scx-insp-tiers>{defaultNode.tiers}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- PANEL 2: 34-SHADER MATRIX & kFeatures PSO SPECIALIZER -->
+    <div class="scx-panel" data-scx-panel="shaders" hidden>
+      <div class="scx-shaders-grid">
+        <div class="scx-box scx-shader-card">
+          <div class="scx-card-head">
+            <div>
+              <h3>{schema.shaders.heading}</h3>
+              <p class="scx-muted">{schema.shaders.intro}</p>
+            </div>
+            <code>device.rs · define_programs!</code>
+          </div>
+
+          <div class="scx-group-grid">
+            {
+              schema.shaders.groups.map((group) => (
+                <article class="scx-group">
+                  <div class="scx-group-title">
+                    <i class={`scx-dot scx-dot--${group.accent}`}></i>
+                    <h4>{group.title}</h4>
+                  </div>
+                  <p class="scx-muted">{group.desc}</p>
+                  <div class="scx-chip-list">
+                    {group.items.map((item) => <span class="scx-chip">{item}</span>)}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="scx-box scx-pso-card">
+          <div>
+            <h3>{schema.shaders.psoHeading}</h3>
+            <p class="scx-muted">{schema.shaders.psoIntro}</p>
+          </div>
+
+          <div class="scx-bits-list" data-scx-bits>
+            {
+              schema.shaders.featureBits.map((f) => {
+                const pressed = (defaultBits & f.bit) !== 0;
+                return (
+                  <button
+                    type="button"
+                    class:list={["scx-bit", { "is-active": pressed }]}
+                    aria-pressed={pressed ? "true" : "false"}
+                    title={f.desc}
+                    data-scx-bit={f.bit}
+                  >
+                    {f.name}
+                  </button>
+                );
+              })
+            }
+          </div>
+
+          <div class="scx-pso-readout">
+            <div class="scx-pso-row scx-pso-row--top">
+              <span class="scx-muted">{schema.shaders.unionLabel}</span>
+              <strong class="scx-mono" data-scx-kfeatures-hex>{formatHex(defaultBits)}</strong>
+            </div>
+
+            <div class="scx-pso-masks">
+              <div class="scx-pso-row">
+                <span class="scx-muted">{schema.shaders.composeKeyLabel}</span>
+                <span class="scx-mono scx-violet" data-scx-mask-compose>{formatHex(defaultBits & 0x01ff)}</span>
+              </div>
+              <div class="scx-pso-row">
+                <span class="scx-muted">{schema.shaders.glassKeyLabel}</span>
+                <span class="scx-mono scx-ice" data-scx-mask-glass>{formatHex(defaultBits & 0x3e3c)}</span>
+              </div>
+              <div class="scx-pso-row">
+                <span class="scx-muted">{schema.shaders.windowGlassKeyLabel}</span>
+                <span class="scx-mono scx-emerald" data-scx-mask-wglass>{formatHex(defaultBits & 0x4ffc)}</span>
+              </div>
+            </div>
+
+            <div class="scx-pso-meter">
+              <div class="scx-pso-row">
+                <span class="scx-muted">{schema.shaders.complexityLabel}</span>
+                <strong data-scx-pso-label>{schema.shaders.complexityLevels.low.label}</strong>
+              </div>
+              <div class="scx-bar-track">
+                <div class="scx-bar-fill" data-scx-pso-bar style="width: 23%"></div>
+              </div>
+              <p class="scx-muted" data-scx-pso-note>{schema.shaders.complexityLevels.low.note}</p>
+            </div>
+          </div>
+
+          <div class="scx-warm-box">
+            <h4>{schema.shaders.warmBootTitle}</h4>
+            <p class="scx-muted">{schema.shaders.warmBootBody}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: FUSED LDS COMPUTE FROST & GPU MATH -->
+    <div class="scx-panel" data-scx-panel="frost" hidden>
+      <div class="scx-box scx-frost-compare">
+        <div class="scx-card-head">
+          <div>
+            <h3>{schema.frost.heading}</h3>
+            <p class="scx-muted">{schema.frost.intro}</p>
+          </div>
+          <span class="scx-pill-badge scx-pill-badge--emerald">{schema.frost.savingsBadge}</span>
+        </div>
+
+        <div class="cols-2 scx-frost-cols">
+          <div class="scx-frost-lane scx-frost-lane--fallback">
+            <div class="scx-lane-head">
+              <span class="scx-lane-kicker">{schema.frost.fallbackTitle}</span>
+              <code>{schema.frost.fallbackBadge}</code>
+            </div>
+            <div class="scx-flow-chips">
+              {
+                schema.frost.fallbackSteps.map((step, i) => (
+                  <>
+                    <span class:list={["scx-flow-chip", { "scx-flow-chip--warn": i > 0 }]}>{step}</span>
+                    {i < schema.frost.fallbackSteps.length - 1 && <span class="scx-arrow" aria-hidden="true">-&gt;</span>}
+                  </>
+                ))
+              }
+            </div>
+            <p class="scx-muted">{schema.frost.fallbackCopy}</p>
+          </div>
+
+          <div class="scx-frost-lane scx-frost-lane--fused">
+            <div class="scx-lane-head">
+              <span class="scx-lane-kicker scx-emerald">{schema.frost.fusedTitle}</span>
+              <code>{schema.frost.fusedBadge}</code>
+            </div>
+            <div class="scx-lds-stages">
+              {
+                schema.frost.fusedStages.map((st) => (
+                  <div class="scx-lds-step">
+                    <strong>{st.title}</strong>
+                    <code>{st.code}</code>
+                    <p class="scx-muted">{st.copy}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scx-tricks-head">
+        <h3>{schema.frost.tricksHeading}</h3>
+        <p class="scx-muted">{schema.frost.tricksIntro}</p>
+      </div>
+
+      <div class="cols-2 scx-tricks-grid">
+        {
+          schema.frost.tricks.map((trick) => (
+            <article class="ed-item scx-trick">
+              <p class="ed-tag">{trick.source}</p>
+              <h3>{trick.title}</h3>
+              <p>{trick.copy}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <script type="application/json" data-stagecraft-schema-json set:html={JSON.stringify(schema)}></script>
+  </section>
+
+  <!-- Closing Links -->
+  <section class="container page-section" data-reveal>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{sp.closing.eyebrow}</p>
+        <h2>{sp.closing.heading}</h2>
+      </div>
+      <p class="section-intro">{sp.closing.copy}</p>
+    </div>
+
+    <div class="actions">
+      <a class="button button-primary" href={LINKS.githubStagecraft} target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+        <span>{sp.closing.sourceCta}</span>
+      </a>
+      <a class="button" href={LINKS.githubStagecraftDoc} target="_blank" rel="noopener noreferrer">
+        {sp.closing.docCta} ↗
+      </a>
+      <a class="button" href={getPagePath("home", locale)}>
+        {sp.closing.desktopCta}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .scx-hero {
+    padding-block: clamp(2.4rem, 4.8vw, 4rem) clamp(2rem, 3.6vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: end;
+  }
+
+  .scx-hero-stats {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .scx-stat {
+    display: grid;
+    gap: 0.16rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+
+  .scx-stat-value {
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .scx-stat-sub {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+
+  /* Tabs */
+  .scx-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .scx-tab {
+    padding: 0.5rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .scx-tab:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+
+  .scx-tab.is-active {
+    background: var(--accent-solid);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+
+  .scx-panel[hidden] {
+    display: none;
+  }
+
+  .scx-box {
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    padding: 1.25rem 1.35rem;
+  }
+
+  .scx-muted {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .scx-mono {
+    font-family: var(--font-mono);
+  }
+
+  .scx-violet {
+    color: var(--accent);
+  }
+
+  .scx-ice {
+    color: #7dd3fc;
+  }
+
+  .scx-emerald {
+    color: var(--emerald);
+  }
+
+  .scx-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: #0c0b12;
+    border: 1px solid var(--hairline-strong);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .scx-pill-badge--emerald {
+    color: var(--emerald);
+    border-color: rgba(110, 231, 183, 0.34);
+  }
+
+  /* Ladder */
+  .scx-ladder {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .scx-ladder-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .scx-ladder-head p {
+    margin-top: 0.3rem;
+  }
+
+  .scx-tier-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .scx-tier {
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    background: #0c0b12;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .scx-tier:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+
+  .scx-tier.is-active {
+    background: rgba(111, 78, 230, 0.28);
+    border-color: var(--accent-border);
+    color: #fff;
+  }
+
+  .scx-tier-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .scx-meta-cell {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+
+  .scx-meta-cell strong {
+    font-size: 0.83rem;
+    font-weight: 560;
+    line-height: 1.45;
+  }
+
+  /* Workbench: SVG + Inspector */
+  .scx-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .scx-canvas-card {
+    display: grid;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .scx-canvas-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .scx-canvas-title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .scx-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    color: var(--ink-2);
+    font-size: 0.78rem;
+  }
+
+  .scx-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .scx-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .scx-dot--violet,
+  .scx-dot--vulkan {
+    background: var(--accent);
+  }
+
+  .scx-dot--ice {
+    background: #7dd3fc;
+  }
+
+  .scx-dot--emerald {
+    background: var(--emerald);
+  }
+
+  .scx-dot--amber {
+    background: var(--amber);
+  }
+
+  .scx-svg-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background-color: #0c0b12;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .scx-svg {
+    width: 100%;
+    min-width: 820px;
+    height: auto;
+    user-select: none;
+  }
+
+  .scx-col-heads rect {
+    fill: #141220;
+    stroke: rgba(255, 255, 255, 0.12);
+  }
+
+  .scx-col-heads text {
+    fill: #a8a2b8;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .scx-edge {
+    fill: none;
+    stroke-width: 1.9;
+    transition: opacity 0.22s ease;
+  }
+
+  .scx-edge--violet {
+    stroke: rgba(184, 158, 247, 0.72);
+  }
+
+  .scx-edge--ice {
+    stroke: rgba(125, 211, 252, 0.72);
+  }
+
+  .scx-edge--emerald {
+    stroke: rgba(110, 231, 183, 0.85);
+  }
+
+  .scx-edge--amber {
+    stroke: rgba(246, 196, 83, 0.78);
+  }
+
+  .scx-edge--thick {
+    stroke-width: 2.3;
+  }
+
+  .scx-edge--express {
+    stroke-width: 3;
+  }
+
+  .scx-edge.is-inactive {
+    opacity: 0.12;
+    stroke-dasharray: none;
+    animation: none;
+  }
+
+  .scx-edge.is-active {
+    opacity: 0.92;
+    stroke-dasharray: 7 5;
+    animation: scxFlow 1.2s linear infinite;
+  }
+
+  .scx-edge--feedback.is-active {
+    stroke-dasharray: 4 4;
+  }
+
+  @keyframes scxFlow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .scx-node {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .scx-node.is-sleeping {
+    opacity: 0.24;
+  }
+
+  .scx-node-bg {
+    fill: #141220;
+    stroke-width: 1.4;
+    transition: stroke-width 0.16s ease, fill 0.16s ease;
+  }
+
+  .scx-node--violet .scx-node-bg { stroke: rgba(184, 158, 247, 0.42); }
+  .scx-node--violet .scx-node-bar { fill: #b89ef7; }
+  .scx-node--violet .scx-node-foot { fill: #b89ef7; }
+
+  .scx-node--ice .scx-node-bg { stroke: rgba(125, 211, 252, 0.42); }
+  .scx-node--ice .scx-node-bar { fill: #7dd3fc; }
+  .scx-node--ice .scx-node-foot { fill: #7dd3fc; }
+
+  .scx-node--emerald .scx-node-bg { stroke: rgba(110, 231, 183, 0.45); }
+  .scx-node--emerald .scx-node-bar { fill: #6ee7b7; }
+  .scx-node--emerald .scx-node-foot { fill: #6ee7b7; }
+
+  .scx-node--amber .scx-node-bg { stroke: rgba(246, 196, 83, 0.45); }
+  .scx-node--amber .scx-node-bar { fill: #f6c453; }
+  .scx-node--amber .scx-node-foot { fill: #f6c453; }
+
+  .scx-node:hover .scx-node-bg,
+  .scx-node:focus-visible .scx-node-bg {
+    fill: #1b182c;
+    stroke-width: 2.2;
+  }
+
+  .scx-node.is-selected .scx-node-bg {
+    fill: #1f1b33;
+    stroke-width: 2.6;
+  }
+
+  .scx-node-title {
+    fill: #f4f2f8;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .scx-node-line {
+    fill: #a8a2b8;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+  }
+
+  .scx-node-foot {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 650;
+  }
+
+  .scx-tier0-callout {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .scx-tier0-callout.is-shown {
+    opacity: 1;
+  }
+
+  .scx-tier0-callout rect {
+    fill: #6ee7b7;
+  }
+
+  .scx-tier0-callout text {
+    fill: #08070c;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  /* Inspector */
+  .scx-inspector {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .scx-insp-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .scx-insp-stage {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .scx-insp-title {
+    margin-top: 0.25rem;
+    font-size: 1.08rem;
+  }
+
+  .scx-insp-body {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .scx-insp-body h4 {
+    font-size: 0.82rem;
+    font-weight: 620;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .scx-insp-panel {
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-insp-panel ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.42rem;
+    color: var(--ink-2);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .scx-file-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .scx-file-list code {
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  .scx-insp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.8rem;
+  }
+
+  /* Tab 2: Shaders & kFeatures */
+  .scx-shaders-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .scx-shader-card,
+  .scx-pso-card {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .scx-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .scx-card-head p {
+    margin-top: 0.3rem;
+  }
+
+  .scx-group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .scx-group {
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-md);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scx-group-title h4 {
+    font-size: 0.9rem;
+  }
+
+  .scx-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .scx-chip {
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink);
+  }
+
+  .scx-bits-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .scx-bit {
+    padding: 0.34rem 0.62rem;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    background: #0c0b12;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .scx-bit:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+
+  .scx-bit.is-active {
+    background: var(--accent-solid);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  .scx-pso-readout,
+  .scx-warm-box {
+    display: grid;
+    gap: 0.7rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-md);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+    font-size: 0.84rem;
+  }
+
+  .scx-pso-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .scx-pso-masks,
+  .scx-pso-meter {
+    display: grid;
+    gap: 0.45rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .scx-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .scx-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--emerald);
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .scx-warm-box h4 {
+    font-size: 0.88rem;
+  }
+
+  /* Tab 3: Fused LDS Compute Frost */
+  .scx-frost-compare {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .scx-frost-cols {
+    gap: 1.15rem;
+  }
+
+  .scx-frost-lane {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-frost-lane--fused {
+    border-color: rgba(110, 231, 183, 0.42);
+  }
+
+  .scx-lane-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .scx-lane-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+
+  .scx-flow-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .scx-flow-chip {
+    padding: 0.42rem 0.68rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-flow-chip--warn {
+    border-color: rgba(246, 196, 83, 0.45);
+  }
+
+  .scx-arrow {
+    color: var(--ink-3);
+  }
+
+  .scx-lds-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .scx-lds-step {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+  }
+
+  .scx-lds-step strong {
+    font-size: 0.84rem;
+  }
+
+  .scx-lds-step code {
+    width: fit-content;
+    font-size: 0.74rem;
+    color: var(--emerald);
+  }
+
+  .scx-lds-step p {
+    font-size: 0.8rem;
+  }
+
+  .scx-tricks-head {
+    margin: 2rem 0 1.25rem;
+  }
+
+  .scx-tricks-head p {
+    margin-top: 0.3rem;
+  }
+
+  .scx-tricks-grid {
+    gap: 1.5rem 2.75rem;
+  }
+
+  @media (max-width: 1120px) {
+    .scx-workbench,
+    .scx-shaders-grid {
+      grid-template-columns: 1fr;
+    }
+    .scx-tier-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .scx-hero {
+      grid-template-columns: 1fr;
+    }
+    .scx-hero-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .scx-hero-stats,
+    .scx-tier-meta,
+    .scx-group-grid,
+    .scx-lds-stages {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import type { NodeId, StagecraftSchemaData, TierId } from "../data/stagecraftSchema";
+
+  document.querySelectorAll<HTMLElement>("[data-stagecraft-schema]").forEach((root) => {
+    const jsonEl = root.querySelector<HTMLScriptElement>("[data-stagecraft-schema-json]");
+    if (!jsonEl?.textContent) return;
+    const schema = JSON.parse(jsonEl.textContent) as StagecraftSchemaData;
+
+    // 1. Primary view tabs
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-scx-tab]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-scx-panel]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.scxTab;
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.scxPanel !== target;
+        });
+      });
+    });
+
+    // 2. 5-Tier bypass selector
+    const tierBtns = root.querySelectorAll<HTMLButtonElement>("[data-scx-tier]");
+    const nodeEls = root.querySelectorAll<SVGGElement>("[data-scx-node]");
+    const edgeEls = root.querySelectorAll<SVGPathElement>(".scx-edge");
+    const tier0Callout = root.querySelector<SVGGElement>("[data-scx-tier0-callout]");
+
+    const tierBadge = root.querySelector<HTMLElement>("[data-scx-tier-badge]");
+    const tierTrigger = root.querySelector<HTMLElement>("[data-scx-tier-trigger]");
+    const tierAwake = root.querySelector<HTMLElement>("[data-scx-tier-awake]");
+    const tierAsleep = root.querySelector<HTMLElement>("[data-scx-tier-asleep]");
+    const tierCost = root.querySelector<HTMLElement>("[data-scx-tier-cost]");
+
+    function applyTier(tierId: TierId) {
+      const info = schema.tiers[tierId];
+      if (!info) return;
+      tierBtns.forEach((btn) => {
+        const active = btn.dataset.scxTier === tierId;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      if (tierBadge) tierBadge.textContent = info.badge;
+      if (tierTrigger) tierTrigger.textContent = info.trigger;
+      if (tierAwake) tierAwake.textContent = info.awake;
+      if (tierAsleep) tierAsleep.textContent = info.asleep;
+      if (tierCost) tierCost.textContent = info.cost;
+
+      nodeEls.forEach((el) => {
+        const tiers = (el.dataset.tiers || "").split(",");
+        const awake = tierId === "all" || tiers.includes(tierId);
+        el.classList.toggle("is-sleeping", !awake);
+      });
+
+      edgeEls.forEach((el) => {
+        const tiers = (el.dataset.tiers || "").split(",");
+        const active = tierId === "all" || tiers.includes(tierId);
+        el.classList.toggle("is-active", active);
+        el.classList.toggle("is-inactive", !active);
+      });
+
+      if (tier0Callout) {
+        tier0Callout.classList.toggle("is-shown", tierId === "0");
+      }
+    }
+
+    tierBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTier((btn.dataset.scxTier || "all") as TierId);
+      });
+    });
+
+    // 3. Node click & keyboard inspection
+    const inspStage = root.querySelector<HTMLElement>("[data-scx-insp-stage]");
+    const inspTitle = root.querySelector<HTMLElement>("[data-scx-insp-title]");
+    const inspBadge = root.querySelector<HTMLElement>("[data-scx-insp-badge]");
+    const inspWhy = root.querySelector<HTMLElement>("[data-scx-insp-why]");
+    const inspBullets = root.querySelector<HTMLUListElement>("[data-scx-insp-bullets]");
+    const inspFiles = root.querySelector<HTMLElement>("[data-scx-insp-files]");
+    const inspTiers = root.querySelector<HTMLElement>("[data-scx-insp-tiers]");
+
+    function selectNode(nodeId: NodeId) {
+      const data = schema.nodes[nodeId];
+      if (!data) return;
+      nodeEls.forEach((el) => {
+        el.classList.toggle("is-selected", el.dataset.scxNode === nodeId);
+      });
+      if (inspStage) inspStage.textContent = data.stage;
+      if (inspTitle) inspTitle.textContent = data.title;
+      if (inspBadge) inspBadge.textContent = data.badge;
+      if (inspWhy) inspWhy.textContent = data.why;
+      if (inspBullets) {
+        inspBullets.innerHTML = "";
+        data.bullets.forEach((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          inspBullets.appendChild(li);
+        });
+      }
+      if (inspFiles) {
+        inspFiles.innerHTML = "";
+        data.files.forEach((file) => {
+          const code = document.createElement("code");
+          code.textContent = file;
+          inspFiles.appendChild(code);
+        });
+      }
+      if (inspTiers) inspTiers.textContent = data.tiers;
+    }
+
+    nodeEls.forEach((el) => {
+      const id = el.dataset.scxNode as NodeId | undefined;
+      if (!id) return;
+      el.addEventListener("click", () => selectNode(id));
+      el.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectNode(id);
+        }
+      });
+    });
+
+    // 4. Interactive 15-bit kFeatures specializer
+    let activeBits = 0x0001 | 0x0200 | 0x0800;
+    const bitBtns = root.querySelectorAll<HTMLButtonElement>("[data-scx-bit]");
+    const hexOut = root.querySelector<HTMLElement>("[data-scx-kfeatures-hex]");
+    const composeOut = root.querySelector<HTMLElement>("[data-scx-mask-compose]");
+    const glassOut = root.querySelector<HTMLElement>("[data-scx-mask-glass]");
+    const wglassOut = root.querySelector<HTMLElement>("[data-scx-mask-wglass]");
+    const psoLabel = root.querySelector<HTMLElement>("[data-scx-pso-label]");
+    const psoNote = root.querySelector<HTMLElement>("[data-scx-pso-note]");
+    const psoBar = root.querySelector<HTMLElement>("[data-scx-pso-bar]");
+
+    const fmtHex = (n: number) => "0x" + n.toString(16).toUpperCase().padStart(4, "0");
+    const maxWeight = schema.shaders.featureBits.reduce((acc, f) => acc + f.cost, 0);
+
+    function updateBits() {
+      bitBtns.forEach((btn) => {
+        const bit = Number(btn.dataset.scxBit || "0");
+        const on = (activeBits & bit) !== 0;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+      if (hexOut) hexOut.textContent = fmtHex(activeBits);
+      if (composeOut) composeOut.textContent = fmtHex(activeBits & 0x01ff);
+      if (glassOut) glassOut.textContent = fmtHex(activeBits & 0x3e3c);
+      if (wglassOut) wglassOut.textContent = fmtHex(activeBits & 0x4ffc);
+
+      const weight = schema.shaders.featureBits.reduce((acc, f) => acc + ((activeBits & f.bit) ? f.cost : 0), 0);
+      const pct = Math.max(8, Math.round((weight / maxWeight) * 100));
+      if (psoBar) psoBar.style.width = `${pct}%`;
+
+      if (pct <= 28) {
+        if (psoBar) psoBar.style.background = "var(--emerald)";
+        if (psoLabel) psoLabel.textContent = schema.shaders.complexityLevels.low.label;
+        if (psoNote) psoNote.textContent = schema.shaders.complexityLevels.low.note;
+      } else if (pct <= 65) {
+        if (psoBar) psoBar.style.background = "var(--accent)";
+        if (psoLabel) psoLabel.textContent = schema.shaders.complexityLevels.mid.label;
+        if (psoNote) psoNote.textContent = schema.shaders.complexityLevels.mid.note;
+      } else {
+        if (psoBar) psoBar.style.background = "var(--amber)";
+        if (psoLabel) psoLabel.textContent = schema.shaders.complexityLevels.high.label;
+        if (psoNote) psoNote.textContent = schema.shaders.complexityLevels.high.note;
+      }
+    }
+
+    bitBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bit = Number(btn.dataset.scxBit || "0");
+        activeBits ^= bit;
+        updateBits();
+      });
+    });
+
+    updateBits();
+  });
+</script>

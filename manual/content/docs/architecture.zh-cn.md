@@ -58,6 +58,9 @@ Stagecraft 由两部分组成：
   零拷贝客户端 DMA-BUF 采样以及 10-bit EDID 色域校正或 3D `.cube` LUT，并通过 `IN_FENCE_FD`
   进行显式 GPU 同步。Vulkan 路径完全跳过 Impeller；仅在无法开启 Vulkan 的设备上回退到 Impeller GLES。
 
+如需交互式浏览五级自适应旁路阶梯、34 套专用着色器、`kFeatures` 管线特化与融合 LDS 计算磨砂通道，
+请参阅 **[Stagecraft 交互式架构图](https://denialwm.org/zh-cn/stagecraft/)**。
+
 每个输出在连接器的物理模式尺寸下拥有独立的轮换缓冲池（三个缓冲区，提前渲染时为四个）。
 KMS 仍占有的缓冲区绝不会被再次渲染。截图或整桌面 screencopy 按需组装统一图像，正常显示不使用共享图集。
 
