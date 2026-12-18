@@ -160,7 +160,7 @@ code {
 }
 
 .mark-caret {
-  fill: url(#denial-caret-gradient);
+  fill: #c7b7fa;
 }
 
 .site-nav {
