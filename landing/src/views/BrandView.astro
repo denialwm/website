@@ -1,0 +1,785 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LINKS } from "../data/links";
+import { getCopy, type Locale } from "../i18n/utils";
+import clearSpace from "../assets/brand/clear-space.svg?raw";
+import construction from "../assets/brand/construction.svg?raw";
+import lockupSpec from "../assets/brand/lockup-spec.svg?raw";
+import master32 from "../assets/brand/master-32.png";
+import master16 from "../assets/brand/master-16.png";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const b = t.brandPage;
+
+const DIR = "/brand";
+const tileBg: Record<string, string> = {
+  "denial-mark": "light",
+  "denial-mark-dark": "dark",
+  "denial-mark-small": "light",
+  "denial-mark-small-dark": "dark",
+  "denial-mark-mono": "light",
+  "denial-mark-white": "photo",
+  "denial-wordmark": "light",
+  "denial-wordmark-dark": "dark",
+  "denial-lockup": "light",
+  "denial-lockup-dark": "dark",
+  "denial-lockup-stacked": "light",
+  "denial-lockup-stacked-dark": "dark",
+};
+const tileKind = (file: string) =>
+  file.includes("lockup-stacked") ? "stacked" : file.includes("lockup") ? "wide" : file.includes("wordmark") ? "word" : "mark";
+
+function contrast(a: string, b: string) {
+  const lum = (h: string) => {
+    const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    const f = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+  };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return ((x + 0.05) / (y + 0.05)).toFixed(1);
+}
+const LAV = "#C7B7FA", INK = "#1D1B27", WHITE = "#FFFFFF", MIST = "#F0EEF5";
+const pairs = [
+  [INK, WHITE],
+  [LAV, INK],
+  [MIST, INK],
+  [LAV, WHITE],
+].map(([fg, bg], i) => ({ fg, bg, label: b.color.pairs[i], ratio: contrast(fg, bg) }));
+const actual = [16, 24, 32, 48, 64];
+---
+
+<BaseLayout locale={locale} page="brand">
+  <section class="br-hero container">
+    <div class="br-hero-copy">
+    <p class="kicker">{b.hero.badge}</p>
+    <h1>{b.hero.titleStart}<span class="accent">{b.hero.titleAccent}</span>{b.hero.titleEnd}</h1>
+    <p class="page-lede">{b.hero.lede}</p>
+    <div class="actions" style="margin-top:1.5rem">
+      <a class="button button-primary" href={`${DIR}/denial-logo-kit.zip`} download>
+        <span>{b.hero.kitCta}</span>
+      </a>
+      <a class="button" href={`${DIR}/denial-brand-sheet.png`} target="_blank" rel="noopener">{b.hero.sheetCta}</a>
+      <a class="button" href={LINKS.githubDenialTrademarks} target="_blank" rel="noopener noreferrer">{b.hero.policyCta} ↗</a>
+    </div>
+    <p class="br-kit-note">{b.hero.kitNote}</p>
+    </div>
+    <img class="br-hero-mark" src={`${DIR}/svg/denial-mark-dark.svg`} alt="" width="360" height="360" />
+  </section>
+
+  <section class="container page-section" id="files">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{b.files.eyebrow}</p>
+        <h2>{b.files.heading}</h2>
+      </div>
+      <p class="section-intro">{b.files.intro}</p>
+    </div>
+
+    <div class="br-files">
+      {
+        b.files.items.map((item) => (
+          <article class="br-file">
+            <div class:list={["br-tile", `br-tile--${tileBg[item.file]}`, `br-tile--${tileKind(item.file)}`]}>
+              <img src={`${DIR}/svg/${item.file}.svg`} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="br-file-meta">
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.note}</p>
+              </div>
+              <div class="br-dl">
+                <a href={`${DIR}/svg/${item.file}.svg`} download>{b.files.svg}</a>
+                <a href={`${DIR}/png/${item.file}.png`} download>{b.files.png}</a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="cols-2 br-specs">
+      <div>
+        <div class="br-art br-art--square" set:html={clearSpace} />
+        <p class="ed-tag br-num">01</p>
+        <h2 class="br-h">{b.clear.heading}</h2>
+        <p class="br-copy">{b.clear.copy}</p>
+      </div>
+      <div>
+        <div class="br-art br-art--square" set:html={construction} />
+        <p class="ed-tag br-num">02</p>
+        <h2 class="br-h">{b.construction.heading}</h2>
+        <p class="br-copy">{b.construction.copy}</p>
+        <p class="br-legend">
+          <span><i></i>{b.construction.lavender}</span>
+          <span><i class="d"></i>{b.construction.strokes}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="ed-tag br-num">03</p>
+        <h2>{b.lockups.heading}</h2>
+      </div>
+      <p class="section-intro">{b.lockups.copy}</p>
+    </div>
+    <div class="br-lockups">
+      <figure class="br-art br-art--wide">
+        <div set:html={lockupSpec} />
+        <figcaption>{b.lockups.horizontal}</figcaption>
+      </figure>
+      <div class="br-lockups-side">
+        <figure class="br-tile br-tile--dark br-tile--wide">
+          <img src={`${DIR}/svg/denial-lockup-dark.svg`} alt="" loading="lazy" />
+          <figcaption>{b.lockups.onDark}</figcaption>
+        </figure>
+        <figure class="br-tile br-tile--light br-tile--stacked">
+          <img src={`${DIR}/svg/denial-lockup-stacked.svg`} alt="" loading="lazy" />
+          <figcaption>{b.lockups.stacked}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="ed-tag br-num">04</p>
+        <h2>{b.color.heading}</h2>
+      </div>
+      <p class="section-intro">{b.color.intro}</p>
+    </div>
+    <div class="br-color">
+      <div class="br-swatches">
+        {
+          b.color.items.map((c) => (
+            <button class="br-swatch" type="button" data-copy-text={c.hex} data-copy-toast={`${b.color.copied} ${c.hex}`}>
+              <span class="br-chip" style={`background:${c.hex}`} />
+              <span class="br-swatch-text">
+                <strong>{c.name}</strong>
+                <code>{c.hex}</code>
+                <span class="br-rgb">RGB {c.rgb}</span>
+                <span class="br-use">{c.use}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="br-contrast">
+        <h3>{b.color.contrastHeading}</h3>
+        <ul>
+          {
+            pairs.map((p) => (
+              <li>
+                <span class="br-pair" style={`background:${p.bg};color:${p.fg}`}>Aa</span>
+                <span>{p.label}</span>
+                <code>{p.ratio} : 1</code>
+              </li>
+            ))
+          }
+        </ul>
+        <p>{b.color.contrastNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="ed-tag br-num">05</p>
+        <h2>{b.small.heading}</h2>
+      </div>
+      <p class="section-intro">{b.small.copy}</p>
+    </div>
+    <div class="br-small">
+      <div class="br-zoom">
+        <figure>
+          <img class="br-pix" src={master32.src} width="128" height="128" alt="" loading="lazy" />
+          <figcaption><strong>{b.small.master32}</strong>{b.small.master32Note}</figcaption>
+        </figure>
+        <figure>
+          <img class="br-pix" src={`${DIR}/png/denial-mark-32.png`} width="128" height="128" alt="" loading="lazy" />
+          <figcaption><strong>{b.small.small32}</strong>{b.small.small32Note}</figcaption>
+        </figure>
+        <figure>
+          <img class="br-pix" src={`${DIR}/png/denial-mark-16.png`} width="128" height="128" alt="" loading="lazy" />
+          <figcaption><strong>{b.small.small16}</strong>{b.small.small16Note}</figcaption>
+        </figure>
+      </div>
+      <div class="br-actual">
+        <div class="br-strip br-strip--light">
+          {actual.map((n) => (
+            <span><img src={`${DIR}/png/denial-mark-${n}.png`} width={n} height={n} alt="" /><code>{n}</code></span>
+          ))}
+        </div>
+        <div class="br-strip br-strip--dark">
+          {actual.map((n) => (
+            <span><img src={`${DIR}/png/denial-mark-dark-${n}.png`} width={n} height={n} alt="" /><code>{n}</code></span>
+          ))}
+        </div>
+        <p>{b.small.actual}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="section-head">
+      <p class="ed-tag br-num">06</p>
+      <h2>{b.donts.heading}</h2>
+    </div>
+    <div class="br-donts">
+      {
+        b.donts.items.map((label, i) => (
+          <figure class="br-dont">
+            <div class:list={["br-dont-tile", { "br-dont-tile--lav": i === 3 }]}>
+              {i === 4 ? (
+                <img class="br-pix br-dont-pix" src={master16.src} width="64" height="64" alt="" />
+              ) : (
+                <img class={`br-dont-mark br-dont-mark--${i}`} src={`${DIR}/svg/denial-mark.svg`} alt="" loading="lazy" />
+              )}
+              <svg class="br-x" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#d64545" />
+                <path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="section-head">
+      <p class="ed-tag br-num">07</p>
+      <h2>{b.name.heading}</h2>
+      <p class="section-intro">{b.name.copy}</p>
+    </div>
+    <div class="cols-2">
+      <div class="ed-item">
+        <h3>{b.name.freeHeading}</h3>
+        <ul class="br-list">{b.name.free.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="ed-item">
+        <h3>{b.name.askHeading}</h3>
+        <ul class="br-list">{b.name.ask.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+    <p class="br-policy">
+      {b.name.policyPrefix}<a class="text-link" href={LINKS.githubDenialTrademarks} target="_blank" rel="noopener noreferrer">{b.name.policyLink}</a>{b.name.policySuffix}
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .br-hero {
+    padding-block: clamp(2.6rem, 5vw, 4.2rem) clamp(2rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem 4rem;
+    align-items: center;
+  }
+  .br-hero-mark {
+    width: clamp(180px, 22vw, 300px);
+    height: auto;
+    margin-right: clamp(0rem, 4vw, 4rem);
+    filter: drop-shadow(0 0 60px rgba(184, 158, 247, 0.22));
+  }
+  .br-swatch code,
+  .br-contrast code,
+  .br-strip code {
+    background: none;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+  .br-kit-note {
+    margin: 0.7rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-3);
+  }
+
+  /* Artboards keep their own backgrounds on the dark site. */
+  .br-tile,
+  .br-art {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .br-tile--light,
+  .br-art {
+    background: #f6f5f9;
+  }
+  .br-tile--dark {
+    background: #1d1b27;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .br-tile--photo {
+    background: #1d1b27 url("/assets/desktop-purple.webp") center / cover;
+  }
+  .br-tile--photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 7, 12, 0.38);
+  }
+  .br-tile img {
+    position: relative;
+    display: block;
+  }
+  .br-tile--mark img {
+    height: 46%;
+  }
+  .br-tile--wide img {
+    width: 62%;
+  }
+  .br-tile--word img {
+    width: 72%;
+  }
+  .br-tile--stacked img {
+    height: 60%;
+  }
+  .br-tile figcaption,
+  .br-art figcaption {
+    position: absolute;
+    left: 14px;
+    bottom: 11px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #5f596d;
+  }
+  .br-tile--dark figcaption {
+    color: var(--ink-2);
+  }
+
+  /* Files */
+  .br-files {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+  .br-file .br-tile {
+    aspect-ratio: 4 / 3;
+  }
+  .br-file-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .br-file-meta h3 {
+    font-size: 0.95rem;
+  }
+  .br-file-meta p {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+  .br-dl {
+    display: flex;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+  .br-dl a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .br-dl a:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  /* Specs */
+  .br-num {
+    margin-top: 0 !important;
+  }
+  .br-art--square {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1.4rem;
+    padding: 3%;
+  }
+  .br-art :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .br-h {
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+  }
+  .br-copy {
+    margin: 0.6rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    max-width: 58ch;
+  }
+  .br-legend {
+    display: flex;
+    gap: 1.4rem;
+    margin: 0.8rem 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+  .br-legend i {
+    display: inline-block;
+    width: 22px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    border-top: 2px solid #7a5fe0;
+  }
+  .br-legend i.d {
+    border-top: 2px dashed #d0475e;
+  }
+
+  /* Lockups */
+  .br-lockups {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    height: 420px;
+  }
+  .br-art--wide {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+  .br-art--wide > div {
+    width: 100%;
+  }
+  .br-lockups-side {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    min-height: 0;
+  }
+  .br-lockups-side .br-tile {
+    min-height: 0;
+  }
+  .br-lockups-side .br-tile img {
+    width: auto;
+    height: auto;
+    max-width: 60%;
+    max-height: 58%;
+  }
+
+  /* Color */
+  .br-color {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 2rem 3rem;
+  }
+  .br-swatches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .br-swatch {
+    all: unset;
+    cursor: pointer;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .br-swatch:hover,
+  .br-swatch:focus-visible {
+    background: var(--surface-strong);
+    border-color: var(--hairline-strong);
+  }
+  .br-chip {
+    width: 68px;
+    height: 68px;
+    flex: none;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+  .br-swatch-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .br-swatch-text strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+  .br-swatch-text code,
+  .br-rgb {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .br-rgb {
+    color: var(--ink-3);
+  }
+  .br-use {
+    margin-top: 0.3rem;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+  .br-contrast h3 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .br-contrast ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .br-contrast li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--hairline);
+    font-size: 0.9rem;
+  }
+  .br-contrast code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+  .br-pair {
+    display: inline-flex;
+    width: 42px;
+    height: 26px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 650;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .br-contrast p {
+    margin: 0.7rem 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-3);
+  }
+
+  /* Small sizes */
+  .br-small {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem 3rem;
+    align-items: center;
+  }
+  .br-zoom {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .br-zoom figure {
+    margin: 0;
+    width: 140px;
+  }
+  .br-pix {
+    image-rendering: pixelated;
+    display: block;
+  }
+  .br-zoom .br-pix {
+    width: 140px;
+    height: 140px;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 6px;
+  }
+  .br-zoom figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+  .br-zoom figcaption strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .br-actual {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 460px;
+  }
+  .br-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.6rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+  }
+  .br-strip--light {
+    background: #f6f5f9;
+  }
+  .br-strip--dark {
+    background: #1d1b27;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .br-strip span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .br-strip code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #8b84a0;
+  }
+  .br-actual p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-3);
+  }
+
+  /* Don'ts */
+  .br-donts {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .br-dont {
+    margin: 0;
+  }
+  .br-dont-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    background: #f6f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .br-dont-tile--lav {
+    background: #c7b7fa;
+  }
+  .br-dont-mark {
+    height: 50%;
+  }
+  .br-dont-mark--0 {
+    filter: hue-rotate(205deg) saturate(1.6);
+  }
+  .br-dont-mark--1 {
+    transform: scaleX(1.45);
+  }
+  .br-dont-mark--2 {
+    transform: rotate(-24deg);
+  }
+  .br-dont-mark--5 {
+    filter: drop-shadow(6px 8px 6px rgba(0, 0, 0, 0.45));
+  }
+  .br-dont-pix {
+    width: 64px;
+    height: 64px;
+  }
+  .br-x {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 20px;
+    height: 20px;
+  }
+  .br-dont figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+
+  /* Name */
+  .br-list {
+    margin: 0.7rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+  .br-list li + li {
+    margin-top: 0.35rem;
+  }
+  .br-policy {
+    margin: 1.6rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 1024px) {
+    .br-files {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .br-donts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .br-lockups,
+    .br-color,
+    .br-small {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .br-lockups {
+      height: auto;
+    }
+    .br-art--wide {
+      min-height: 280px;
+    }
+    .br-lockups-side .br-tile {
+      height: 200px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .br-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .br-hero-mark {
+      display: none;
+    }
+    .br-files {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 0.85rem;
+    }
+    .br-file-meta {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .br-swatches {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .br-art--wide {
+      min-height: 0;
+      padding: 1.5rem 0.75rem 2.6rem;
+    }
+    .br-zoom figure {
+      width: calc((100% - 2.5rem) / 3);
+    }
+    .br-zoom .br-pix {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+    .br-strip {
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+    }
+    .br-donts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

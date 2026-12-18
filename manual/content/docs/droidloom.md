@@ -2,6 +2,7 @@
 title: Droidloom
 weight: 90
 prev: development
+next: logo
 ---
 
 [Droidloom](https://github.com/denialwm/droidloom) runs Android apps in separate

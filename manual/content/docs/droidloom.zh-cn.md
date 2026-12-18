@@ -2,6 +2,7 @@
 title: Droidloom
 weight: 90
 prev: development
+next: logo
 ---
 
 [Droidloom](https://github.com/denialwm/droidloom) 在独立的 Linux Wayland 窗口中运行
