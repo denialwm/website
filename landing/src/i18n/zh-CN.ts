@@ -265,6 +265,9 @@ export const zhCN: SiteCopy = {
     licensePrefix: "Denial 是自由开源软件，采用 ",
     licenseLink: "GPL-3.0-or-later",
     licenseSuffix: " 许可证。",
+    trademarkPrefix: "Denial™ 及 Denial 标志是 Doctor Logix 的商标。",
+    trademarkLink: "商标政策",
+    trademarkSuffix: "",
   },
   mobilePage: {
     hero: {

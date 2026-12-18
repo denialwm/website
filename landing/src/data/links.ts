@@ -9,6 +9,7 @@ export const LINKS = {
   githubDenial: "https://github.com/denialwm/denial",
   githubDenialIssues: "https://github.com/denialwm/denial/issues",
   githubDenialLicense: "https://github.com/denialwm/denial/blob/main/LICENSE",
+  githubDenialTrademarks: "https://github.com/denialwm/denial/blob/main/TRADEMARKS.md",
   githubDenialPlugins: "https://github.com/denialwm/denial-plugins",
   githubDroidloom: "https://github.com/denialwm/droidloom",
   githubDroidloomInstall: "https://github.com/denialwm/droidloom/blob/main/docs/INSTALL.md",

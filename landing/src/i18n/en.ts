@@ -263,6 +263,9 @@ export const en = {
     licensePrefix: "Denial is free and open-source software, licensed under ",
     licenseLink: "GPL-3.0-or-later",
     licenseSuffix: ".",
+    trademarkPrefix: "Denial™ and the Denial logo are trademarks of Doctor Logix. ",
+    trademarkLink: "Trademark policy",
+    trademarkSuffix: "",
   },
   mobilePage: {
     hero: {

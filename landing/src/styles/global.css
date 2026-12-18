@@ -645,6 +645,11 @@ figure.shot figcaption {
   color: var(--ink-3);
 }
 
+.footer-trademark {
+  display: block;
+  margin-top: 0.35rem;
+}
+
 /* Subtle reveal */
 [data-reveal] {
   opacity: 0;
