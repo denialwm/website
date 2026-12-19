@@ -121,7 +121,7 @@ const EN_SCHEMA: EncryptionSchemaData = {
   tabs: {
     flow: "1. Cold-Boot Unlock Flow",
     boxes: "2. Nested Key Boxes",
-    threats: "3. Threat Model & Honest Limits",
+    threats: "3. Threat Model",
   },
   flow: {
     heading: "Step-by-step hardware unlock sequence",
@@ -409,9 +409,9 @@ const EN_SCHEMA: EncryptionSchemaData = {
     ],
   },
   threats: {
-    heading: "Threat model & honest boundaries",
+    heading: "Threat model",
     intro:
-      "Open architecture is a feature, not a weakness: security depends on the secret PIN, SoC fuses, RPMB keys, and TrustZone isolation rather than obscurity. Here is what each boundary stops, and what an unlocked bootloader still cannot prevent.",
+      "Open architecture is a feature, not a weakness: security depends on the secret PIN, SoC fuses, RPMB keys, and TrustZone isolation rather than obscurity. Here is what each boundary stops.",
     items: [
       {
         attack: "Offline disk copy / GPU brute-force of a 6-digit PIN",
@@ -461,22 +461,6 @@ const EN_SCHEMA: EncryptionSchemaData = {
           "If Gatekeeper's secure user ID changes or KeyMint keys are wiped, PIN unlock fails cleanly with a mismatch notice instead of silent corruption. Running phonewave-encryption recover with the off-device 48-digit key (~159 bits) unlocks K without TrustZone so you can re-seal under a new PIN.",
         evidence: "Optional offline recovery seal; removable with recovery-key --remove.",
       },
-      {
-        attack: "Evil maid: attacker modifies unencrypted rootfs or boot image before unlock",
-        verdict: "Not blocked (unlocked bootloader)",
-        tone: "amber",
-        mechanism:
-          "Because Linux runs on an unlocked bootloader without AVB-locked root verification, a physical attacker could modify /usr/bin/phonewave-encryption or the kernel to capture the PIN next time you type it. They still cannot read /home/<user> before you unlock.",
-        evidence: "Inherent trade-off of Linux on unlocked-bootloader mobile hardware.",
-      },
-      {
-        attack: "Root compromise while the phone is already unlocked",
-        verdict: "Not blocked while unlocked",
-        tone: "amber",
-        mechanism:
-          "Once unlocked, /home/<user> is mounted and readable by root, and phonewave-encryption holds K in root RAM until shutdown so Settings can reset the PIN with your account password. Rebooting or powering off clears K from RAM and UFS ICE.",
-        evidence: "Standard Linux root boundary during an active unlocked session.",
-      },
     ],
   },
   boundaries: {
@@ -522,7 +506,7 @@ const ZH_SCHEMA: EncryptionSchemaData = {
   tabs: {
     flow: "1. 冷启动解锁流程",
     boxes: "2. 双层密钥封装结构",
-    threats: "3. 威胁模型与诚实边界",
+    threats: "3. 威胁模型",
   },
   flow: {
     heading: "硬件级解锁分步追踪",
@@ -810,9 +794,9 @@ const ZH_SCHEMA: EncryptionSchemaData = {
     ],
   },
   threats: {
-    heading: "威胁模型与诚实边界",
+    heading: "威胁模型",
     intro:
-      "公开设计不会削弱安全性：真正起保护作用的是 PIN、SoC 熔丝、RPMB 密钥与 TrustZone 硬件隔离，而非隐蔽设计。下面列出每道防线能挡住什么，以及解锁 Bootloader 的天然边界。",
+      "公开设计不会削弱安全性：真正起保护作用的是 PIN、SoC 熔丝、RPMB 密钥与 TrustZone 硬件隔离，而非隐蔽设计。下面列出每道防线能挡住什么。",
     items: [
       {
         attack: "拷贝整盘镜像 / GPU 离线暴力破解 6 位 PIN",
@@ -861,22 +845,6 @@ const ZH_SCHEMA: EncryptionSchemaData = {
         mechanism:
           "若 Gatekeeper SID 变化或 KeyMint 密钥被清空，PIN 解锁会明确报告不匹配而非静默损坏。用保存在手机外的 48 位恢复密钥（约 159 位熵）执行 phonewave-encryption recover 即可不经 TrustZone 解开主密钥 K 并重新绑定新 PIN。",
         evidence: "恢复封盒为可选项，可随时用 recovery-key --remove 删除。",
-      },
-      {
-        attack: "“邪恶女仆”：解锁前物理篡改未加密根分区或 boot 镜像",
-        verdict: "无法阻断（Bootloader 已解锁）",
-        tone: "amber",
-        mechanism:
-          "由于主线 Linux 运行在已解锁 Bootloader 上且根分区未启用 AVB 锁定校验，获得物理接触的攻击者可替换内核或二进制，在你下次输入 PIN 时记录它。不过在你输入之前，他们依然读不到加密目录。",
-        evidence: "解锁 Bootloader 的移动 Linux 设备的固有边界。",
-      },
-      {
-        attack: "手机已经解锁后的 root 权限失守",
-        verdict: "解锁期间无法阻断",
-        tone: "amber",
-        mechanism:
-          "解锁后 /home/<user> 处于挂载可读状态，且 phonewave-encryption 会在关机前于 root 内存保留 K 以便设置重置 PIN。重启或关机后，内存与 UFS ICE 密钥立即清除。",
-        evidence: "会话解锁后遵循常规 Linux root 信任边界。",
       },
     ],
   },

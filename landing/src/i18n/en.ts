@@ -16,8 +16,8 @@ export const en = {
     encryption: {
       title: "Mobile Encryption | Hardware-backed TrustZone storage in Denial Mobile",
       description:
-        "Interactive security schema of Denial Mobile folder encryption: ARM TrustZone Gatekeeper throttling in UFS RPMB, KeyMint per-operation auth tokens, Argon2id defense in depth, and fscrypt v2 UFS Inline Crypto.",
-      ogImage: "https://denialwm.org/assets/droidloom-pad-apps.webp",
+        "Interactive security schema of Denial Mobile folder encryption, in testing on the OnePlus 12R: ARM TrustZone Gatekeeper throttling in UFS RPMB, KeyMint per-operation auth tokens, Argon2id defense in depth, and fscrypt v2 UFS Inline Crypto.",
+      ogImage: "https://denialwm.org/assets/mobile-lock.webp",
     },
     droidloom: {
       title: "Droidloom | Android apps as real Linux windows",
@@ -344,7 +344,7 @@ export const en = {
       eyebrow: "Real phone hardware",
       heading: "Every sensor, radio, trigger, and LED.",
       note: "Denial talks to the system services already on the device. Each feature appears automatically when its hardware is present.",
-      securityLead: "Hardware-backed folder encryption.",
+      securityLead: "Hardware-backed folder encryption, in testing on the OnePlus 12R.",
       securityBody: "Home and Droidloom folders use fscrypt v2 on the UFS Inline Crypto Engine, sealed under TrustZone KeyMint, Gatekeeper RPMB throttling, and Argon2id.",
       securityCta: "Security schema",
       items: [
@@ -936,7 +936,7 @@ export const en = {
       badge: "phonewave-encryption · TrustZone Gatekeeper + KeyMint + fscrypt v2",
       titleStart: "Hardware-backed ",
       titleAccent: "folder encryption.",
-      lede: "Denial Mobile encrypts your home and Droidloom data with fscrypt v2 on the UFS Inline Crypto Engine and seals the master key inside two nested layers: an ARM TrustZone KeyMint AES-256-GCM key gated by per-operation Gatekeeper auth tokens and RPMB hardware throttling, plus an Argon2id software seal of your lock PIN.",
+      lede: "On the OnePlus 12R, in testing, Denial Mobile encrypts your home and Droidloom data with fscrypt v2 on the UFS Inline Crypto Engine and seals the master key inside two nested layers: an ARM TrustZone KeyMint AES-256-GCM key gated by per-operation Gatekeeper auth tokens and RPMB hardware throttling, plus an Argon2id software seal of your lock PIN.",
       exploreCta: "Explore the schema",
       sourceCta: "Inspect source",
       mobileCta: "Back to Denial Mobile",
@@ -949,7 +949,7 @@ export const en = {
     schema: {
       eyebrow: "Interactive security blueprint",
       heading: "Every boundary between your PIN and your files.",
-      intro: "Step through the cold-boot unlock sequence, inspect the nested key boxes stored on disk, or review the threat model and unlocked-bootloader limits.",
+      intro: "Step through the cold-boot unlock sequence, inspect the nested key boxes stored on disk, or review the threat model.",
     },
     closing: {
       eyebrow: "Audit the code",

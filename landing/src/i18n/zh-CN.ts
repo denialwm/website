@@ -18,8 +18,8 @@ export const zhCN: SiteCopy = {
     encryption: {
       title: "移动加密架构 | Denial Mobile 的 TrustZone 硬件级存储保护",
       description:
-        "Denial Mobile 文件夹加密交互式安全架构图：ARM TrustZone Gatekeeper 与 UFS RPMB 硬件防暴力限速、KeyMint 单次认证令牌、Argon2id 双层防御以及 fscrypt v2 UFS 内联加密。",
-      ogImage: "https://denialwm.org/assets/droidloom-pad-apps.webp",
+        "Denial Mobile 文件夹加密交互式安全架构图（正在 OnePlus 12R 上测试）：ARM TrustZone Gatekeeper 与 UFS RPMB 硬件防暴力限速、KeyMint 单次认证令牌、Argon2id 双层防御以及 fscrypt v2 UFS 内联加密。",
+      ogImage: "https://denialwm.org/assets/mobile-lock.webp",
     },
     droidloom: {
       title: "Droidloom | 让 Android 应用成为真正的 Linux 窗口",
@@ -346,7 +346,7 @@ export const zhCN: SiteCopy = {
       eyebrow: "真机硬件能力",
       heading: "传感器、基带、肩键与灯效，统统接管。",
       note: "Denial 直接对接设备上已有的系统服务。相应的硬件就绪后，对应功能会自动出现。",
-      securityLead: "TrustZone 硬件级文件夹加密。",
+      securityLead: "TrustZone 硬件级文件夹加密，正在 OnePlus 12R 上测试。",
       securityBody: "主目录与 Droidloom 数据使用基于 UFS 内联加密引擎的 fscrypt v2，由 TrustZone KeyMint、Gatekeeper RPMB 限速与 Argon2id 双层封装保护。",
       securityCta: "查看安全架构图",
       items: [
@@ -938,7 +938,7 @@ export const zhCN: SiteCopy = {
       badge: "phonewave-encryption · TrustZone Gatekeeper + KeyMint + fscrypt v2",
       titleStart: "基于硬件的",
       titleAccent: "文件夹加密。",
-      lede: "Denial Mobile 通过 UFS 内联加密引擎上的 fscrypt v2 加密你的主目录与 Droidloom 数据，并将主密钥封装在两道嵌套防线之中：由单次 Gatekeeper 硬件认证令牌与 UFS RPMB 限速把关的 ARM TrustZone KeyMint AES-256-GCM 外层，以及基于锁屏 PIN 的 Argon2id 软件内层。",
+      lede: "目前在 OnePlus 12R 上测试中：Denial Mobile 通过 UFS 内联加密引擎上的 fscrypt v2 加密你的主目录与 Droidloom 数据，并将主密钥封装在两道嵌套防线之中：由单次 Gatekeeper 硬件认证令牌与 UFS RPMB 限速把关的 ARM TrustZone KeyMint AES-256-GCM 外层，以及基于锁屏 PIN 的 Argon2id 软件内层。",
       exploreCta: "探索安全架构图",
       sourceCta: "查看源码",
       mobileCta: "返回 Denial Mobile",
@@ -951,7 +951,7 @@ export const zhCN: SiteCopy = {
     schema: {
       eyebrow: "交互式安全蓝图",
       heading: "从输入 PIN 到打开文件的每一道防线。",
-      intro: "逐步追踪冷启动解锁流程、查看磁盘上双层封装的密钥结构，或对照查阅威胁模型与解锁 Bootloader 下的诚实安全边界。",
+      intro: "逐步追踪冷启动解锁流程、查看磁盘上双层封装的密钥结构，或对照查阅威胁模型。",
     },
     closing: {
       eyebrow: "审计源码",
