@@ -11,7 +11,9 @@ tablet: Arch Linux ARM with Denial, the phone apps and
 holds its kernel.
 
 Installing replaces the Android on the slot you install to. Back up what you
-want to keep first.
+want to keep first. An Android you keep on the other slot can lose its
+encrypted data too: read [Encryption and Android](#encryption-and-android)
+before you install.
 
 ## Devices
 
@@ -171,6 +173,33 @@ password, a lock PIN, a fingerprint where the phone has a reader, and the
 phone's name. Android starts with your session when setup ends.
 
 Your account can use `sudo` with its password.
+
+Your home and Android's data are encrypted from the first start, as on any
+phone, with the lock PIN: after a restart the phone shows only the time and a
+PIN pad until you type it. Without a PIN they unlock at boot by themselves
+until you set one. The [mobile security page](https://denialwm.org/mobile/encryption/)
+says how it works.
+
+## Encryption and Android
+
+{{< callout type="warning" >}}
+Using Denial on a phone can break Android's encryption on it. Where Denial
+supports the phone's TrustZone, the secure part of the chip, it keeps the
+lock PIN and the key of your folders there, where Android keeps its own. An
+Android on the phone's other slot may then no longer unlock its data: back it
+up before you install Denial.
+{{< /callout >}}
+
+It can go the other way too: Android or a firmware update can clear what
+Denial keeps in TrustZone, and then the PIN no longer opens your folders. A
+recovery key opens them without TrustZone. Make one once setup is done:
+
+```console
+sudo phonewave-encryption recovery-key
+```
+
+It prints 48 digits: write them down and keep them off the phone. When the
+PIN no longer works, `sudo phonewave-encryption recover` takes them, over SSH.
 
 ## Updating
 

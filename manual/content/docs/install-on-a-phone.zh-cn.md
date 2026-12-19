@@ -9,7 +9,8 @@ Denial Mobile 通过一个镜像安装，所有手机和平板共用同一个镜
 加上 Denial、手机应用和 [Droidloom](../droidloom/)。每台设备只需要再加上自己的
 boot 镜像，里面是它的内核。
 
-安装会替换所安装槽位上的 Android。请先备份想保留的内容。
+安装会替换所安装槽位上的 Android。请先备份想保留的内容。保留在另一个槽位上的
+Android 也可能失去它的加密数据：安装前请先阅读[加密与 Android](#encryption-and-android)。
 
 ## 设备
 
@@ -157,6 +158,31 @@ fastboot reboot
 手机有指纹传感器），以及手机名称。向导结束后，Android 随你的会话一起启动。
 
 你的账户可以用自己的密码执行 `sudo`。
+
+和任何手机一样，你的主目录和 Android 的数据从首次启动起就用锁屏 PIN 加密：重启后，
+在你输入 PIN 之前，手机只显示时间和 PIN 键盘。没有设置 PIN 时，它们在启动时自动
+解锁，直到你设置 PIN。[移动端安全页面](https://denialwm.org/zh-cn/mobile/encryption/)
+介绍了它的工作方式。
+
+## 加密与 Android {#encryption-and-android}
+
+{{< callout type="warning" >}}
+在手机上使用 Denial 可能会破坏这台手机上 Android 的加密。在 Denial 支持手机
+TrustZone（芯片中的安全部分）的设备上，它把锁屏 PIN 和你文件夹的密钥保存在
+那里，也就是 Android 保存自己密钥的地方。之后，手机另一个槽位上的 Android
+可能再也无法解锁它的数据：安装 Denial 之前请先备份。
+{{< /callout >}}
+
+反过来也一样：Android 或固件更新可能清除 Denial 保存在 TrustZone 中的内容，
+此后 PIN 就无法再打开你的文件夹。恢复密钥可以不经过 TrustZone 打开它们。
+设置完成后生成一个：
+
+```console
+sudo phonewave-encryption recovery-key
+```
+
+它会显示 48 位数字：把它们写下来，保存在手机以外的地方。PIN 失效时，通过 SSH
+运行 `sudo phonewave-encryption recover` 并输入它们。
 
 ## 更新
 
