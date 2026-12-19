@@ -125,6 +125,14 @@ const phoneInstallUrl = getManualUrl(locale, "docs/install-on-a-phone/");
         ))
       }
     </div>
+
+    <div class="nudge-bar">
+      <p><strong>{m.hardware.securityLead}</strong> {m.hardware.securityBody}</p>
+      <a class="button" href={getPagePath("encryption", locale)}>
+        <span>{m.hardware.securityCta}</span>
+        <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+      </a>
+    </div>
   </section>
 
   <!-- Convergence + Android apps -->

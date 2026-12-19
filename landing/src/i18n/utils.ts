@@ -3,7 +3,7 @@ import { zhCN } from "./zh-CN";
 import { LINKS } from "../data/links";
 
 export type Locale = "en" | "zh-CN";
-export type PageKey = "home" | "mobile" | "droidloom" | "support" | "brand" | "stagecraft";
+export type PageKey = "home" | "mobile" | "encryption" | "droidloom" | "support" | "brand" | "stagecraft";
 
 export function getCopy(locale: Locale): SiteCopy {
   return locale === "zh-CN" ? zhCN : en;
@@ -16,6 +16,8 @@ export function getPagePath(page: PageKey, locale: Locale): string {
       return prefix ? `${prefix}/` : "/";
     case "mobile":
       return `${prefix}/mobile/`;
+    case "encryption":
+      return `${prefix}/mobile/encryption/`;
     case "droidloom":
       return `${prefix}/droidloom/`;
     case "support":

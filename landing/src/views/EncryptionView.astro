@@ -1,0 +1,1299 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LINKS } from "../data/links";
+import { getEncryptionSchema, type EncNodeId } from "../data/encryptionSchema";
+import { getCopy, getPagePath, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getCopy(locale);
+const ep = t.encryptionPage;
+const schema = getEncryptionSchema(locale);
+
+type AccentKey = "violet" | "ice" | "emerald" | "amber";
+
+interface SvgNodeLayout {
+  id: EncNodeId;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  accent: AccentKey;
+  lineYs: number[];
+  footY: number;
+}
+
+const SVG_NODES: SvgNodeLayout[] = [
+  // Col 1: User Session
+  { id: "denial_lock", x: 16, y: 50, w: 192, h: 108, accent: "ice", lineYs: [96, 113], footY: 143 },
+  { id: "encrypted_dirs", x: 16, y: 318, w: 192, h: 108, accent: "emerald", lineYs: [364, 381], footY: 411 },
+
+  // Col 2: Root Linux
+  { id: "pwe_daemon", x: 244, y: 50, w: 204, h: 120, accent: "violet", lineYs: [96, 113, 130], footY: 155 },
+  { id: "tee_workers", x: 244, y: 186, w: 204, h: 116, accent: "amber", lineYs: [232, 249, 266], footY: 288 },
+  { id: "kernel_fscrypt", x: 244, y: 318, w: 204, h: 108, accent: "emerald", lineYs: [364, 381], footY: 411 },
+
+  // Col 3: ARM TrustZone (TEE)
+  { id: "gatekeeper_ta", x: 514, y: 50, w: 214, h: 138, accent: "violet", lineYs: [96, 113, 130], footY: 171 },
+  { id: "keymint_ta", x: 514, y: 206, w: 214, h: 148, accent: "violet", lineYs: [252, 269, 286], footY: 337 },
+
+  // Col 4: Hardware Silicon
+  { id: "ufs_rpmb", x: 764, y: 50, w: 196, h: 138, accent: "emerald", lineYs: [96, 113, 130], footY: 171 },
+  { id: "soc_huk", x: 764, y: 206, w: 196, h: 98, accent: "amber", lineYs: [252, 269], footY: 291 },
+  { id: "ufs_ice", x: 764, y: 318, w: 196, h: 108, accent: "emerald", lineYs: [364, 381], footY: 411 },
+];
+
+const COLUMN_HEADERS = [
+  { x: 16, w: 192, label: schema.flow.columns[0] },
+  { x: 244, w: 204, label: schema.flow.columns[1] },
+  { x: 514, w: 214, label: schema.flow.columns[2] },
+  { x: 764, w: 196, label: schema.flow.columns[3] },
+];
+
+const defaultStep = schema.steps[0];
+---
+
+<BaseLayout locale={locale} page="encryption">
+  <!-- Hero -->
+  <section class="enc-hero container">
+    <div class="enc-hero-copy">
+      <p class="kicker">{ep.hero.badge}</p>
+      <h1>
+        {ep.hero.titleStart}<span class="accent">{ep.hero.titleAccent}</span>
+      </h1>
+      <p class="page-lede">{ep.hero.lede}</p>
+
+      <div class="actions" style="margin-top:1.5rem">
+        <a class="button button-primary" href="#schema">
+          <span>{ep.hero.exploreCta}</span>
+          <svg aria-hidden="true"><use href="#arrow-right"></use></svg>
+        </a>
+        <a class="button" href={LINKS.githubPhonewaveEncryption} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+          <span>{ep.hero.sourceCta}</span>
+        </a>
+        <a class="button" href={getPagePath("mobile", locale)}>
+          {ep.hero.mobileCta}
+        </a>
+      </div>
+    </div>
+
+    <div class="enc-hero-stats" aria-label={ep.hero.badge}>
+      {
+        ep.hero.stats.map((stat) => (
+          <div class="enc-stat">
+            <span class="enc-stat-label">{stat.label}</span>
+            <strong class="enc-stat-value">{stat.value}</strong>
+            <span class="enc-stat-sub">{stat.sub}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive Blueprint -->
+  <section class="container page-section" id="schema" data-encryption-schema>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow">{ep.schema.eyebrow}</p>
+        <h2>{ep.schema.heading}</h2>
+      </div>
+      <p class="section-intro">{ep.schema.intro}</p>
+    </div>
+
+    <!-- Top View Tabs -->
+    <div class="enc-tabs" role="tablist" aria-label={ep.schema.eyebrow}>
+      <button type="button" role="tab" class="enc-tab is-active" aria-selected="true" data-enc-tab="flow">
+        {schema.tabs.flow}
+      </button>
+      <button type="button" role="tab" class="enc-tab" aria-selected="false" data-enc-tab="boxes">
+        {schema.tabs.boxes}
+      </button>
+      <button type="button" role="tab" class="enc-tab" aria-selected="false" data-enc-tab="threats">
+        {schema.tabs.threats}
+      </button>
+    </div>
+
+    <!-- PANEL 1: COLD-BOOT UNLOCK FLOW -->
+    <div class="enc-panel" data-enc-panel="flow">
+      <!-- Step Selector Strip -->
+      <div class="enc-box enc-stepper">
+        <div class="enc-stepper-head">
+          <div>
+            <h3>{schema.flow.heading}</h3>
+            <p class="enc-muted">{schema.flow.intro}</p>
+          </div>
+          <div class="enc-nav-pair">
+            <button type="button" class="enc-mini-btn" data-enc-prev>{schema.flow.prev}</button>
+            <button type="button" class="enc-mini-btn" data-enc-next>{schema.flow.next}</button>
+          </div>
+        </div>
+
+        <div class="enc-step-row">
+          {
+            schema.steps.map((step) => (
+              <button
+                type="button"
+                class:list={["enc-step-pill", { "is-active": step.id === 0 }]}
+                aria-pressed={step.id === 0 ? "true" : "false"}
+                data-enc-step={step.id}
+              >
+                {step.short}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Schematic + Security Inspector Workbench -->
+      <div class="enc-workbench">
+        <div class="enc-box enc-canvas-card">
+          <div class="enc-canvas-head">
+            <span class="enc-canvas-title">{schema.flow.heading}</span>
+            <div class="enc-legend">
+              <span><i class="enc-dot enc-dot--ice"></i>{schema.flow.legend.session}</span>
+              <span><i class="enc-dot enc-dot--amber"></i>{schema.flow.legend.root}</span>
+              <span><i class="enc-dot enc-dot--violet"></i>{schema.flow.legend.tee}</span>
+              <span><i class="enc-dot enc-dot--emerald"></i>{schema.flow.legend.silicon}</span>
+            </div>
+          </div>
+
+          <div class="enc-svg-scroll">
+            <svg viewBox="0 0 976 446" class="enc-svg" role="img" aria-label={schema.flow.aria}>
+              <defs>
+                <marker id="enc-arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b89ef7"></path>
+                </marker>
+                <marker id="enc-arr-ice" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"></path>
+                </marker>
+                <marker id="enc-arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#6ee7b7"></path>
+                </marker>
+                <marker id="enc-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f6c453"></path>
+                </marker>
+              </defs>
+
+              <!-- Column Headers -->
+              <g class="enc-col-heads">
+                {
+                  COLUMN_HEADERS.map((col) => (
+                    <g>
+                      <rect x={col.x} y="10" width={col.w} height="26" rx="6"></rect>
+                      <text x={col.x + col.w / 2} y="27" text-anchor="middle">{col.label}</text>
+                    </g>
+                  ))
+                }
+              </g>
+
+              <!-- TrustZone EL3 Hardware Isolation Wall -->
+              <g class="enc-tz-wall">
+                <line x1="481" y1="8" x2="481" y2="438"></line>
+                <rect x="448" y="378" width="66" height="44" rx="7"></rect>
+                <text class="enc-wall-top" x="481" y="397" text-anchor="middle">{schema.flow.wallTop}</text>
+                <text class="enc-wall-sub" x="481" y="413" text-anchor="middle">{schema.flow.wallSub}</text>
+              </g>
+
+              <!-- Shared Boot HMAC Badge inside TEE -->
+              <g class="enc-hmac-pill">
+                <rect x="514" y="374" width="214" height="44" rx="8"></rect>
+                <text x="621" y="401" text-anchor="middle">{schema.flow.hmacLabel}</text>
+              </g>
+
+              <!-- Animated Data Flow Wires -->
+              <g>
+                <!-- Step 0: Denial -> phonewave-encryption -->
+                <path class="enc-edge enc-edge--ice is-active" data-step="0" d="M 208 104 L 244 104" marker-end="url(#enc-arr-ice)"></path>
+
+                <!-- Step 1: pwe -> workers -> Gatekeeper -> RPMB -->
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="1" d="M 346 170 L 346 186" marker-end="url(#enc-arr-emerald)"></path>
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="1" d="M 448 214 C 482 214, 480 112, 514 112" marker-end="url(#enc-arr-emerald)"></path>
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="1" d="M 728 119 L 764 119" marker-end="url(#enc-arr-emerald)" marker-start="url(#enc-arr-emerald)"></path>
+
+                <!-- Step 2: workers <-> KeyMint <-> SoC HUK -->
+                <path class="enc-edge enc-edge--violet is-inactive" data-step="2" d="M 448 250 L 514 250" marker-end="url(#enc-arr-violet)" marker-start="url(#enc-arr-violet)"></path>
+                <path class="enc-edge enc-edge--amber is-inactive" data-step="2" d="M 728 255 L 764 255" marker-end="url(#enc-arr-amber)" marker-start="url(#enc-arr-amber)"></path>
+
+                <!-- Step 3: workers <-> Gatekeeper (challenge = op_handle -> 69 B HAT) -->
+                <path class="enc-edge enc-edge--amber is-inactive" data-step="3" d="M 448 232 C 482 232, 482 156, 514 156" marker-end="url(#enc-arr-amber)" marker-start="url(#enc-arr-amber)"></path>
+
+                <!-- Step 4: workers <-> KeyMint FINISH(DECRYPT, HAT) -->
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="4" d="M 448 276 C 480 276, 482 316, 514 316" marker-end="url(#enc-arr-emerald)" marker-start="url(#enc-arr-emerald)"></path>
+
+                <!-- Step 6: pwe -> kernel_fscrypt -> UFS ICE + Encrypted Dirs -->
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="6" d="M 276 170 L 276 318" marker-end="url(#enc-arr-emerald)"></path>
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="6" d="M 448 360 C 590 360, 620 434, 740 434 C 756 434, 756 376, 764 376" marker-end="url(#enc-arr-emerald)"></path>
+                <path class="enc-edge enc-edge--emerald is-inactive" data-step="6" d="M 244 372 L 208 372" marker-end="url(#enc-arr-emerald)"></path>
+              </g>
+
+              <!-- Interactive Nodes -->
+              {
+                SVG_NODES.map((layout) => {
+                  const node = schema.nodes[layout.id];
+                  const active = defaultStep.nodes.includes(layout.id);
+                  return (
+                    <g
+                      class:list={["enc-node", `enc-node--${layout.accent}`, { "is-dim": !active, "is-selected": active }]}
+                      data-enc-node={layout.id}
+                      data-enc-node-step={node.step}
+                      tabindex="0"
+                      role="button"
+                      aria-label={node.title}
+                    >
+                      <rect class="enc-node-bg" x={layout.x} y={layout.y} width={layout.w} height={layout.h} rx="10"></rect>
+                      <rect class="enc-node-bar" x={layout.x} y={layout.y} width={layout.w} height="5" rx="2.5"></rect>
+                      <text class="enc-node-title" x={layout.x + 12} y={layout.y + 26}>{node.title}</text>
+                      {node.lines.map((line, idx) => (
+                        <text class="enc-node-line" x={layout.x + 12} y={layout.lineYs[idx]}>{line}</text>
+                      ))}
+                      <text class="enc-node-foot" x={layout.x + 12} y={layout.footY}>{node.foot}</text>
+                    </g>
+                  );
+                })
+              }
+            </svg>
+          </div>
+        </div>
+
+        <!-- Inspector Panel -->
+        <aside class="enc-box enc-inspector" aria-live="polite">
+          <div class="enc-insp-head">
+            <span class="enc-pill-badge" data-enc-insp-badge data-tone={defaultStep.badgeTone}>
+              {defaultStep.badge}
+            </span>
+            <h3 data-enc-insp-title>{defaultStep.title}</h3>
+          </div>
+
+          <div class="enc-insp-block">
+            <span class="enc-meta-label">{schema.flow.inspectorLabels.what}</span>
+            <p class="enc-muted" data-enc-insp-what>{defaultStep.what}</p>
+          </div>
+
+          <div class="enc-insp-block">
+            <span class="enc-meta-label">{schema.flow.inspectorLabels.why}</span>
+            <p class="enc-muted enc-why" data-enc-insp-why>{defaultStep.why}</p>
+          </div>
+
+          <div class="enc-insp-block">
+            <span class="enc-meta-label">{schema.flow.inspectorLabels.protects}</span>
+            <ul class="enc-insp-list" data-enc-insp-protects>
+              {defaultStep.protects.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          <div class="enc-insp-block">
+            <span class="enc-meta-label">{schema.flow.inspectorLabels.source}</span>
+            <div class="enc-file-chips" data-enc-insp-files>
+              {defaultStep.files.map((file) => <code>{file}</code>)}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- PANEL 2: NESTED KEY BOXES -->
+    <div class="enc-panel" data-enc-panel="boxes" hidden>
+      <div class="enc-boxes-grid">
+        <div class="enc-box enc-vault-card">
+          <div class="enc-vault-head">
+            <h3>{schema.boxes.heading}</h3>
+            <span class="enc-pill-badge enc-pill-badge--emerald">{schema.boxes.diskBadge}</span>
+          </div>
+
+          <!-- Outer KeyMint Layer -->
+          <div class="enc-layer enc-layer--outer">
+            <div class="enc-layer-head">
+              <div>
+                <p class="enc-layer-tag enc-violet">{schema.boxes.outerTag}</p>
+                <p class="enc-muted">{schema.boxes.outerSub}</p>
+              </div>
+              <span class="enc-pill-badge">{schema.boxes.outerBadge}</span>
+            </div>
+
+            <div class="enc-mini-cards">
+              {
+                schema.boxes.outerCards.map((card) => (
+                  <div class="enc-mini-card">
+                    <strong>{card.title}</strong>
+                    <p>{card.copy}</p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <!-- Inner Argon2id Layer -->
+            <div class="enc-layer enc-layer--inner">
+              <div class="enc-layer-head">
+                <div>
+                  <p class="enc-layer-tag enc-ice">{schema.boxes.innerTag}</p>
+                  <p class="enc-muted">{schema.boxes.innerSub}</p>
+                </div>
+                <span class="enc-pill-badge enc-pill-badge--emerald">{schema.boxes.innerBadge}</span>
+              </div>
+
+              <!-- Core Secret K -->
+              <div class="enc-layer enc-layer--core">
+                <div>
+                  <p class="enc-layer-tag enc-emerald">{schema.boxes.coreTag}</p>
+                  <p class="enc-muted">{schema.boxes.coreSub}</p>
+                </div>
+                <span class="enc-pill-badge enc-pill-badge--emerald">{schema.boxes.coreBadge}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Parallel Recovery Box -->
+          <div class="enc-layer enc-layer--recovery">
+            <div class="enc-layer-head">
+              <p class="enc-layer-tag enc-amber">{schema.boxes.recoveryTag}</p>
+              <span class="enc-pill-badge enc-pill-badge--amber">{schema.boxes.recoveryBadge}</span>
+            </div>
+            <p class="enc-muted">{schema.boxes.recoveryCopy}</p>
+          </div>
+        </div>
+
+        <!-- Piece-by-Piece Protections Sidebar -->
+        <aside class="enc-box enc-protections-card">
+          <h3>{schema.boxes.sidebarHeading}</h3>
+          <div class="enc-protection-list">
+            {
+              schema.boxes.protections.map((item) => (
+                <div class="enc-protection-item">
+                  <strong>{item.title}</strong>
+                  <p class="enc-muted">{item.copy}</p>
+                </div>
+              ))
+            }
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- PANEL 3: THREAT MODEL & HONEST LIMITS -->
+    <div class="enc-panel" data-enc-panel="threats" hidden>
+      <div class="enc-box enc-threats-lead">
+        <h3>{schema.threats.heading}</h3>
+        <p class="enc-muted">{schema.threats.intro}</p>
+      </div>
+
+      <div class="enc-threat-grid">
+        {
+          schema.threats.items.map((item) => (
+            <article class="enc-box enc-threat-card">
+              <div class="enc-threat-head">
+                <h4>{item.attack}</h4>
+                <span class:list={["enc-pill-badge", `enc-pill-badge--${item.tone}`]}>{item.verdict}</span>
+              </div>
+              <p class="enc-muted">{item.mechanism}</p>
+              <p class="enc-threat-evidence">{item.evidence}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Always-visible Trust Boundaries Table -->
+    <div class="enc-box enc-boundaries">
+      <div class="enc-boundaries-head">
+        <h3>{schema.boundaries.heading}</h3>
+        <p class="enc-muted">{schema.boundaries.intro}</p>
+      </div>
+      <div class="enc-table-scroll">
+        <table class="enc-table">
+          <thead>
+            <tr>
+              {schema.boundaries.cols.map((col) => <th>{col}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              schema.boundaries.rows.map((row) => (
+                <tr>
+                  <td class="enc-mono enc-table-comp">{row.component}</td>
+                  <td>{row.isolation}</td>
+                  <td>{row.sees}</td>
+                  <td class="enc-table-muted">{row.neverSees}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="application/json" data-encryption-schema-json set:html={JSON.stringify(schema)}></script>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="container page-section" data-reveal>
+    <div class="enc-closing enc-box">
+      <div>
+        <p class="eyebrow">{ep.closing.eyebrow}</p>
+        <h2>{ep.closing.heading}</h2>
+        <p class="section-intro" style="margin-top:0.75rem">{ep.closing.copy}</p>
+      </div>
+      <div class="actions">
+        <a class="button button-primary" href={LINKS.githubPhonewaveEncryption} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#github-icon"></use></svg>
+          <span>{ep.closing.encryptionCta}</span>
+        </a>
+        <a class="button" href={LINKS.githubPhonewaveKeymint} target="_blank" rel="noopener noreferrer">
+          <span>{ep.closing.keymintCta}</span>
+        </a>
+        <a class="button" href={getPagePath("mobile", locale)}>
+          <span>{ep.closing.mobileCta}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .enc-hero {
+    padding-block: clamp(2.4rem, 5vw, 4.2rem) clamp(1.8rem, 3.5vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    gap: clamp(1.8rem, 4vw, 3.2rem);
+    align-items: end;
+  }
+
+  .enc-hero-stats {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .enc-stat {
+    display: grid;
+    gap: 0.18rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+  }
+
+  .enc-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+
+  .enc-stat-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .enc-stat-sub {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+  }
+
+  .enc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .enc-tab {
+    padding: 0.52rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .enc-tab:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+
+  .enc-tab.is-active {
+    background: var(--accent-solid);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+
+  .enc-panel[hidden] {
+    display: none;
+  }
+
+  .enc-box {
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    padding: 1.25rem 1.35rem;
+  }
+
+  .enc-muted {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+
+  .enc-mono {
+    font-family: var(--font-mono);
+  }
+
+  .enc-violet { color: var(--accent); }
+  .enc-ice { color: #7dd3fc; }
+  .enc-emerald { color: var(--emerald); }
+  .enc-amber { color: var(--amber); }
+
+  .enc-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.68rem;
+    border-radius: var(--radius-pill);
+    background: #0c0b12;
+    border: 1px solid var(--hairline-strong);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .enc-pill-badge--emerald,
+  .enc-pill-badge[data-tone="emerald"] {
+    color: var(--emerald);
+    border-color: rgba(110, 231, 183, 0.36);
+  }
+
+  .enc-pill-badge--ice,
+  .enc-pill-badge[data-tone="ice"] {
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.36);
+  }
+
+  .enc-pill-badge--amber,
+  .enc-pill-badge[data-tone="amber"] {
+    color: var(--amber);
+    border-color: rgba(246, 196, 83, 0.38);
+  }
+
+  .enc-stepper {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .enc-stepper-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .enc-stepper-head h3,
+  .enc-vault-head h3,
+  .enc-protections-card h3,
+  .enc-threats-lead h3,
+  .enc-boundaries-head h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 640;
+  }
+
+  .enc-stepper-head p,
+  .enc-threats-lead p,
+  .enc-boundaries-head p {
+    margin-top: 0.3rem;
+  }
+
+  .enc-nav-pair {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .enc-mini-btn {
+    padding: 0.36rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    background: #0c0b12;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .enc-mini-btn:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+
+  .enc-step-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .enc-step-pill {
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline);
+    background: #0c0b12;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .enc-step-pill:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+
+  .enc-step-pill.is-active {
+    background: rgba(111, 78, 230, 0.28);
+    border-color: var(--accent-border);
+    color: #fff;
+  }
+
+  /* Workbench */
+  .enc-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.9fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .enc-canvas-card {
+    display: grid;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .enc-canvas-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .enc-canvas-title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .enc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    color: var(--ink-2);
+    font-size: 0.78rem;
+  }
+
+  .enc-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+  }
+
+  .enc-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .enc-dot--violet { background: var(--accent); }
+  .enc-dot--ice { background: #7dd3fc; }
+  .enc-dot--emerald { background: var(--emerald); }
+  .enc-dot--amber { background: var(--amber); }
+
+  .enc-svg-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+    background-color: #0c0b12;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .enc-svg {
+    width: 100%;
+    min-width: 760px;
+    height: auto;
+    user-select: none;
+  }
+
+  .enc-col-heads rect {
+    fill: #141220;
+    stroke: rgba(255, 255, 255, 0.12);
+  }
+
+  .enc-col-heads text {
+    fill: #a8a2b8;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .enc-tz-wall line {
+    stroke: rgba(184, 158, 247, 0.65);
+    stroke-width: 2.2;
+    stroke-dasharray: 6 4;
+  }
+
+  .enc-tz-wall rect {
+    fill: #141220;
+    stroke: rgba(184, 158, 247, 0.55);
+    stroke-width: 1.4;
+  }
+
+  .enc-wall-top {
+    fill: #b89ef7;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .enc-wall-sub {
+    fill: #a8a2b8;
+    font-family: var(--font-sans);
+    font-size: 11px;
+  }
+
+  .enc-hmac-pill rect {
+    fill: rgba(184, 158, 247, 0.12);
+    stroke: rgba(184, 158, 247, 0.45);
+    stroke-width: 1.2;
+  }
+
+  .enc-hmac-pill text {
+    fill: #b89ef7;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 650;
+  }
+
+  .enc-edge {
+    fill: none;
+    stroke-width: 2.2;
+    transition: opacity 0.22s ease;
+  }
+
+  .enc-edge--violet { stroke: rgba(184, 158, 247, 0.85); }
+  .enc-edge--ice { stroke: rgba(125, 211, 252, 0.85); }
+  .enc-edge--emerald { stroke: rgba(110, 231, 183, 0.88); }
+  .enc-edge--amber { stroke: rgba(246, 196, 83, 0.88); }
+
+  .enc-edge.is-inactive {
+    opacity: 0.14;
+    stroke-dasharray: none;
+    animation: none;
+  }
+
+  .enc-edge.is-active {
+    opacity: 0.96;
+    stroke-dasharray: 7 5;
+    animation: encFlow 1.2s linear infinite;
+  }
+
+  @keyframes encFlow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .enc-node {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .enc-node.is-dim {
+    opacity: 0.34;
+  }
+
+  .enc-node-bg {
+    fill: #141220;
+    stroke-width: 1.4;
+    transition: stroke-width 0.16s ease, fill 0.16s ease;
+  }
+
+  .enc-node--violet .enc-node-bg { stroke: rgba(184, 158, 247, 0.45); }
+  .enc-node--violet .enc-node-bar,
+  .enc-node--violet .enc-node-foot { fill: #b89ef7; }
+
+  .enc-node--ice .enc-node-bg { stroke: rgba(125, 211, 252, 0.45); }
+  .enc-node--ice .enc-node-bar,
+  .enc-node--ice .enc-node-foot { fill: #7dd3fc; }
+
+  .enc-node--emerald .enc-node-bg { stroke: rgba(110, 231, 183, 0.45); }
+  .enc-node--emerald .enc-node-bar,
+  .enc-node--emerald .enc-node-foot { fill: #6ee7b7; }
+
+  .enc-node--amber .enc-node-bg { stroke: rgba(246, 196, 83, 0.45); }
+  .enc-node--amber .enc-node-bar,
+  .enc-node--amber .enc-node-foot { fill: #f6c453; }
+
+  .enc-node:hover .enc-node-bg,
+  .enc-node:focus-visible .enc-node-bg {
+    fill: #1b182c;
+    stroke-width: 2.2;
+  }
+
+  .enc-node.is-selected .enc-node-bg {
+    fill: #1f1b33;
+    stroke-width: 2.4;
+  }
+
+  .enc-node-title {
+    fill: #f4f2f8;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .enc-node-line {
+    fill: #a8a2b8;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+  }
+
+  .enc-node-foot {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Inspector */
+  .enc-inspector {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .enc-insp-head {
+    display: grid;
+    gap: 0.55rem;
+    justify-items: start;
+  }
+
+  .enc-insp-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .enc-insp-block {
+    display: grid;
+    gap: 0.35rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .enc-meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+
+  .enc-why {
+    color: var(--ink);
+  }
+
+  .enc-insp-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--ink-2);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .enc-file-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .enc-file-chips code {
+    font-size: 0.74rem;
+    color: var(--ink-2);
+    word-break: break-all;
+  }
+
+  /* Nested Key Boxes */
+  .enc-boxes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .enc-vault-card,
+  .enc-protections-card {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .enc-vault-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .enc-layer {
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .enc-layer--outer {
+    background: rgba(184, 158, 247, 0.06);
+    border: 1.5px solid rgba(184, 158, 247, 0.42);
+  }
+
+  .enc-layer--inner {
+    background: rgba(125, 211, 252, 0.06);
+    border: 1.5px solid rgba(125, 211, 252, 0.4);
+  }
+
+  .enc-layer--core {
+    background: rgba(110, 231, 183, 0.08);
+    border: 1.5px solid rgba(110, 231, 183, 0.48);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .enc-layer--recovery {
+    background: #0c0b12;
+    border: 1px dashed rgba(246, 196, 83, 0.45);
+  }
+
+  .enc-layer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .enc-layer-tag {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .enc-mini-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .enc-mini-card {
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .enc-mini-card strong {
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  .enc-mini-card p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.48;
+  }
+
+  .enc-protection-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .enc-protection-item {
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: #0c0b12;
+    border: 1px solid var(--hairline);
+    display: grid;
+    gap: 0.28rem;
+  }
+
+  .enc-protection-item strong {
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+
+  /* Threats */
+  .enc-threats-lead {
+    margin-bottom: 1.15rem;
+  }
+
+  .enc-threat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .enc-threat-card {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+
+  .enc-threat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .enc-threat-head h4 {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.38;
+  }
+
+  .enc-threat-evidence {
+    margin: 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink);
+  }
+
+  /* Boundaries Table */
+  .enc-boundaries {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .enc-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .enc-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    text-align: left;
+  }
+
+  .enc-table th {
+    padding: 0.65rem 0.85rem 0.65rem 0;
+    border-bottom: 1px solid var(--hairline-strong);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .enc-table td {
+    padding: 0.72rem 0.85rem 0.72rem 0;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink);
+    vertical-align: top;
+    line-height: 1.48;
+  }
+
+  .enc-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .enc-table-comp {
+    font-size: 0.8rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .enc-table-muted {
+    color: var(--ink-2);
+  }
+
+  .enc-closing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+  }
+
+  @media (max-width: 1120px) {
+    .enc-workbench,
+    .enc-boxes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .enc-hero {
+      grid-template-columns: 1fr;
+    }
+    .enc-hero-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .enc-hero-stats,
+    .enc-mini-cards,
+    .enc-threat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import type { EncStepId, EncryptionSchemaData } from "../data/encryptionSchema";
+
+  document.querySelectorAll<HTMLElement>("[data-encryption-schema]").forEach((root) => {
+    const jsonEl = root.querySelector<HTMLScriptElement>("[data-encryption-schema-json]");
+    if (!jsonEl?.textContent) return;
+    const schema = JSON.parse(jsonEl.textContent) as EncryptionSchemaData;
+
+    // 1. Tabs
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-enc-tab]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-enc-panel]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.encTab;
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.encPanel !== target;
+        });
+      });
+    });
+
+    // 2. Stepper + SVG highlighting + Inspector
+    let current: EncStepId = 0;
+    const stepBtns = root.querySelectorAll<HTMLButtonElement>("[data-enc-step]");
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-enc-prev]");
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-enc-next]");
+    const nodeEls = root.querySelectorAll<SVGGElement>("[data-enc-node]");
+    const edgeEls = root.querySelectorAll<SVGPathElement>(".enc-edge");
+
+    const inspBadge = root.querySelector<HTMLElement>("[data-enc-insp-badge]");
+    const inspTitle = root.querySelector<HTMLElement>("[data-enc-insp-title]");
+    const inspWhat = root.querySelector<HTMLElement>("[data-enc-insp-what]");
+    const inspWhy = root.querySelector<HTMLElement>("[data-enc-insp-why]");
+    const inspProtects = root.querySelector<HTMLUListElement>("[data-enc-insp-protects]");
+    const inspFiles = root.querySelector<HTMLElement>("[data-enc-insp-files]");
+
+    function selectStep(stepId: EncStepId) {
+      const step = schema.steps[stepId];
+      if (!step) return;
+      current = stepId;
+
+      stepBtns.forEach((btn) => {
+        const active = Number(btn.dataset.encStep) === stepId;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      nodeEls.forEach((el) => {
+        const id = el.dataset.encNode || "";
+        const active = step.nodes.includes(id as typeof step.nodes[number]);
+        el.classList.toggle("is-selected", active);
+        el.classList.toggle("is-dim", !active);
+      });
+
+      edgeEls.forEach((el) => {
+        const active = Number(el.dataset.step) === stepId;
+        el.classList.toggle("is-active", active);
+        el.classList.toggle("is-inactive", !active);
+      });
+
+      if (inspBadge) {
+        inspBadge.textContent = step.badge;
+        inspBadge.dataset.tone = step.badgeTone;
+      }
+      if (inspTitle) inspTitle.textContent = step.title;
+      if (inspWhat) inspWhat.textContent = step.what;
+      if (inspWhy) inspWhy.textContent = step.why;
+
+      if (inspProtects) {
+        inspProtects.innerHTML = "";
+        step.protects.forEach((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          inspProtects.appendChild(li);
+        });
+      }
+
+      if (inspFiles) {
+        inspFiles.innerHTML = "";
+        step.files.forEach((file) => {
+          const code = document.createElement("code");
+          code.textContent = file;
+          inspFiles.appendChild(code);
+        });
+      }
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectStep(Number(btn.dataset.encStep || "0") as EncStepId);
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      selectStep(((current + schema.steps.length - 1) % schema.steps.length) as EncStepId);
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      selectStep(((current + 1) % schema.steps.length) as EncStepId);
+    });
+
+    nodeEls.forEach((el) => {
+      const targetStep = Number(el.dataset.encNodeStep || "0") as EncStepId;
+      el.addEventListener("click", () => selectStep(targetStep));
+      el.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectStep(targetStep);
+        }
+      });
+    });
+
+    selectStep(0);
+  });
+</script>

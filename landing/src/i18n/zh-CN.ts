@@ -15,6 +15,12 @@ export const zhCN: SiteCopy = {
         "Denial Mobile 是面向手机和平板的触控优先 Linux 外壳：手势、指纹解锁、移动数据，以及你的 Android 应用。",
       ogImage: "https://denialwm.org/assets/droidloom-pad-apps.webp",
     },
+    encryption: {
+      title: "移动加密架构 | Denial Mobile 的 TrustZone 硬件级存储保护",
+      description:
+        "Denial Mobile 文件夹加密交互式安全架构图：ARM TrustZone Gatekeeper 与 UFS RPMB 硬件防暴力限速、KeyMint 单次认证令牌、Argon2id 双层防御以及 fscrypt v2 UFS 内联加密。",
+      ogImage: "https://denialwm.org/assets/droidloom-pad-apps.webp",
+    },
     droidloom: {
       title: "Droidloom | 让 Android 应用成为真正的 Linux 窗口",
       description:
@@ -275,6 +281,7 @@ export const zhCN: SiteCopy = {
     community: "社区",
     manual: "手册",
     stagecraft: "Stagecraft",
+    encryption: "移动端安全架构",
     brand: "标志使用指南",
     supportLink: "支持 Denial",
     licensePrefix: "Denial 是自由开源软件，采用 ",
@@ -339,6 +346,9 @@ export const zhCN: SiteCopy = {
       eyebrow: "真机硬件能力",
       heading: "传感器、基带、肩键与灯效，统统接管。",
       note: "Denial 直接对接设备上已有的系统服务。相应的硬件就绪后，对应功能会自动出现。",
+      securityLead: "TrustZone 硬件级文件夹加密。",
+      securityBody: "主目录与 Droidloom 数据使用基于 UFS 内联加密引擎的 fscrypt v2，由 TrustZone KeyMint、Gatekeeper RPMB 限速与 Argon2id 双层封装保护。",
+      securityCta: "查看安全架构图",
       items: [
         {
           title: "屏下指纹与息屏显示",
@@ -921,6 +931,35 @@ export const zhCN: SiteCopy = {
       desktopCta: "返回 Denial 主页",
       docCta: "阅读 STAGECRAFT.md",
       sourceCta: "浏览 compositor/stagecraft",
+    },
+  },
+  encryptionPage: {
+    hero: {
+      badge: "phonewave-encryption · TrustZone Gatekeeper + KeyMint + fscrypt v2",
+      titleStart: "基于硬件的",
+      titleAccent: "文件夹加密。",
+      lede: "Denial Mobile 通过 UFS 内联加密引擎上的 fscrypt v2 加密你的主目录与 Droidloom 数据，并将主密钥封装在两道嵌套防线之中：由单次 Gatekeeper 硬件认证令牌与 UFS RPMB 限速把关的 ARM TrustZone KeyMint AES-256-GCM 外层，以及基于锁屏 PIN 的 Argon2id 软件内层。",
+      exploreCta: "探索安全架构图",
+      sourceCta: "查看源码",
+      mobileCta: "返回 Denial Mobile",
+      stats: [
+        { label: "密钥封装", value: "双层加密", sub: "TrustZone KeyMint + Argon2id(PIN)" },
+        { label: "防暴力限速", value: "UFS RPMB", sub: "硬件计数器 · 30 秒起逐级锁定" },
+        { label: "文件加解密", value: "UFS ICE", sub: "fscrypt v2 · AES-256-XTS 内联" },
+      ],
+    },
+    schema: {
+      eyebrow: "交互式安全蓝图",
+      heading: "从输入 PIN 到打开文件的每一道防线。",
+      intro: "逐步追踪冷启动解锁流程、查看磁盘上双层封装的密钥结构，或对照查阅威胁模型与解锁 Bootloader 下的诚实安全边界。",
+    },
+    closing: {
+      eyebrow: "审计源码",
+      heading: "架构完全公开，不靠隐蔽换取安全。",
+      copy: "每个守护进程、TrustZone 客户端与单元测试都在 Phonewave 与 Denial 中开源。欢迎直接审查套接字隔离、KeyMint 后端与 fscrypt 封装实现。",
+      encryptionCta: "浏览 phonewave-encryption",
+      keymintCta: "浏览 disk-keymint",
+      mobileCta: "返回 Denial Mobile",
     },
   },
 };

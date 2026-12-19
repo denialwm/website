@@ -13,6 +13,12 @@ export const en = {
         "Denial Mobile is a touch-first Linux shell for phones and tablets: gestures, fingerprint unlock, mobile data, and your Android apps.",
       ogImage: "https://denialwm.org/assets/droidloom-pad-apps.webp",
     },
+    encryption: {
+      title: "Mobile Encryption | Hardware-backed TrustZone storage in Denial Mobile",
+      description:
+        "Interactive security schema of Denial Mobile folder encryption: ARM TrustZone Gatekeeper throttling in UFS RPMB, KeyMint per-operation auth tokens, Argon2id defense in depth, and fscrypt v2 UFS Inline Crypto.",
+      ogImage: "https://denialwm.org/assets/droidloom-pad-apps.webp",
+    },
     droidloom: {
       title: "Droidloom | Android apps as real Linux windows",
       description:
@@ -273,6 +279,7 @@ export const en = {
     community: "Community",
     manual: "Manual",
     stagecraft: "Stagecraft",
+    encryption: "Mobile security",
     brand: "Logo guidelines",
     supportLink: "Support Denial",
     licensePrefix: "Denial is free and open-source software, licensed under ",
@@ -337,6 +344,9 @@ export const en = {
       eyebrow: "Real phone hardware",
       heading: "Every sensor, radio, trigger, and LED.",
       note: "Denial talks to the system services already on the device. Each feature appears automatically when its hardware is present.",
+      securityLead: "Hardware-backed folder encryption.",
+      securityBody: "Home and Droidloom folders use fscrypt v2 on the UFS Inline Crypto Engine, sealed under TrustZone KeyMint, Gatekeeper RPMB throttling, and Argon2id.",
+      securityCta: "Security schema",
       items: [
         {
           title: "Fingerprint & Always-on Display",
@@ -919,6 +929,35 @@ export const en = {
       desktopCta: "Back to Denial",
       docCta: "Read STAGECRAFT.md",
       sourceCta: "Browse compositor/stagecraft",
+    },
+  },
+  encryptionPage: {
+    hero: {
+      badge: "phonewave-encryption · TrustZone Gatekeeper + KeyMint + fscrypt v2",
+      titleStart: "Hardware-backed ",
+      titleAccent: "folder encryption.",
+      lede: "Denial Mobile encrypts your home and Droidloom data with fscrypt v2 on the UFS Inline Crypto Engine and seals the master key inside two nested layers: an ARM TrustZone KeyMint AES-256-GCM key gated by per-operation Gatekeeper auth tokens and RPMB hardware throttling, plus an Argon2id software seal of your lock PIN.",
+      exploreCta: "Explore the schema",
+      sourceCta: "Inspect source",
+      mobileCta: "Back to Denial Mobile",
+      stats: [
+        { label: "Key wrapping", value: "2 Layers", sub: "TrustZone KeyMint + Argon2id(PIN)" },
+        { label: "PIN throttling", value: "UFS RPMB", sub: "Hardware counter · 30 s+ lockout" },
+        { label: "File encryption", value: "UFS ICE", sub: "fscrypt v2 · AES-256-XTS inline" },
+      ],
+    },
+    schema: {
+      eyebrow: "Interactive security blueprint",
+      heading: "Every boundary between your PIN and your files.",
+      intro: "Step through the cold-boot unlock sequence, inspect the nested key boxes stored on disk, or review the threat model and unlocked-bootloader limits.",
+    },
+    closing: {
+      eyebrow: "Audit the code",
+      heading: "Open architecture, zero security through obscurity.",
+      copy: "Every daemon, TrustZone client, and unit test is open source in Phonewave and Denial. Inspect how the sockets, KeyMint backends, and fscrypt sealing work.",
+      encryptionCta: "Browse phonewave-encryption",
+      keymintCta: "Browse disk-keymint",
+      mobileCta: "Back to Denial Mobile",
     },
   },
 };

@@ -19,6 +19,9 @@ export const LINKS = {
   githubDroidloomContracts: "https://github.com/denialwm/droidloom/tree/main/docs/contracts",
   githubTeto: "https://github.com/denialwm/teto",
   githubPerpetua: "https://github.com/denialwm/linux-perpetua",
+  githubPhonewave: "https://github.com/denialwm/phonewave",
+  githubPhonewaveEncryption: "https://github.com/denialwm/phonewave/tree/main/services/encryption/phonewave-encryption",
+  githubPhonewaveKeymint: "https://github.com/denialwm/phonewave/tree/main/services/keymint/disk-keymint",
   githubPerpetuaRequests: "https://github.com/denialwm/linux-perpetua/discussions/categories/device-requests",
   githubPerpetuaNewRequest:
     "https://github.com/denialwm/linux-perpetua/discussions/new?category=device-requests&title=Device%20request%3A%20&body=%3C%21--%20Search%20the%20existing%20requests%20first%3A%20if%20your%20device%20is%20already%20there%2C%20upvote%20it%20instead.%0APorts%20work%20best%20on%20devices%20from%202022%20onward%20with%20a%20Snapdragon%207%20Gen%201%20or%20newer%2C%20or%20a%20comparable%20MediaTek%20Dimensity.%0AA%20request%20shows%20what%20people%20want.%20It%20isn%27t%20a%20promise.%20--%3E%0A%0A%23%23%20Device%0AName%20and%20model%3A%0A%0ACodename%20%28if%20known%29%3A%0A%0ASoC%3A%0A%0A%23%23%20Kernel%20source%0AManufacturer%20kernel%20source%2C%20or%20an%20existing%20mainline%20or%20LineageOS%20kernel%3A%0A%0A%23%23%20Bootloader%0ACan%20it%20be%20unlocked%3F%20Is%20yours%20unlocked%3F%0A%0A%23%23%20Notes%0A",

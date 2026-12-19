@@ -27,7 +27,7 @@ const switchLabel = locale === "en" ? "简体中文" : "English";
         <a href={getPagePath("home", locale)} class={page === "home" ? "is-active" : undefined} aria-current={page === "home" ? "page" : undefined}>
           {t.nav.home}
         </a>
-        <a href={getPagePath("mobile", locale)} class={page === "mobile" ? "is-active" : undefined} aria-current={page === "mobile" ? "page" : undefined}>
+        <a href={getPagePath("mobile", locale)} class={page === "mobile" || page === "encryption" ? "is-active" : undefined} aria-current={page === "mobile" ? "page" : undefined}>
           {t.nav.mobile}
         </a>
         <a href={getPagePath("droidloom", locale)} class={page === "droidloom" ? "is-active" : undefined} aria-current={page === "droidloom" ? "page" : undefined}>
