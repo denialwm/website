@@ -162,8 +162,9 @@ fastboot reboot
 
 和任何手机一样，你的主目录和 Android 的数据从首次启动起就用锁屏 PIN 加密：重启后，
 在你输入 PIN 之前，手机只显示时间和 PIN 键盘。没有设置 PIN 时，它们在启动时自动
-解锁，直到你设置 PIN。如果加密在这台手机上无法工作，设置向导会告诉你，并询问
-是重试还是不加密继续；之后设置会用红色提示这一点，[加密现有安装](#encrypt-an-existing-install)
+解锁，直到你设置 PIN。如果 Denial 不支持这台手机的 TrustZone，设置向导会在加密
+前提醒你只有 PIN 保管密钥，并征求你的同意。如果加密无法工作，设置向导会告诉你，
+并询问是重试还是不加密继续；之后设置会用红色提示这一点，[加密现有安装](#encrypt-an-existing-install)
 介绍了之后如何加密。[移动端安全页面](https://denialwm.org/zh-cn/mobile/encryption/)
 介绍了它的工作方式。
 
@@ -210,8 +211,9 @@ sudo phonewave-encryption recovery-key
    sudo tune2fs -O encrypt,stable_inodes $(findmnt -no SOURCE /)
    ```
 
-3. 设置密钥，除非 `sudo phonewave-encryption status` 已经显示设置过。它会让你
-   输入两次锁屏 PIN（没有 PIN 就留空），然后询问是否需要恢复密钥：
+3. 设置密钥，除非 `sudo phonewave-encryption status` 已经显示设置过。如果
+   Denial 不支持这台手机的 TrustZone，它会先询问是否只用 PIN 保管密钥；然后让你
+   输入两次锁屏 PIN（没有 PIN 就留空），并询问是否需要恢复密钥：
 
    ```console
    sudo phonewave-encryption setup

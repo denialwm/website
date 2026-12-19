@@ -178,8 +178,10 @@ Your account can use `sudo` with its password.
 Your home and Android's data are encrypted from the first start, as on any
 phone, with the lock PIN: after a restart the phone shows only the time and a
 PIN pad until you type it. Without a PIN they unlock at boot by themselves
-until you set one. Where encrypting does not work on the phone, setup says
-so and asks whether to try again or go on without encryption; Settings then
+until you set one. On a phone whose TrustZone Denial does not support,
+setup warns that the PIN alone keeps the key and asks before it encrypts.
+Where encrypting does not work, setup says so and asks whether to try again
+or go on without encryption; Settings then
 shows it in red, and [Encrypt an existing install](#encrypt-an-existing-install)
 says how to encrypt later. The [mobile security page](https://denialwm.org/mobile/encryption/)
 says how it works.
@@ -230,8 +232,9 @@ screen and security. Encrypting them moves them, over SSH:
    ```
 
 3. Set up the key, unless `sudo phonewave-encryption status` already says
-   it is set up. It asks for your lock PIN twice (nothing for none), then
-   whether you want a recovery key:
+   it is set up. On a phone whose TrustZone Denial does not support it first
+   asks whether the PIN alone may keep the key; then it asks for your lock
+   PIN twice (nothing for none), and whether you want a recovery key:
 
    ```console
    sudo phonewave-encryption setup
