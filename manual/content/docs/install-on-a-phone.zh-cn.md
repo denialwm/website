@@ -161,7 +161,9 @@ fastboot reboot
 你的账户可以用自己的密码执行 `sudo`。
 
 和任何手机一样，你的主目录和 Android 的数据从首次启动起就用锁屏 PIN 加密：重启后，
-在你输入 PIN 之前，手机只显示时间和 PIN 键盘。没有设置 PIN 时，它们在启动时自动
+在你输入 PIN 之前，手机只显示时间和 PIN 键盘。手机自己的数据也在同一把密钥之下：
+Wi-Fi 网络、蓝牙配对、指纹、短信、通话记录和系统日志。所以重启后，手机要等你输入
+PIN 才会连接 Wi-Fi；在此之前收到的短信会加密保存，输入 PIN 后显示。没有设置 PIN 时，它们在启动时自动
 解锁，直到你设置 PIN。如果 Denial 不支持这台手机的 TrustZone，设置向导会在加密
 前提醒你只有 PIN 保管密钥，并征求你的同意。如果加密无法工作，设置向导会告诉你，
 并询问是重试还是不加密继续；之后设置会用红色提示这一点，[加密现有安装](#encrypt-an-existing-install)
@@ -235,6 +237,13 @@ sudo phonewave-encryption recovery-key
    ```
 
    在此之前，`sudo phonewave-encryption rollback 文件夹` 可以恢复原文件夹。
+
+6. 把手机自己的数据也移到密钥之下：Wi-Fi 网络、蓝牙配对、指纹、短信和系统日志。
+   重启后的第一次解锁会自动完成；要现在完成：
+
+   ```console
+   sudo phonewave-encryption protect
+   ```
 
 ## 更新
 

@@ -177,8 +177,11 @@ Your account can use `sudo` with its password.
 
 Your home and Android's data are encrypted from the first start, as on any
 phone, with the lock PIN: after a restart the phone shows only the time and a
-PIN pad until you type it. Without a PIN they unlock at boot by themselves
-until you set one. On a phone whose TrustZone Denial does not support,
+PIN pad until you type it. The phone's own data goes under the same key: Wi-Fi
+networks, Bluetooth pairings, fingerprints, messages, the call log and the
+system log. So after a restart the phone joins Wi-Fi only once you type the
+PIN; messages that come before it wait, sealed, and show then. Without a PIN
+they unlock at boot by themselves until you set one. On a phone whose TrustZone Denial does not support,
 setup warns that the PIN alone keeps the key and asks before it encrypts.
 Where encrypting does not work, setup says so and asks whether to try again
 or go on without encryption; Settings then
@@ -258,6 +261,14 @@ screen and security. Encrypting them moves them, over SSH:
 
    Until then, `sudo phonewave-encryption rollback FOLDER` puts an original
    back.
+
+6. Move the phone's own data under the key too: Wi-Fi networks, Bluetooth
+   pairings, fingerprints, messages and the system log. The first unlock
+   after a restart does it by itself; to do it now:
+
+   ```console
+   sudo phonewave-encryption protect
+   ```
 
 ## Updating
 
