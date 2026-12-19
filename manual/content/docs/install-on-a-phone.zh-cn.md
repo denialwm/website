@@ -154,14 +154,17 @@ fastboot reboot
 
 ## 首次启动
 
-手机重启后进入设置向导：语言、Wi-Fi、时区、姓名和密码、锁屏 PIN、指纹（如果
-手机有指纹传感器），以及手机名称。向导结束后，Android 随你的会话一起启动。
+手机重启后进入设置向导：语言、Wi-Fi、时区、姓名和密码、锁屏 PIN、手机名称、
+恢复密钥（如果你需要），以及指纹（如果手机有指纹传感器）。向导结束后，Android
+随你的会话一起启动。
 
 你的账户可以用自己的密码执行 `sudo`。
 
 和任何手机一样，你的主目录和 Android 的数据从首次启动起就用锁屏 PIN 加密：重启后，
 在你输入 PIN 之前，手机只显示时间和 PIN 键盘。没有设置 PIN 时，它们在启动时自动
-解锁，直到你设置 PIN。[移动端安全页面](https://denialwm.org/zh-cn/mobile/encryption/)
+解锁，直到你设置 PIN。如果加密在这台手机上无法工作，设置向导会告诉你，并询问
+是重试还是不加密继续；之后设置会用红色提示这一点，[加密现有安装](#encrypt-an-existing-install)
+介绍了之后如何加密。[移动端安全页面](https://denialwm.org/zh-cn/mobile/encryption/)
 介绍了它的工作方式。
 
 ## 加密与 Android {#encryption-and-android}
@@ -175,7 +178,8 @@ TrustZone（芯片中的安全部分）的设备上，它把锁屏 PIN 和你文
 
 反过来也一样：Android 或固件更新可能清除 Denial 保存在 TrustZone 中的内容，
 此后 PIN 就无法再打开你的文件夹。恢复密钥可以不经过 TrustZone 打开它们。
-设置完成后生成一个：
+设置向导会提供恢复密钥，跳过则不会生成；任何拿到它的人都能打开你的数据，所以
+不要它也是合理的选择。之后要生成一个：
 
 ```console
 sudo phonewave-encryption recovery-key
@@ -183,6 +187,52 @@ sudo phonewave-encryption recovery-key
 
 它会显示 48 位数字：把它们写下来，保存在手机以外的地方。PIN 失效时，通过 SSH
 运行 `sudo phonewave-encryption recover` 并输入它们。
+
+## 加密现有安装 {#encrypt-an-existing-install}
+
+在加密功能启用之前安装的手机，或设置时没有加密的手机，你的主目录和 Android 的
+数据仍是明文，设置会在“锁屏和安全”下用红色提示。加密它们需要移动这些数据，
+通过 SSH 进行：
+
+1. 检查空间。移动时会先复制每个文件夹，再删除原文件夹，所以手机需要与这两个
+   文件夹一样大的可用空间：
+
+   ```console
+   sudo du -sh /home/你的用户名 /var/lib/droidloom/users/$(id -u)
+   df -h /
+   ```
+
+2. 如果是 2026-12-19 之前的安装，先在 `/etc/fstab` 中给 `/` 的选项加上
+   `inlinecrypt` 并重启，让手机自己的加密引擎完成工作。然后给文件系统加上加密
+   所需的功能：
+
+   ```console
+   sudo tune2fs -O encrypt,stable_inodes $(findmnt -no SOURCE /)
+   ```
+
+3. 设置密钥，除非 `sudo phonewave-encryption status` 已经显示设置过。它会让你
+   输入两次锁屏 PIN（没有 PIN 就留空），然后询问是否需要恢复密钥：
+
+   ```console
+   sudo phonewave-encryption setup
+   ```
+
+4. 把文件夹移到密钥之下。在 `/` 中运行，并且不要在主目录中打开其他会话：复制
+   期间它会停止 Denial 和 Android，检查每一个文件，并把每个原文件夹以 `.plain`
+   保留在旁边。
+
+   ```console
+   cd /
+   sudo phonewave-encryption migrate /home/你的用户名 /var/lib/droidloom/users/$(id -u)
+   ```
+
+5. 等手机像以前一样启动、你的文件都在之后，删除明文副本：
+
+   ```console
+   sudo phonewave-encryption finish /home/你的用户名 /var/lib/droidloom/users/$(id -u)
+   ```
+
+   在此之前，`sudo phonewave-encryption rollback 文件夹` 可以恢复原文件夹。
 
 ## 更新
 

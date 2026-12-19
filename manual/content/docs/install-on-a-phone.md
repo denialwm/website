@@ -169,15 +169,19 @@ key, reboot.
 ## First start
 
 The phone restarts into setup: language, Wi-Fi, time zone, your name and
-password, a lock PIN, a fingerprint where the phone has a reader, and the
-phone's name. Android starts with your session when setup ends.
+password, a lock PIN, the phone's name, a recovery key if you want one, and a
+fingerprint where the phone has a reader. Android starts with your session
+when setup ends.
 
 Your account can use `sudo` with its password.
 
 Your home and Android's data are encrypted from the first start, as on any
 phone, with the lock PIN: after a restart the phone shows only the time and a
 PIN pad until you type it. Without a PIN they unlock at boot by themselves
-until you set one. The [mobile security page](https://denialwm.org/mobile/encryption/)
+until you set one. Where encrypting does not work on the phone, setup says
+so and asks whether to try again or go on without encryption; Settings then
+shows it in red, and [Encrypt an existing install](#encrypt-an-existing-install)
+says how to encrypt later. The [mobile security page](https://denialwm.org/mobile/encryption/)
 says how it works.
 
 ## Encryption and Android
@@ -192,7 +196,9 @@ up before you install Denial.
 
 It can go the other way too: Android or a firmware update can clear what
 Denial keeps in TrustZone, and then the PIN no longer opens your folders. A
-recovery key opens them without TrustZone. Make one once setup is done:
+recovery key opens them without TrustZone. Setup offers one, and makes none
+if you skip it; anyone who has it can open your data, so going without is a
+fair choice. To make one later:
 
 ```console
 sudo phonewave-encryption recovery-key
@@ -200,6 +206,55 @@ sudo phonewave-encryption recovery-key
 
 It prints 48 digits: write them down and keep them off the phone. When the
 PIN no longer works, `sudo phonewave-encryption recover` takes them, over SSH.
+
+## Encrypt an existing install {#encrypt-an-existing-install}
+
+A phone installed before encryption was on, or set up without it, keeps
+your home and Android's data plain, and Settings says so in red under Lock
+screen and security. Encrypting them moves them, over SSH:
+
+1. Check the space. The move copies each folder before it deletes the
+   original, so the phone needs as much free space as the two folders hold:
+
+   ```console
+   sudo du -sh /home/YOU /var/lib/droidloom/users/$(id -u)
+   df -h /
+   ```
+
+2. On an install from before 2026-12-19, add `inlinecrypt` to the options of
+   `/` in `/etc/fstab` and restart, so the phone's own crypto engine does the
+   work. Then give the filesystem what encryption needs:
+
+   ```console
+   sudo tune2fs -O encrypt,stable_inodes $(findmnt -no SOURCE /)
+   ```
+
+3. Set up the key, unless `sudo phonewave-encryption status` already says
+   it is set up. It asks for your lock PIN twice (nothing for none), then
+   whether you want a recovery key:
+
+   ```console
+   sudo phonewave-encryption setup
+   ```
+
+4. Move the folders under the key. Run it from `/`, with no other session
+   open in your home: it stops Denial and Android while it copies, checks
+   every file, and keeps each original beside it as `.plain`.
+
+   ```console
+   cd /
+   sudo phonewave-encryption migrate /home/YOU /var/lib/droidloom/users/$(id -u)
+   ```
+
+5. Once the phone starts as before and your files are there, delete the
+   plain copies:
+
+   ```console
+   sudo phonewave-encryption finish /home/YOU /var/lib/droidloom/users/$(id -u)
+   ```
+
+   Until then, `sudo phonewave-encryption rollback FOLDER` puts an original
+   back.
 
 ## Updating
 
