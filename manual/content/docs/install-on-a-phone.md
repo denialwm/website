@@ -186,8 +186,8 @@ setup warns that the PIN alone keeps the key and asks before it encrypts.
 Where encrypting does not work, setup says so and asks whether to try again
 or go on without encryption; Settings then
 shows it in red, and [Encrypt an existing install](#encrypt-an-existing-install)
-says how to encrypt later. The [mobile security page](https://denialwm.org/mobile/encryption/)
-says how it works.
+says how to encrypt later. The [encryption page](https://denialwm.org/mobile/encryption/)
+lists exactly what is protected and how strongly.
 
 ## Encryption and Android
 

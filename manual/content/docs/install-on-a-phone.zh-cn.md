@@ -167,8 +167,8 @@ PIN 才会连接 Wi-Fi；在此之前收到的短信会加密保存，输入 PIN
 解锁，直到你设置 PIN。如果 Denial 不支持这台手机的 TrustZone，设置向导会在加密
 前提醒你只有 PIN 保管密钥，并征求你的同意。如果加密无法工作，设置向导会告诉你，
 并询问是重试还是不加密继续；之后设置会用红色提示这一点，[加密现有安装](#encrypt-an-existing-install)
-介绍了之后如何加密。[移动端安全页面](https://denialwm.org/zh-cn/mobile/encryption/)
-介绍了它的工作方式。
+介绍了之后如何加密。[加密页面](https://denialwm.org/zh-cn/mobile/encryption/)
+详细列出了保护哪些内容以及强度如何。
 
 ## 加密与 Android {#encryption-and-android}
 
