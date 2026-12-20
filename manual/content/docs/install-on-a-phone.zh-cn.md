@@ -24,7 +24,7 @@ Android 也可能失去它的加密数据：安装前请先阅读[加密与 Andr
 | Xiaomi Redmi Note 11 Pro+ 5G | [pissarro-boot-28.zip](https://packages.denialwm.org/images/boot/pissarro/pissarro-boot-28.zip) | `V816.0.15.0.TKTEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi 11T Pro | [vili-boot-56.zip](https://packages.denialwm.org/images/boot/vili/vili-boot-56.zip) | `V14.0.18.0.TKDEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | Lenovo Idea Tab Pro | [tb373fu-boot-165.zip](https://packages.denialwm.org/images/boot/tb373fu/tb373fu-boot-165.zip) | `TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.057_ST_260311` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
-| OnePlus Pad 3 | [erhai-boot-157.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-157.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
+| OnePlus Pad 3 | [erhai-boot-164.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-164.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 | Motorola Edge 40 Pro | [rtwo-boot-aa414231-b24b025.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231-b24b025.zip) | `W1TRS36H.56-13-1-4` | 是 | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
 
