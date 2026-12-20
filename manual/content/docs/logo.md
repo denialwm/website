@@ -2,6 +2,7 @@
 title: Logo and name
 weight: 100
 prev: droidloom
+next: how-denial-is-run
 ---
 
 The Denial logo, its files and the rules for using it are on the website:

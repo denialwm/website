@@ -2,6 +2,7 @@
 title: 标志与名称
 weight: 100
 prev: droidloom
+next: how-denial-is-run
 ---
 
 Denial 标志、相关文件和使用规则都在网站上：
