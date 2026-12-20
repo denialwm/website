@@ -19,7 +19,7 @@ before you install.
 
 | Device | Boot image | Tested with stock firmware | Bootloader fastboot writes `boot` and `init_boot` | Maintainer |
 | --- | --- | --- | :---: | --- |
-| RedMagic 11 Pro | [nx809j-boot-509.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-509.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | No | [Doctor Logix](https://github.com/doctorlogix) |
+| RedMagic 11 Pro | [nx809j-boot-578.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-578.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | No | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 4 | [iceland-boot-538.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-538.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
@@ -175,6 +175,10 @@ when setup ends.
 
 Your account can use `sudo` with its password.
 
+On the RedMagic 11 Pro, boot image 578 needs a newer system than the one in
+denial-mobile-2026.12.06: the modem, the sensors and the fingerprint reader
+start once `sudo pacman -Syu` has run and the phone has restarted.
+
 Your home and Android's data are encrypted from the first start, as on any
 phone, with the lock PIN: after a restart the phone shows only the time and a
 PIN pad until you type it. The phone's own data goes under the same key: Wi-Fi
@@ -299,7 +303,8 @@ instead of the install screen.
 
 On the RedMagic 11 Pro, call echo cancellation needs the FastRPC audio
 service and boot image 399, or 406 and newer (405 leaves it out); the shoulder
-triggers and the RGB lights need boot image 406. Run `sudo pacman -Syu` first,
+triggers and the RGB lights need boot image 406; since the updates of
+December 16, the fingerprint reader needs boot image 578. Run `sudo pacman -Syu` first,
 then update the boot image as described above.
 
 ## Starting over

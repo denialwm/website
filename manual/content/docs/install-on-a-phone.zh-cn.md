@@ -16,7 +16,7 @@ Android 也可能失去它的加密数据：安装前请先阅读[加密与 Andr
 
 | 设备 | boot 镜像 | 测试所用的原厂固件 | bootloader 的 fastboot 能否写入 `boot` 和 `init_boot` | 维护者 |
 | --- | --- | --- | :---: | --- |
-| RedMagic 11 Pro | [nx809j-boot-509.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-509.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | 否 | [Doctor Logix](https://github.com/doctorlogix) |
+| RedMagic 11 Pro | [nx809j-boot-578.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-578.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | 否 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 4 | [iceland-boot-538.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-538.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
@@ -160,6 +160,9 @@ fastboot reboot
 
 你的账户可以用自己的密码执行 `sudo`。
 
+在 RedMagic 11 Pro 上，578 版 boot 镜像需要比 denial-mobile-2026.12.06 更新的
+系统：运行 `sudo pacman -Syu` 并重启手机后，调制解调器、传感器和指纹识别才会启动。
+
 和任何手机一样，你的主目录和 Android 的数据从首次启动起就用锁屏 PIN 加密：重启后，
 在你输入 PIN 之前，手机只显示时间和 PIN 键盘。手机自己的数据也在同一把密钥之下：
 Wi-Fi 网络、蓝牙配对、指纹、短信、通话记录和系统日志。所以重启后，手机要等你输入
@@ -271,7 +274,8 @@ fastboot reboot
 `fastboot flash boot boot.img` 刷入，而不是在安装界面刷入。
 
 RedMagic 11 Pro 的通话回声消除需要 FastRPC 音频服务和 399 版或 406 及更新版本的
-boot 镜像（405 版不含回声消除）；肩键和 RGB 灯需要 406 版 boot 镜像。先运行
+boot 镜像（405 版不含回声消除）；肩键和 RGB 灯需要 406 版 boot 镜像；自 12 月 16 日
+的更新起，指纹识别需要 578 版 boot 镜像。先运行
 `sudo pacman -Syu`，再按上述步骤更新 boot 镜像。
 
 ## 重新安装
