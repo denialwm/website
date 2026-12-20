@@ -114,6 +114,7 @@ only these:
 | `fastboot flash ssh-key KEY.pub` | stores an SSH public key for your account |
 | `fastboot flash boot boot.img` | writes the kernel, on the slot the phone started from |
 | `fastboot flash init_boot init_boot.img` | writes the installer itself, on that slot |
+| `fastboot oem restore boot` | puts back the kernel a [kernel update](#kernel-updates) replaced (`init_boot` for the startup) |
 | `fastboot reboot` | leaves the install screen |
 
 It writes nothing else: never the partition table, never the other slot.
@@ -283,9 +284,40 @@ sudo pacman -Syu
 ```
 
 That covers Denial, the apps, Droidloom and the device services. The kernel
-is the boot image: download the newer one for your device, then bring the
-phone to the install screen by holding a volume key while it starts, from the
-bootloader's logo until the screen appears. From there:
+and the startup (`init_boot`, the installer every phone shares) never update
+that way: writing them is the one change a phone may not survive, so you
+decide if and when.
+
+### Kernel updates {#kernel-updates}
+
+Open **Packages**, then **Updates**. The row with your phone's name opens its
+page: the Linux version it runs and the day it was built, the kernel and the
+startup it holds, the update when there is one, the version kept to go back
+to, and the older releases. Packages also tells you when an update is ready.
+Pick **Update**, read what it risks, enter your password, and restart when it
+is written.
+
+Packages checks every update against Denial's signed list before it writes
+anything, and keeps a copy of what the phone runs now. An update stays once
+Denial has run on it for a minute. If it does not start Denial three times in
+a row, the phone puts the kept version back by itself, and Packages says so.
+**Go back** puts the kept version back whenever you like.
+
+A kernel that does not start at all cannot be caught that way. Hold a volume
+key while the phone starts to reach the install screen, then press
+**Volume Up** twice to put back the kept kernel, or **Volume Down** twice for
+the kept startup; over USB, `fastboot oem restore boot` or `fastboot oem
+restore init_boot` does the same. If the install screen does not come up
+either, write a known good boot image from the bootloader's own fastboot. The
+RedMagic 11 Pro's bootloader cannot write boot images, so a startup that never
+runs needs EDL there; Packages warns before such an update.
+
+### By hand
+
+The boot images in the table above can also be written by hand: download the
+newer one for your device, then bring the phone to the install screen by
+holding a volume key while it starts, from the bootloader's logo until the
+screen appears. From there:
 
 ```console
 fastboot flash boot boot.img
@@ -297,15 +329,16 @@ has one, on every phone, also where the bootloader's own does not. It always wri
 started from, and refuses the other one.
 
 On the Xiaomi Redmi Note 11 Pro+ 5G, `boot` is write-protected once Linux starts,
-so write kernel updates from the bootloader's own fastboot (**Power + Volume Down**
-from power-off, or `sudo reboot bootloader`) with `fastboot flash boot boot.img`
-instead of the install screen.
+so Packages shows the command instead of writing it: write kernel updates from
+the bootloader's own fastboot (**Power + Volume Down** from power-off, or
+`sudo reboot bootloader`) with `fastboot flash boot boot.img` instead of the
+install screen.
 
 On the RedMagic 11 Pro, call echo cancellation needs the FastRPC audio
 service and boot image 399, or 406 and newer (405 leaves it out); the shoulder
 triggers and the RGB lights need boot image 406; since the updates of
 December 16, the fingerprint reader needs boot image 578. Run `sudo pacman -Syu` first,
-then update the boot image as described above.
+then update the kernel as described above.
 
 ## Starting over
 

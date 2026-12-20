@@ -102,6 +102,7 @@ Xiaomi 11T Pro 上，省略 `init_boot` 那一行。
 | `fastboot flash ssh-key KEY.pub` | 为你的账户存入一个 SSH 公钥 |
 | `fastboot flash boot boot.img` | 把内核写入手机启动所用的槽位 |
 | `fastboot flash init_boot init_boot.img` | 把安装程序自身写入该槽位 |
+| `fastboot oem restore boot` | 还原被[内核更新](#kernel-updates)替换的内核（启动程序用 `init_boot`） |
 | `fastboot reboot` | 离开安装界面 |
 
 除此之外它不写入任何东西：不改动分区表，也不改动另一个槽位。只有在这里，
@@ -256,9 +257,33 @@ sudo phonewave-encryption recovery-key
 sudo pacman -Syu
 ```
 
-这会更新 Denial、应用、Droidloom 和设备服务。内核在 boot 镜像里：下载你的设备
-的新 boot 镜像，然后在手机启动时按住任一音量键，从 bootloader 的标志出现一直
-按到安装界面出现。接着运行：
+这会更新 Denial、应用、Droidloom 和设备服务。内核和启动程序（`init_boot`，所有
+手机共用的安装程序）不会这样更新：写入它们是手机唯一可能无法挺过的更改，所以
+是否更新、何时更新由你决定。
+
+### 内核更新 {#kernel-updates}
+
+打开**软件包**，进入**更新**。带有手机名称的那一行会打开手机的页面：它运行的
+Linux 版本和构建日期、它装有的内核和启动程序、可用的更新、保留以便还原的版本，
+以及较旧的版本。有更新时，软件包也会通知你。选择**更新**，阅读它的风险说明，
+输入密码，写入完成后重启。
+
+软件包在写入任何东西之前，都会按照 Denial 签名的列表校验更新，并保留手机当前
+运行版本的副本。Denial 在新版本上运行一分钟后，更新即被保留。如果连续三次未能
+启动 Denial，手机会自动还原保留的版本，软件包也会告诉你。随时都可以用**还原**
+放回保留的版本。
+
+完全无法启动的内核无法这样捕获。手机启动时按住任一音量键进入安装界面，然后按
+两次**音量加**还原保留的内核，或按两次**音量减**还原保留的启动程序；通过 USB，
+`fastboot oem restore boot` 或 `fastboot oem restore init_boot` 效果相同。如果
+连安装界面也无法进入，请用 bootloader 自带的 fastboot 写入一个确认可用的 boot
+镜像。RedMagic 11 Pro 的 bootloader 无法写入 boot 镜像，因此启动程序完全无法运行
+时只能通过 EDL 恢复；软件包会在这类更新前提醒你。
+
+### 手动更新
+
+上表中的 boot 镜像也可以手动写入：下载你的设备的新 boot 镜像，然后在手机启动时
+按住任一音量键，从 bootloader 的标志出现一直按到安装界面出现。接着运行：
 
 ```console
 fastboot flash boot boot.img
@@ -269,14 +294,15 @@ fastboot reboot
 包括 bootloader 自身不能写入的手机。它始终写入手机启动所用的槽位，并拒绝写入另一个槽位。
 
 在 Xiaomi Redmi Note 11 Pro+ 5G 上，Linux 启动后 `boot` 分区处于写保护状态，
-因此更新内核时需要进入手机自带的 bootloader fastboot（关机状态下按住
-**电源键 + 音量减**，或在系统中执行 `sudo reboot bootloader`），使用
-`fastboot flash boot boot.img` 刷入，而不是在安装界面刷入。
+因此软件包只显示命令而不直接写入：更新内核时需要进入手机自带的 bootloader
+fastboot（关机状态下按住**电源键 + 音量减**，或在系统中执行
+`sudo reboot bootloader`），使用 `fastboot flash boot boot.img` 刷入，而不是在
+安装界面刷入。
 
 RedMagic 11 Pro 的通话回声消除需要 FastRPC 音频服务和 399 版或 406 及更新版本的
 boot 镜像（405 版不含回声消除）；肩键和 RGB 灯需要 406 版 boot 镜像；自 12 月 16 日
 的更新起，指纹识别需要 578 版 boot 镜像。先运行
-`sudo pacman -Syu`，再按上述步骤更新 boot 镜像。
+`sudo pacman -Syu`，再按上述步骤更新内核。
 
 ## 重新安装
 
