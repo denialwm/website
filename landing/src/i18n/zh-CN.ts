@@ -18,7 +18,7 @@ export const zhCN: SiteCopy = {
     encryption: {
       title: "移动加密 | Denial Mobile 用你的 PIN 保护什么",
       description:
-        "Denial Mobile 用锁屏 PIN 加密哪些内容、强度如何：你的文件、Android 应用、短信、Wi-Fi 与蓝牙密钥以及系统日志，密钥由 TrustZone 和你的 PIN 共同封装。正在 OnePlus 12R 上测试。",
+        "Denial Mobile 用锁屏 PIN 加密哪些内容、强度如何：你的文件、Android 应用、短信、Wi-Fi 与蓝牙密钥以及系统日志，密钥由 TrustZone 和你的 PIN 共同封装。正在 OnePlus 12R 和 Motorola Edge 70 上测试。",
       ogImage: "https://denialwm.org/assets/mobile-lock.webp",
     },
     droidloom: {
@@ -346,7 +346,7 @@ export const zhCN: SiteCopy = {
       eyebrow: "真机硬件能力",
       heading: "传感器、基带、肩键与灯效，统统接管。",
       note: "Denial 直接对接设备上已有的系统服务。相应的硬件就绪后，对应功能会自动出现。",
-      securityLead: "由你的 PIN 锁住，正在 OnePlus 12R 上测试。",
+      securityLead: "由你的 PIN 锁住，正在 OnePlus 12R 和 Motorola Edge 70 上测试。",
       securityBody: "你的文件、Android 应用、短信、Wi-Fi 密码和系统日志都会加密，密钥由这台手机的 TrustZone 保管。",
       securityCta: "保护哪些内容",
       items: [

@@ -74,7 +74,7 @@ const EN: EncryptionPageCopy = {
     title: "Your data, locked with ",
     accent: "your PIN.",
     lede: "After a restart, nothing personal on the phone can be read until you type your lock PIN. The key that opens it is sealed twice, by the phone's TrustZone, the secure part of the chip, and by your PIN: it opens only on this phone, and only with your PIN.",
-    status: "In testing on the OnePlus 12R.",
+    status: "In testing on the OnePlus 12R and the Motorola Edge 70.",
     protectedCta: "What is protected",
     manualCta: "Manual",
     sourceCta: "Source",
@@ -201,7 +201,7 @@ const EN: EncryptionPageCopy = {
     items: [
       {
         title: "In TrustZone",
-        copy: "The OnePlus 12R, in testing. Settings says the phone is protected by a hardware-backed key.",
+        copy: "The OnePlus 12R and the Motorola Edge 70, in testing. Settings says the phone is protected by a hardware-backed key.",
       },
       {
         title: "Under the PIN alone",
@@ -270,7 +270,7 @@ const ZH: EncryptionPageCopy = {
     title: "你的数据，由",
     accent: "你的 PIN 锁住。",
     lede: "手机重启后，在你输入锁屏 PIN 之前，手机上任何个人数据都无法读取。打开它的密钥被封装了两次：一次由手机芯片中的安全区域 TrustZone 封装，一次由你的 PIN 封装。它只能在这台手机上、且只能用你的 PIN 打开。",
-    status: "正在 OnePlus 12R 上测试。",
+    status: "正在 OnePlus 12R 和 Motorola Edge 70 上测试。",
     protectedCta: "保护哪些内容",
     manualCta: "手册",
     sourceCta: "源代码",
@@ -397,7 +397,7 @@ const ZH: EncryptionPageCopy = {
     items: [
       {
         title: "保存在 TrustZone 中",
-        copy: "OnePlus 12R，正在测试。设置中会显示这台手机受硬件密钥保护。",
+        copy: "OnePlus 12R 和 Motorola Edge 70，正在测试。设置中会显示这台手机受硬件密钥保护。",
       },
       {
         title: "仅由 PIN 保护",

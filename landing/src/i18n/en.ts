@@ -16,7 +16,7 @@ export const en = {
     encryption: {
       title: "Mobile Encryption | What Denial Mobile protects with your PIN",
       description:
-        "What Denial Mobile encrypts with your lock PIN, and how strongly: your files, Android apps, messages, Wi-Fi and Bluetooth keys and the system log, under a key sealed by TrustZone and your PIN. In testing on the OnePlus 12R.",
+        "What Denial Mobile encrypts with your lock PIN, and how strongly: your files, Android apps, messages, Wi-Fi and Bluetooth keys and the system log, under a key sealed by TrustZone and your PIN. In testing on the OnePlus 12R and the Motorola Edge 70.",
       ogImage: "https://denialwm.org/assets/mobile-lock.webp",
     },
     droidloom: {
@@ -344,7 +344,7 @@ export const en = {
       eyebrow: "Real phone hardware",
       heading: "Every sensor, radio, trigger, and LED.",
       note: "Denial talks to the system services already on the device. Each feature appears automatically when its hardware is present.",
-      securityLead: "Locked with your PIN, in testing on the OnePlus 12R.",
+      securityLead: "Locked with your PIN, in testing on the OnePlus 12R and the Motorola Edge 70.",
       securityBody: "Your files, Android apps, messages, Wi-Fi passwords and the system log are encrypted, under a key TrustZone keeps on this phone.",
       securityCta: "What is protected",
       items: [
