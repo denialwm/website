@@ -37,15 +37,15 @@ Android 也可能失去它的加密数据：安装前请先阅读[加密与 Andr
 
 | 文件 | 内容 |
 | --- | --- |
-| [denial-mobile-2026.12.06.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.06.zip)（2.4 GB） | `userdata.img`，系统；`init_boot.img`，所有手机共用的安装程序；`flash.sh`；`SHA256SUMS` |
+| [denial-mobile-2026.12.20.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.20.zip)（2.4 GB） | `userdata.img`，系统；`init_boot.img`，所有手机共用的安装程序；`flash.sh`；`SHA256SUMS` |
 | 上表中你的设备的 boot 镜像 | `boot.img`，内核；`SHA256SUMS` |
 
 每个下载旁边都有一个 `.sha256` 文件。先校验下载，解压，再校验里面的文件：
 
 ```console
-sha256sum -c denial-mobile-2026.12.06.zip.sha256
-unzip denial-mobile-2026.12.06.zip
-cd denial-mobile-2026.12.06 && sha256sum -c SHA256SUMS
+sha256sum -c denial-mobile-2026.12.20.zip.sha256
+unzip denial-mobile-2026.12.20.zip
+cd denial-mobile-2026.12.20 && sha256sum -c SHA256SUMS
 ```
 
 电脑上还需要 Android platform tools 里的 `fastboot`。
@@ -160,9 +160,6 @@ fastboot reboot
 随你的会话一起启动。
 
 你的账户可以用自己的密码执行 `sudo`。
-
-在 RedMagic 11 Pro 上，578 版 boot 镜像需要比 denial-mobile-2026.12.06 更新的
-系统：运行 `sudo pacman -Syu` 并重启手机后，调制解调器、传感器和指纹识别才会启动。
 
 和任何手机一样，你的主目录和 Android 的数据从首次启动起就用锁屏 PIN 加密：重启后，
 在你输入 PIN 之前，手机只显示时间和 PIN 键盘。手机自己的数据也在同一把密钥之下：

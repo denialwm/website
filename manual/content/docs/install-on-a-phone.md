@@ -40,16 +40,16 @@ join this table as their images are published.
 
 | File | Holds |
 | --- | --- |
-| [denial-mobile-2026.12.06.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.06.zip) (2.4 GB) | `userdata.img`, the system; `init_boot.img`, the installer every phone shares; `flash.sh`; `SHA256SUMS` |
+| [denial-mobile-2026.12.20.zip](https://packages.denialwm.org/images/denial-mobile-2026.12.20.zip) (2.4 GB) | `userdata.img`, the system; `init_boot.img`, the installer every phone shares; `flash.sh`; `SHA256SUMS` |
 | Your device's boot image, from the table above | `boot.img`, the kernel; `SHA256SUMS` |
 
 Every download has a `.sha256` file beside it. Check the download, unpack it,
 then check the files inside:
 
 ```console
-sha256sum -c denial-mobile-2026.12.06.zip.sha256
-unzip denial-mobile-2026.12.06.zip
-cd denial-mobile-2026.12.06 && sha256sum -c SHA256SUMS
+sha256sum -c denial-mobile-2026.12.20.zip.sha256
+unzip denial-mobile-2026.12.20.zip
+cd denial-mobile-2026.12.20 && sha256sum -c SHA256SUMS
 ```
 
 You also need `fastboot` on your computer, from Android's platform tools.
@@ -175,10 +175,6 @@ fingerprint where the phone has a reader. Android starts with your session
 when setup ends.
 
 Your account can use `sudo` with its password.
-
-On the RedMagic 11 Pro, boot image 578 needs a newer system than the one in
-denial-mobile-2026.12.06: the modem, the sensors and the fingerprint reader
-start once `sudo pacman -Syu` has run and the phone has restarted.
 
 Your home and Android's data are encrypted from the first start, as on any
 phone, with the lock PIN: after a restart the phone shows only the time and a
