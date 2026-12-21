@@ -22,7 +22,7 @@ before you install.
 | RedMagic 11 Pro | [nx809j-boot-578.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-578.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | No | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 4 | [iceland-boot-538.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-538.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
-| Motorola Edge 70 | [roadstr-boot-507.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-507.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
+| Motorola Edge 70 | [roadstr-boot-577.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-577.zip) | `W1WR36.39-115` | Yes | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi Redmi Note 11 Pro+ 5G | [pissarro-boot-28.zip](https://packages.denialwm.org/images/boot/pissarro/pissarro-boot-28.zip) | `V816.0.15.0.TKTEUXM` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi 11T Pro | [vili-boot-56.zip](https://packages.denialwm.org/images/boot/vili/vili-boot-56.zip) | `V14.0.18.0.TKDEUXM` | Yes, `boot` only | [Doctor Logix](https://github.com/doctorlogix) |
