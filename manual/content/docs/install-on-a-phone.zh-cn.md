@@ -17,13 +17,13 @@ Android 也可能失去它的加密数据：安装前请先阅读[加密与 Andr
 | 设备 | boot 镜像 | 测试所用的原厂固件 | bootloader 的 fastboot 能否写入 `boot` 和 `init_boot` | 维护者 |
 | --- | --- | --- | :---: | --- |
 | RedMagic 11 Pro | [nx809j-boot-578.zip](https://packages.denialwm.org/images/boot/nx809j/nx809j-boot-578.zip) | `Kaanapali.LA.1.0.r1-00850-STD.PROD-1.124266.75` | 否 | [Doctor Logix](https://github.com/doctorlogix) |
-| OnePlus Pad 4 | [iceland-boot-538.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-538.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
+| OnePlus Pad 4 | [iceland-boot-579.zip](https://packages.denialwm.org/images/boot/iceland/iceland-boot-579.zip) | `Kaanapali.LA.1.0.r1-00975-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus 12R | [aston-boot-501.zip](https://packages.denialwm.org/images/boot/aston/aston-boot-501.zip) | `Kailua.LA.1.0.r1-02022-STD.PROD-1` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | Motorola Edge 70 | [roadstr-boot-577.zip](https://packages.denialwm.org/images/boot/roadstr/roadstr-boot-577.zip) | `W1WR36.39-115` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Nord CE 2 5G | [ivan-boot-66.zip](https://packages.denialwm.org/images/boot/ivan/ivan-boot-66.zip) | `IV2201_11_A.13` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi Redmi Note 11 Pro+ 5G | [pissarro-boot-28.zip](https://packages.denialwm.org/images/boot/pissarro/pissarro-boot-28.zip) | `V816.0.15.0.TKTEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
 | Xiaomi 11T Pro | [vili-boot-56.zip](https://packages.denialwm.org/images/boot/vili/vili-boot-56.zip) | `V14.0.18.0.TKDEUXM` | 是，仅 `boot` | [Doctor Logix](https://github.com/doctorlogix) |
-| Lenovo Idea Tab Pro | [tb373fu-boot-165.zip](https://packages.denialwm.org/images/boot/tb373fu/tb373fu-boot-165.zip) | `TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.057_ST_260311` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
+| Lenovo Idea Tab Pro | [tb373fu-boot-579.zip](https://packages.denialwm.org/images/boot/tb373fu/tb373fu-boot-579.zip) | `TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.057_ST_260311` | 是 | [Doctor Logix](https://github.com/doctorlogix) |
 | OnePlus Pad 3 | [erhai-boot-164.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-164.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 | Motorola Edge 40 Pro | [rtwo-boot-aa414231-b24b025.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231-b24b025.zip) | `W1TRS36H.56-13-1-4` | 是 | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
