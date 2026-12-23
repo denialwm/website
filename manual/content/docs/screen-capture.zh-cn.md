@@ -70,8 +70,8 @@ wf-recorder -g "100,100 1280x720" -f region.mp4
 ## 浏览器、OBS 和沙盒应用
 
 Arch 软件包安装的 Portal 路由会把 ScreenCast 和 Screenshot 请求发送到
-`xdg-desktop-portal-wlr`；其他桌面 Portal 请求使用 GTK 后端。Denial 为其配置了 Zenity
-显示器选择器，它会作为普通桌面窗口打开。
+`xdg-desktop-portal-wlr`；其他桌面 Portal 请求使用 GTK 后端。选择器由 Denial
+自行绘制：它会列出屏幕和窗口，应用只能看到你选择的那一个。
 
 完整路径如下：
 

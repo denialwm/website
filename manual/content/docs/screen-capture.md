@@ -75,8 +75,8 @@ wf-recorder -g "100,100 1280x720" -f region.mp4
 
 The Arch package installs portal routing that sends ScreenCast and Screenshot
 requests to `xdg-desktop-portal-wlr`; other desktop portal requests use the
-GTK backend. Denial configures a Zenity monitor chooser for it, which opens as
-a normal desktop window.
+GTK backend. Denial draws the picker itself: it lists your screens and windows,
+and the app sees only the one you choose.
 
 The complete path is:
 
