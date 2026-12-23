@@ -9,7 +9,7 @@ Denial publishes first-party **x86-64** packages for:
 
 - Arch Linux, CachyOS, and Omarchy 4.0;
 - Debian 13 (trixie);
-- Ubuntu 24.04 LTS (noble); and
+- Ubuntu 24.04 LTS (noble) and 26.04 LTS (resolute); and
 - Fedora 44.
 
 Alpine Linux 3.24 is also supported through signed APK files attached to each
@@ -18,7 +18,9 @@ GitHub release. NixOS 26.05 has a first-party source flake and module; see the
 Void Linux has completed runtime validation but has no first-party package
 yet. Debian Forky/Sid may use the Debian
 13 `trixie` repository on a best-effort basis; that rolling target has not
-completed the validation matrix. Other derivatives of Arch, Debian, and Ubuntu
+completed the validation matrix. Ubuntu 26.04 uses the Ubuntu 24.04 packages:
+users report that they work, but it has not completed the validation matrix
+either. Other derivatives of Arch, Debian, and Ubuntu
 (for example PikaOS) use their base's repository on the same best-effort
 basis; the installer recognizes them by `ID_LIKE` in `/etc/os-release`.
 
@@ -194,10 +196,11 @@ Architectures: amd64
 Signed-By: /etc/apt/keyrings/denial.asc
 ```
 
-### Ubuntu 24.04 LTS
+### Ubuntu 24.04 and 26.04 LTS
 
 Install the key in `/etc/apt/keyrings/denial.asc` as above, then create
-`/etc/apt/sources.list.d/denial.sources` with:
+`/etc/apt/sources.list.d/denial.sources` with the following. Both releases use
+the `noble` suite:
 
 ```text
 Types: deb
@@ -320,7 +323,7 @@ Use the normal native update path:
 # Arch Linux, CachyOS, or Omarchy
 sudo pacman -Syu
 
-# Debian 13 or Ubuntu 24.04
+# Debian 13, Ubuntu 24.04 or 26.04
 sudo apt update && sudo apt upgrade
 
 # Fedora 44
@@ -335,7 +338,7 @@ Remove Denial with the matching package manager:
 # Arch Linux, CachyOS, or Omarchy
 sudo pacman -Rns denial
 
-# Debian 13 or Ubuntu 24.04
+# Debian 13, Ubuntu 24.04 or 26.04
 sudo apt remove denial
 
 # Fedora 44

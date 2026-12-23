@@ -9,14 +9,15 @@ Denial 为以下系统发布官方 **x86-64** 软件包：
 
 - Arch Linux、CachyOS 和 Omarchy 4.0；
 - Debian 13（trixie）；
-- Ubuntu 24.04 LTS（noble）；
+- Ubuntu 24.04 LTS（noble）和 26.04 LTS（resolute）；
 - Fedora 44。
 
 Alpine Linux 3.24 也已受支持，其签名 APK 文件附在每个 GitHub Release 中。NixOS 26.05
 有官方源码 flake 和模块，参见
 [NixOS 指南](https://github.com/denialwm/denial/blob/main/packaging/nixos/README.md)。
 Void Linux 已通过运行时验证，但目前尚无官方软件包。Debian Forky/Sid 可尽力使用
-Debian 13 的 `trixie` 仓库；该滚动版本尚未完成完整验证矩阵。Arch、Debian 和 Ubuntu
+Debian 13 的 `trixie` 仓库；该滚动版本尚未完成完整验证矩阵。Ubuntu 26.04 使用
+Ubuntu 24.04 的软件包：有用户反馈可正常使用，但同样尚未完成完整验证矩阵。Arch、Debian 和 Ubuntu
 的其他衍生发行版（例如 PikaOS）同样尽力使用其上游的仓库；安装程序根据
 `/etc/os-release` 中的 `ID_LIKE` 识别它们。
 
@@ -181,10 +182,10 @@ Architectures: amd64
 Signed-By: /etc/apt/keyrings/denial.asc
 ```
 
-### Ubuntu 24.04 LTS
+### Ubuntu 24.04 和 26.04 LTS
 
 按上面的方式将密钥安装到 `/etc/apt/keyrings/denial.asc`，然后创建
-`/etc/apt/sources.list.d/denial.sources`：
+`/etc/apt/sources.list.d/denial.sources`（两个版本都使用 `noble`）：
 
 ```text
 Types: deb
@@ -296,7 +297,7 @@ denialctl outputs
 # Arch Linux、CachyOS 或 Omarchy
 sudo pacman -Syu
 
-# Debian 13 或 Ubuntu 24.04
+# Debian 13、Ubuntu 24.04 或 26.04
 sudo apt update && sudo apt upgrade
 
 # Fedora 44
@@ -311,7 +312,7 @@ sudo dnf upgrade
 # Arch Linux、CachyOS 或 Omarchy
 sudo pacman -Rns denial
 
-# Debian 13 或 Ubuntu 24.04
+# Debian 13、Ubuntu 24.04 或 26.04
 sudo apt remove denial
 
 # Fedora 44
