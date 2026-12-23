@@ -103,8 +103,8 @@ Flutter 只渲染当前事务已授权的输出。
 
 ## 合成器边界上的 Impeller
 
-Denial 的 Flutter 引擎是 Slimpeller 构建：它运行 Impeller GLES，不编译 Skia 的 Ganesh
-与 Graphite 渲染器。固定版本的 Flutter 分支将
+Denial 的 Flutter 引擎是 Slimpeller 构建：不编译 Skia 的 Ganesh 与 Graphite 渲染器。在 Vulkan
+无法打开的 GPU 上，它运行 Impeller GLES。在这条路径上，固定版本的 Flutter 分支将
 Impeller 接入合成器拥有的输出 backing store，而不是另一个桌面提供的窗口。该集成
 处理精确 FBO 选择、无可用目标的帧、已有缓冲区损伤、外部纹理生命周期、原生栅栏、
 打包深度/模板存储及桌面背景效果。
@@ -126,7 +126,7 @@ Impeller 接入合成器拥有的输出 backing store，而不是另一个桌面
 嵌入式 Dart 也不会启动辅助进程。Flutter 把经过验证的操作和交互几何信息发回 Rust。
 
 外部客户端使用另一个带版本的 Unix 控制套接字。合成器验证请求，通过文档修订号避免
-设置更新丢失，并把已接受工作排入事件循环。实时显示更改是原生事务：在十秒确认回滚
+设置更新丢失，并把已接受工作排入事件循环。实时显示更改是原生事务：在十五秒确认回滚
 期间，上一个 DRM 与 Flutter 状态会保持可用。
 
 ## Bundle 兼容性与自定义桌面外壳

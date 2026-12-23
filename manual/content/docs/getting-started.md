@@ -5,33 +5,36 @@ prev: /docs
 next: using-denial
 ---
 
-Denial publishes first-party **x86-64** packages for:
+Denial publishes first-party **x86-64** and **ARM64** packages for:
 
-- Arch Linux, CachyOS, and Omarchy 4.0;
+- Arch Linux, Arch Linux ARM, CachyOS, and Omarchy 4.0;
 - Debian 13 (trixie);
 - Ubuntu 24.04 LTS (noble) and 26.04 LTS (resolute); and
-- Fedora 44.
+- Fedora 44 and 45.
 
-Alpine Linux 3.24 is also supported through signed APK files attached to each
-GitHub release. NixOS 26.05 has a first-party source flake and module; see the
-[NixOS guide](https://github.com/denialwm/denial/blob/main/packaging/nixos/README.md).
-Void Linux has completed runtime validation but has no first-party package
-yet. Debian Forky/Sid may use the Debian
-13 `trixie` repository on a best-effort basis; that rolling target has not
-completed the validation matrix. Ubuntu 26.04 uses the Ubuntu 24.04 packages:
-users report that they work, but it has not completed the validation matrix
-either. Other derivatives of Arch, Debian, and Ubuntu
-(for example PikaOS) use their base's repository on the same best-effort
-basis; the installer recognizes them by `ID_LIKE` in `/etc/os-release`.
+Alpine Linux 3.24 is also supported through signed x86-64 APK files attached to
+each GitHub release. NixOS 26.05 has a first-party source flake and module; see
+the [NixOS
+guide](https://github.com/denialwm/denial/blob/main/packaging/nixos/README.md).
+Void Linux has completed runtime validation but has no first-party package yet.
+Debian Forky/Sid may use the Debian 13 `trixie` repository on a best-effort
+basis; that rolling target has not completed the validation matrix. Ubuntu 26.04
+uses the Ubuntu 24.04 packages: users report that they work, but it has not
+completed the validation matrix either. Neither has Fedora 45: the packages
+install there, but a session is not validated yet. Other derivatives of Arch,
+Debian, and Ubuntu (for example PikaOS) use their base's repository on the same
+best-effort basis; the installer recognizes them by `ID_LIKE` in
+`/etc/os-release`.
 
 | Architecture | Working | Binaries available |
 | --- | :---: | :---: |
 | x86-64 | ✅ | ✅ |
-| ARM64 (AArch64) | ✅ | ❌ |
+| ARM64 (AArch64) | ✅ | ✅ |
 
-ARM64 is fully supported, but first-party ARM64 binaries are not published
-yet. Build Denial from source on ARM64 instead of using the repository setup
-below.
+The Pacman, APT, and DNF repositories carry both architectures, and the
+installer below sets up the one your machine has. The Alpine APKs and the NixOS
+flake are x86-64 only. To put Denial on a phone or tablet, see
+[Install on a phone](../install-on-a-phone/).
 
 The native package installs the compositor, its matching Flutter engine, the
 embedded shell, the standalone Settings application, Xwayland support,
@@ -99,7 +102,7 @@ version=X.Y.Z
 release="https://github.com/denialwm/denial/releases/download/v$version"
 
 doas apk add gnupg
-curl -fLO https://denialwm.github.io/denial/denial-repo-key.asc
+curl -fLO https://packages.denialwm.org/denial-repo-key.asc
 curl -fLO "$release/denial-flutter-engine-$version-r1.apk"
 curl -fLO "$release/denial-flutter-engine-$version-r1.apk.sig"
 curl -fLO "$release/denial-$version-r1.apk"
@@ -142,7 +145,7 @@ curl \
   --show-error \
   --location \
   --output "$key_tmp/denial-repo-key.asc" \
-  https://denialwm.github.io/denial/denial-repo-key.asc
+  https://packages.denialwm.org/denial-repo-key.asc
 
 downloaded_fingerprint="$(
   gpg --batch --show-keys --with-colons --fingerprint \
@@ -168,7 +171,7 @@ Add the following section after the official repositories in
 ```ini
 [denial]
 SigLevel = Required TrustedOnly
-Server = https://denialwm.github.io/denial/$arch
+Server = https://packages.denialwm.org/arch/$arch
 ```
 
 `Required TrustedOnly` makes Pacman require a trusted signature for both the
@@ -189,12 +192,14 @@ Create `/etc/apt/sources.list.d/denial.sources` with:
 
 ```text
 Types: deb
-URIs: https://denialwm.github.io/denial/apt
+URIs: https://packages.denialwm.org/apt
 Suites: trixie
 Components: main
 Architectures: amd64
 Signed-By: /etc/apt/keyrings/denial.asc
 ```
+
+On ARM64, write `arm64` in place of `amd64`.
 
 ### Ubuntu 24.04 and 26.04 LTS
 
@@ -204,17 +209,19 @@ the `noble` suite:
 
 ```text
 Types: deb
-URIs: https://denialwm.github.io/denial/apt
+URIs: https://packages.denialwm.org/apt
 Suites: noble
 Components: main
 Architectures: amd64
 Signed-By: /etc/apt/keyrings/denial.asc
 ```
 
+On ARM64, write `arm64` in place of `amd64` here too.
+
 `Signed-By` limits trust in this key to the Denial repository. APT verifies
 the signed `InRelease` metadata before accepting its package checksums.
 
-### Fedora 44
+### Fedora 44 and 45
 
 Install and import the verified key:
 
@@ -230,7 +237,7 @@ Create `/etc/yum.repos.d/denial.repo` with:
 ```ini
 [denial]
 name=Denial public beta
-baseurl=https://denialwm.github.io/denial/rpm/fedora/$releasever/$basearch
+baseurl=https://packages.denialwm.org/rpm/fedora/$releasever/$basearch
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
@@ -261,9 +268,8 @@ Log out, select **Denial** in your display manager, and sign in. SDDM is
 supported, but any display manager that exposes the installed Wayland session
 entry can start it.
 
-The desktop renders with Denial's compositor-integrated Impeller GLES backend.
-The packaged engine is Impeller-only; it contains no Skia renderer to fall back
-to.
+Denial renders the desktop with Vulkan. On a GPU Vulkan cannot open it uses
+OpenGL ES instead. See [Architecture](../architecture/) for how.
 
 The standard display-manager session starts unlocked. This is intentional:
 the display manager has already authenticated you, so immediately showing
@@ -326,7 +332,7 @@ sudo pacman -Syu
 # Debian 13, Ubuntu 24.04 or 26.04
 sudo apt update && sudo apt upgrade
 
-# Fedora 44
+# Fedora 44 or 45
 sudo dnf upgrade
 
 # Alpine Linux 3.24: repeat the signed direct-download procedure above
@@ -341,7 +347,7 @@ sudo pacman -Rns denial
 # Debian 13, Ubuntu 24.04 or 26.04
 sudo apt remove denial
 
-# Fedora 44
+# Fedora 44 or 45
 sudo dnf remove denial
 
 # Alpine Linux 3.24

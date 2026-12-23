@@ -5,7 +5,7 @@ next: getting-started
 
 Denial is a Flutter-native Wayland compositor for supported x86-64 and ARM64
 Linux systems. Its reference desktop is rendered by a directly embedded,
-compositor-integrated Flutter Impeller pipeline. It is not a Flutter window
+compositor-integrated Flutter and Vulkan pipeline. It is not a Flutter window
 running inside somebody else's compositor. This manual covers installation,
 everyday use, configuration, system integration, and development.
 

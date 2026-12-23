@@ -10,7 +10,9 @@ The source tree contains three runtime components:
 - the Rust compositor, control client, and portal in `compositor/`;
 - the embedded Flutter shell in `dart_shell/`, composed from the plugins in
   `plugins/`;
-- the standalone Flutter Settings application in `settings_app/`.
+- Settings, a GPUI application whose source is in
+  [denial-apps](https://github.com/denialwm/denial-apps); the build fetches the
+  commit that `settings/SOURCE_LOCK.json` names.
 
 They are built and versioned together.
 
@@ -19,8 +21,11 @@ They are built and versioned together.
 Denial supports source builds on x86-64 and ARM64. The commands and output
 paths below describe the current turnkey x86-64 reference build on an Arch
 development host. ARM64 uses the same locked Denial, Flutter, and Skia sources
-with an architecture-matched Flutter engine and shell bundle; first-party
-ARM64 packages are not published yet.
+with an architecture-matched Flutter engine and shell bundle. On an x86-64
+machine, `DENIAL_TARGET_ARCH=aarch64` cross-builds it; see
+[Building Denial](https://github.com/denialwm/denial/blob/main/docs/BUILDING.md).
+To install Denial without building it, use the
+[published packages](../getting-started/), which cover both architectures.
 
 Bootstrap the pinned toolchain and Rust dependencies once:
 
@@ -44,7 +49,7 @@ The main x86-64 reference outputs are:
 | Native control client | `$XDG_CACHE_HOME/denial/pc-build/rust/release/denialctl` |
 | Denial portal | `$XDG_CACHE_HOME/denial/pc-build/rust/release/denial-portal` |
 | Flutter release bundle | `dart_shell/build/linux/x64/release/bundle` |
-| Settings release bundle | `settings_app/build/linux/x64/release/bundle` |
+| Settings | the path `tools/denial-settings path` prints |
 
 The bootstrap is networked. Later builds reuse the pinned cache. Run
 `tools/denial-pc doctor` rather than guessing which Smithay, DRM, GBM, EGL,
@@ -56,7 +61,7 @@ arguments forwarded to `flutter test`:
 ```sh
 tools/denial-pc settings
 tools/denial-pc flutter-test
-tools/denial-pc flutter-test test/settings/settings_application_test.dart
+tools/denial-pc flutter-test test/platform/denial_wire_test.dart
 ```
 
 The current coupled generation is Flutter 3.50.3 and Dart 3.14.3. The exact

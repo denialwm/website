@@ -66,14 +66,15 @@ and reports remaining attempts. Unlocking the SIM never authenticates the
 Denial session, and device authentication does not dismiss a blocking SIM
 prompt. PUK recovery and multi-SIM management remain outside this interface.
 
-Fingerprint unlock needs a lock PIN, set in **Settings → Lock screen**. If
-fprintd reports a reader and an enrolled finger and a PIN is set, verification
-starts automatically whenever the native session gate is locked, including a
-`--start-locked` session. Password unlock remains available. The Fingerprint
-Settings page appears only when a reader is present, and it asks for the lock
+Fingerprint unlock needs a lock PIN, set in **Settings → Lock screen and
+security**. If fprintd reports a reader and an enrolled finger and a PIN is set,
+verification starts automatically whenever the native session gate is locked,
+including a `--start-locked` session. Password unlock remains available. That
+page shows Fingerprint only when a reader is present, and it asks for the lock
 PIN before listing or enrolling fingers.
 
-Phonewave's `steinerd` provides automatic rotation for built-in panels.
+Phonewave's `steinerd`, or `iio-sensor-proxy` where `steinerd` is absent,
+provides automatic rotation for built-in panels.
 Phonewave's `hapticd` can provide optional bounded tap and fingerprint-rejection
 feedback.
 

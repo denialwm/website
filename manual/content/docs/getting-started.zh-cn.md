@@ -5,29 +5,31 @@ prev: /docs
 next: using-denial
 ---
 
-Denial 为以下系统发布官方 **x86-64** 软件包：
+Denial 为以下系统发布官方 **x86-64** 和 **ARM64** 软件包：
 
-- Arch Linux、CachyOS 和 Omarchy 4.0；
+- Arch Linux、Arch Linux ARM、CachyOS 和 Omarchy 4.0；
 - Debian 13（trixie）；
 - Ubuntu 24.04 LTS（noble）和 26.04 LTS（resolute）；
-- Fedora 44。
+- Fedora 44 和 45。
 
-Alpine Linux 3.24 也已受支持，其签名 APK 文件附在每个 GitHub Release 中。NixOS 26.05
+Alpine Linux 3.24 也已受支持，其签名的 x86-64 APK 文件附在每个 GitHub Release 中。NixOS 26.05
 有官方源码 flake 和模块，参见
 [NixOS 指南](https://github.com/denialwm/denial/blob/main/packaging/nixos/README.md)。
 Void Linux 已通过运行时验证，但目前尚无官方软件包。Debian Forky/Sid 可尽力使用
 Debian 13 的 `trixie` 仓库；该滚动版本尚未完成完整验证矩阵。Ubuntu 26.04 使用
-Ubuntu 24.04 的软件包：有用户反馈可正常使用，但同样尚未完成完整验证矩阵。Arch、Debian 和 Ubuntu
+Ubuntu 24.04 的软件包：有用户反馈可正常使用，但同样尚未完成完整验证矩阵。Fedora 45 也是如此：
+软件包可以安装，但会话尚未验证。Arch、Debian 和 Ubuntu
 的其他衍生发行版（例如 PikaOS）同样尽力使用其上游的仓库；安装程序根据
 `/etc/os-release` 中的 `ID_LIKE` 识别它们。
 
 | 架构 | 可正常运行 | 提供二进制软件包 |
 | --- | :---: | :---: |
 | x86-64 | ✅ | ✅ |
-| ARM64（AArch64） | ✅ | ❌ |
+| ARM64（AArch64） | ✅ | ✅ |
 
-ARM64 已得到完整支持，但尚未发布官方 ARM64 二进制软件包。ARM64 用户应从源代码构建
-Denial，而不是使用下方的软件仓库配置流程。
+Pacman、APT 和 DNF 软件仓库同时提供两种架构，下方的安装程序会按你的机器配置对应的架构。
+Alpine 的 APK 和 NixOS flake 仅支持 x86-64。要把 Denial 装到手机或平板上，请参阅
+[安装到手机](../install-on-a-phone/)。
 
 原生软件包会安装合成器、匹配的 Flutter 引擎、嵌入式桌面外壳、独立 Settings 应用、
 Xwayland 支持、会话集成以及桌面 Portal。
@@ -88,7 +90,7 @@ version=X.Y.Z
 release="https://github.com/denialwm/denial/releases/download/v$version"
 
 doas apk add gnupg
-curl -fLO https://denialwm.github.io/denial/denial-repo-key.asc
+curl -fLO https://packages.denialwm.org/denial-repo-key.asc
 curl -fLO "$release/denial-flutter-engine-$version-r1.apk"
 curl -fLO "$release/denial-flutter-engine-$version-r1.apk.sig"
 curl -fLO "$release/denial-$version-r1.apk"
@@ -130,7 +132,7 @@ curl \
   --show-error \
   --location \
   --output "$key_tmp/denial-repo-key.asc" \
-  https://denialwm.github.io/denial/denial-repo-key.asc
+  https://packages.denialwm.org/denial-repo-key.asc
 
 downloaded_fingerprint="$(
   gpg --batch --show-keys --with-colons --fingerprint \
@@ -155,7 +157,7 @@ sudo pacman-key --lsign-key "$key_fingerprint"
 ```ini
 [denial]
 SigLevel = Required TrustedOnly
-Server = https://denialwm.github.io/denial/$arch
+Server = https://packages.denialwm.org/arch/$arch
 ```
 
 `Required TrustedOnly` 会要求 Pacman 验证软件仓库数据库和每个软件包的可信签名。
@@ -175,12 +177,14 @@ sudo install -m 0644 \
 
 ```text
 Types: deb
-URIs: https://denialwm.github.io/denial/apt
+URIs: https://packages.denialwm.org/apt
 Suites: trixie
 Components: main
 Architectures: amd64
 Signed-By: /etc/apt/keyrings/denial.asc
 ```
+
+在 ARM64 上，请把 `amd64` 换成 `arm64`。
 
 ### Ubuntu 24.04 和 26.04 LTS
 
@@ -189,17 +193,19 @@ Signed-By: /etc/apt/keyrings/denial.asc
 
 ```text
 Types: deb
-URIs: https://denialwm.github.io/denial/apt
+URIs: https://packages.denialwm.org/apt
 Suites: noble
 Components: main
 Architectures: amd64
 Signed-By: /etc/apt/keyrings/denial.asc
 ```
 
+在 ARM64 上，这里同样把 `amd64` 换成 `arm64`。
+
 `Signed-By` 将该密钥的信任范围限制在 Denial 软件仓库。APT 会先验证已签名的
 `InRelease` 元数据，再接受其中的软件包校验和。
 
-### Fedora 44
+### Fedora 44 和 45
 
 安装并导入已验证的密钥：
 
@@ -215,7 +221,7 @@ sudo rpmkeys --import /etc/pki/rpm-gpg/RPM-GPG-KEY-denial
 ```ini
 [denial]
 name=Denial public beta
-baseurl=https://denialwm.github.io/denial/rpm/fedora/$releasever/$basearch
+baseurl=https://packages.denialwm.org/rpm/fedora/$releasever/$basearch
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
@@ -243,8 +249,8 @@ Xwayland，但不会启动另一个合成器。
 退出登录，在显示管理器中选择 **Denial**，然后登录。Denial 支持 SDDM；任何能显示已安装
 Wayland 会话条目的显示管理器也都可以启动它。
 
-桌面使用 Denial 与合成器集成的 Impeller GLES 后端渲染。软件包中的引擎只包含
-Impeller，没有可供回退的 Skia 渲染器。
+Denial 使用 Vulkan 渲染桌面；在 Vulkan 无法打开的 GPU 上则改用 OpenGL ES。原理见
+[架构](../architecture/)。
 
 标准显示管理器会话启动时不会锁定。这是有意为之：显示管理器已经验证了你的身份，
 因此立刻显示 Denial 锁屏通常只会要求重复输入一次密码。
@@ -300,7 +306,7 @@ sudo pacman -Syu
 # Debian 13、Ubuntu 24.04 或 26.04
 sudo apt update && sudo apt upgrade
 
-# Fedora 44
+# Fedora 44 或 45
 sudo dnf upgrade
 
 # Alpine Linux 3.24：重复上面的签名直接下载流程
@@ -315,7 +321,7 @@ sudo pacman -Rns denial
 # Debian 13、Ubuntu 24.04 或 26.04
 sudo apt remove denial
 
-# Fedora 44
+# Fedora 44 或 45
 sudo dnf remove denial
 
 # Alpine Linux 3.24

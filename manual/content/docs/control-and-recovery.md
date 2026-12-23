@@ -22,7 +22,7 @@ Commands return a nonzero status when an action is rejected or fails.
 Diagnostics go to standard error when JSON output is selected. `denialctl`
 does not arrange outputs; use the standalone Settings application to arrange
 displays, choose modes and scaling, or enable adaptive sync. Display changes
-are tested live and automatically roll back unless confirmed within ten
+are tested live and automatically roll back unless confirmed within fifteen
 seconds.
 
 ## Control socket
@@ -62,10 +62,10 @@ normal save workflow.
 
 ## Recover an output layout
 
-The Displays page has the safest recovery path: an unconfirmed change returns
-to the last working configuration after ten seconds. If a manually edited
-layout prevents a usable login, stop the Denial session and preserve the file
-under another name:
+The Display configuration page has the safest recovery path: an unconfirmed
+change returns to the last working configuration after fifteen seconds. If a
+manually edited layout prevents a usable login, stop the Denial session and
+preserve the file under another name:
 
 ```sh
 mv ~/.config/denial/outputs.conf ~/.config/denial/outputs.conf.bak

@@ -5,35 +5,52 @@ prev: install-on-a-phone
 next: system-services
 ---
 
-Denial Settings is a standalone Flutter Wayland application. It sends typed
-requests over the private control socket; `deniald` validates hardware and
-persistent state and remains the sole authority that writes configuration.
-Most changes apply to the running session.
+Denial Settings is a Wayland application of its own, built with GPUI and drawn
+with Vulkan. Desktops and phones run the same program. It sends typed requests
+over the private control socket; `deniald` validates hardware and persistent
+state and remains the sole authority that writes configuration. Most changes
+apply to the running session.
 
 ## Settings pages
 
 | Page | What it controls |
 | --- | --- |
-| You | Display name and profile photo |
-| Appearance | Dark, light, or no-preference colour scheme; wallpaper or custom accent; cursor theme and physical size; shape, glass, opacity, blur, and focused-window treatment |
-| Language | Live shell and Settings language |
-| Keyboard | XKB layouts, variants, options, repeat delay, and repeat rate |
-| Mouse & touchpad | Pointer and finger-scroll speed, tap to click, and natural scrolling; shown when suitable hardware exists |
-| Shortcuts | Compositor actions, applications, programs, shell commands, and touchpad gestures |
-| App environment | Default and per-desktop-entry variables for applications Denial launches |
-| Animations | Animation speed, panel motion, lock motion, and close effect |
-| Desktop layout | Stacking, tiling, or scrolling layout; monitor-local workspaces; system bar; ordinary and maximized spacing |
-| Overlays | Launcher, dashboard, notification, and system-HUD placement and size |
-| Lock screen | Lock PIN, wallpaper, dimming, blur, clock scale, status visibility, and notification privacy |
-| Fingerprint | Enrollment for the session user after entering the lock PIN; shown when fprintd reports a device |
-| Permissions | Ask, Always allow, or Never allow for applications that request Denial's keyboard shortcuts |
-| Audio | Default output selection, volume, mute, and application streams |
-| Displays & video | Primary display, arrangement, mode, refresh, rotation, scale, VRR, and brightness |
-| Network | Wi-Fi state, scanning, connections, and saved profiles |
+| Wi-Fi | State, scanning, connections, and saved passwords |
+| Mobile network | Mobile data, SIM, and network |
 | Bluetooth | Adapter state, discovery, pairing, trust, and connected devices |
-| Power | Idle lock, display-off and suspend policy, suspend mode, power profiles, battery information, and supported charge limits |
-| Developer | Flutter shell workspace, runtime, and live-development controls |
-| About | Project identity and credits |
+| Display | Brightness, dark or light appearance, night light, display timeout, and always-on display |
+| Display configuration | Primary display, arrangement, resolution, refresh rate, scale, rotation, and variable refresh rate |
+| Colour | White balance, saturation, contrast, and look tables for each display |
+| Shortcuts | Compositor actions, applications, programs, shell commands, and touchpad gestures |
+| Physical input | Keyboard layouts and repeat, mouse, and touchpad |
+| Desktop layout | Stacking, dwindle tiling, or scrolling layout; monitor-local workspaces; system bar; clipboard tray; and spacing |
+| Desktop overlays | Launcher, dashboard, notification, and system-HUD placement and size |
+| Monitor | On a phone with a monitor plugged in: the monitor's scale, windows, and wallpaper |
+| Sound and vibration | Volume, ringtone, and vibration |
+| Notifications | Do not disturb, lock-screen previews, waking the screen, and UnifiedPush |
+| Power | Idle lock, display-off and sleep timeouts, suspend mode, and the power button |
+| Battery | Level, health, and supported charge limits |
+| Lights | The device's own lights |
+| Storage | Used and free space |
+| You | Account name, display name, and profile photo |
+| Wallpaper and style | Wallpaper, accent, application theming, glass and blur, windows, cursor theme and size, motion, and lock-screen look |
+| Lock screen and security | Lock PIN, fingerprints, and the lock delay |
+| Privacy | Camera and microphone access, and showing letters while typing a password |
+| Location | GPS and the applications that may use it |
+| Application environment | Variables for every application Denial launches, or for one |
+| Permissions | Ask, always allow, or never allow applications that request Denial's keyboard shortcuts |
+| Remote control | Automation protocols and the applications that may control the desktop |
+| Apps | Installed applications and default applications |
+| Android (Droidloom) | Android applications, through [Droidloom](../droidloom/) |
+| Language and keyboard | Shell and Settings language, and the on-screen keyboard |
+| Date and time | Time zone, 24-hour clock, and weather |
+| Plugins | The plugins your desktop is built from; needs `denial-plugin-manager` |
+| Developer | Flutter shell workspace, builds, and recovery; shown when there is something to develop with |
+| About Denial | Support and credits |
+| About phone | Name, model, and versions |
+
+Wi-Fi, Mobile network, Bluetooth, Monitor, Lights, Plugins, and Developer are
+listed only where their hardware or software is present.
 
 Preferences live in:
 
@@ -54,21 +71,22 @@ Shortcut bindings are stored separately in
 
 ## Live display configuration
 
-Open **Settings → Displays & video** to:
+Open **Settings → Display configuration** to:
 
 - drag monitors into logical desktop positions;
 - select the primary display, or let Denial choose the enabled output with the
   highest refresh rate;
 - select resolution and refresh rate;
-- set a 50–600% scale from the UI, including fractional values;
-- rotate a display by 90°, 180°, or 270°;
-- enable VRR when the connector supports adaptive sync; and
-- control brightness through an associated kernel backlight or DDC/CI display.
+- set the scale, from 25% to 800%, including fractional values;
+- rotate a display by 90°, 180°, or 270°; and
+- enable the variable refresh rate when the connector supports adaptive sync.
+
+Brightness is on the **Display** page, through the kernel backlight or DDC/CI.
 
 Denial submits the complete output state as one transaction, validates it with
-DRM/KMS before replacing live state, and presents a ten-second confirmation.
-Choose **Keep changes** to persist it or **Revert now** to roll back. If the
-dialog is not confirmed, the previous configuration is restored automatically.
+DRM/KMS before replacing live state, and asks whether to keep it.
+Choose **Keep** within fifteen seconds to persist it. Otherwise the previous
+configuration is restored automatically.
 Failed renderer replacement or modesetting also returns to the retained
 working output and Flutter resources.
 
@@ -80,8 +98,7 @@ $XDG_CONFIG_HOME/denial/outputs.conf
 
 The packaged template is copied on first login and an existing user file is
 never replaced. Settings rewrites only its connector directives and preserves
-unrelated comments and shell-layout entries. If persistence is unavailable,
-Settings clearly labels the change as session-only.
+unrelated comments and shell-layout entries.
 
 ### Manual output file
 
@@ -126,7 +143,8 @@ maximize_padding=10
 Prefer the transactional Settings UI. If manual edits prevent a usable login,
 follow [Recover an output layout](/docs/control-and-recovery/#recover-an-output-layout).
 
-When Phonewave's `steinerd` exposes an accelerometer, Denial can automatically
+When Phonewave's `steinerd` or `iio-sensor-proxy` exposes an accelerometer,
+Denial can automatically
 rotate built-in `DSI-*`, `eDP-*`, and `LVDS-*` panels. The configured transform
 describes the fixed mounting orientation; sensor rotation is temporary and is
 not written to `outputs.conf`.
@@ -168,13 +186,14 @@ QT_QPA_PLATFORMTHEME=xdgdesktopportal
 An inherited value or an explicit entry in `/etc/denial/session.conf` wins.
 Denial does not rewrite KDE configuration or force a widget style.
 
-Cursor selection follows the XCursor theme search path. Appearance can choose
+Cursor selection follows the XCursor theme search path. **Wallpaper and style**
+can choose
 an imported theme and its physical size; animated cursors and client-provided
 Wayland cursor surfaces retain their own hotspot and frame timing.
 
 ## Application environment and autostart
 
-**Settings → App environment** defines literal variables for all processes
+**Settings → Application environment** defines literal variables for all processes
 launched by Denial and optional deltas keyed by desktop-file ID. A rule can set
 a value, preserve an empty string, or hide an inherited variable. Changes
 affect subsequent launcher and shortcut starts without restarting Denial.

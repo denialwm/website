@@ -26,7 +26,7 @@ run.
 | Power profiles | power-profiles-daemon | Power saver, balanced, and performance profiles when available |
 | AMD tuning | LACT | Optional low, automatic, and high performance presets |
 | Authentication | PAM and optional fprintd | Password unlock, optional lock PIN, automatic fingerprint verification, and enrollment |
-| Orientation | Phonewave's steinerd | Automatic rotation for built-in panels |
+| Orientation | Phonewave's steinerd, or iio-sensor-proxy | Automatic rotation for built-in panels |
 | Haptics | Phonewave's hapticd | Optional bounded tap and fingerprint-rejection feedback |
 | Appearance | Denial Settings portal | Standard colour-scheme and accent-color values for applications |
 | Permissions | Denial Access portal | Permission questions from sandboxed applications in Denial's own dialog |
@@ -36,9 +36,10 @@ run.
 
 Denial is a native PulseAudio-protocol client. It works with PipeWire through
 `pipewire-pulse`, a PulseAudio server, or another compatible socket. The
-dashboard can choose the default output, while Audio settings controls master
-volume and individual playback streams. Hardware volume keys use the same
-native connection and do not depend on application focus.
+dashboard chooses the default output and controls the volume, also for single
+applications; **Settings → Sound and vibration** has the volume too. Hardware
+volume keys use the same native connection and do not depend on application
+focus.
 
 On a typical PipeWire Arch system:
 
@@ -108,7 +109,8 @@ presets for the first supported AMD GPU. Both are optional.
 
 ## Fingerprint authentication
 
-Fingerprint unlock needs a lock PIN. **Settings → Lock screen** sets one: a
+Fingerprint unlock needs a lock PIN. **Settings → Lock screen and
+security** sets one: a
 new PIN has six digits, and Settings asks for the account password to set the
 first PIN or to turn PIN unlock off. The password always stays available next
 to the PIN, and a PIN unlock still passes PAM account policy.
@@ -119,7 +121,7 @@ including a `--start-locked` session. A successful match still passes PAM
 account validation, wakes Denial-blanked outputs, and resets idle deadlines.
 Reader failure or missing enrollment leaves password authentication available.
 
-The Fingerprint Settings page appears only when a reader is present. It asks
+That page shows Fingerprint only when a reader is present. It asks
 for the lock PIN before listing or enrolling fingers. The helper accepts only
 those bounded operations for the current user, never places a PIN in process
 arguments, releases the reader when the page closes, and ends after five

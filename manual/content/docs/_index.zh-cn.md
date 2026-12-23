@@ -4,7 +4,7 @@ next: getting-started
 ---
 
 Denial 是一款面向受支持 x86-64 和 ARM64 Linux 系统的 Flutter 原生 Wayland 合成器。
-它的参考桌面由直接嵌入、与合成器集成的 Flutter Impeller 管线渲染，而不是在其他
+它的参考桌面由直接嵌入、与合成器集成的 Flutter 与 Vulkan 管线渲染，而不是在其他
 合成器中运行的 Flutter 窗口。
 本手册涵盖安装、日常使用、配置、系统集成和开发。
 

@@ -24,7 +24,7 @@ Denial 使用标准 Linux 服务与协议，而不维护平行的设备数据库
 | 电源配置 | power-profiles-daemon | 可用时提供省电、平衡与性能配置 |
 | AMD 调优 | LACT | 可选的低、自动与高性能预设 |
 | 认证 | PAM 与可选 fprintd | 密码解锁、可选锁屏 PIN、自动指纹验证与录入 |
-| 方向 | Phonewave 的 steinerd | 内置面板自动旋转 |
+| 方向 | Phonewave 的 steinerd，或 iio-sensor-proxy | 内置面板自动旋转 |
 | 触觉 | Phonewave 的 hapticd | 可选且有界的轻触与指纹拒绝反馈 |
 | 外观 | Denial Settings Portal | 向应用提供标准配色与强调色值 |
 | 权限 | Denial Access Portal | 在 Denial 自己的对话框中显示沙盒应用的权限请求 |
@@ -33,8 +33,8 @@ Denial 使用标准 Linux 服务与协议，而不维护平行的设备数据库
 ## 音频
 
 Denial 是原生 PulseAudio 协议客户端，可通过 `pipewire-pulse` 使用 PipeWire，也可连接
-PulseAudio 服务器或其他兼容套接字。仪表板可选择默认输出；音频设置控制主音量与各应用
-播放流。硬件音量键使用同一原生连接，不依赖应用焦点。
+PulseAudio 服务器或其他兼容套接字。仪表板可选择默认输出，并控制主音量与各应用
+的音量；**Settings → 声音和振动** 也可以调整音量。硬件音量键使用同一原生连接，不依赖应用焦点。
 
 典型的 Arch PipeWire 系统可安装：
 
@@ -91,7 +91,7 @@ sudo systemctl enable --now bluetooth
 
 ## 指纹认证
 
-指纹解锁需要锁屏 PIN。**Settings → 锁屏** 可以设置 PIN：新 PIN 为六位数字，设置第一个
+指纹解锁需要锁屏 PIN。**Settings → 锁屏和安全** 可以设置 PIN：新 PIN 为六位数字，设置第一个
 PIN 或关闭 PIN 解锁时 Settings 会要求输入账户密码。密码始终可在 PIN 旁边使用，PIN 解锁
 仍需通过 PAM 账户策略。
 
@@ -99,7 +99,7 @@ PIN 或关闭 PIN 解锁时 Settings 会要求输入账户密码。密码始终�
 开始验证，包括 `--start-locked` 会话。匹配成功仍需通过 PAM 账户验证，会唤醒 Denial 关闭的输出并
 重置空闲期限。读卡器失败或没有录入时，密码认证仍然可用。
 
-只有读卡器存在时，Settings 才显示指纹页面。列出或录入手指前会要求输入锁屏 PIN。
+只有读卡器存在时，该页面才显示指纹选项。列出或录入手指前会要求输入锁屏 PIN。
 辅助进程只接受当前用户的这些有限操作，不会把 PIN 放入进程参数，页面关闭时释放设备，
 五分钟后结束。在 Arch 上安装 `fprintd` 和 `sudo` 即可启用该流程。
 

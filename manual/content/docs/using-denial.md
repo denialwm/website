@@ -76,6 +76,8 @@ The current defaults include:
 | `Super+Ctrl+Left/Right/Up/Down` | Swap a managed window in that direction |
 | `Super+Minus` / `Super+Equal` | Make the focused window narrower / wider |
 | `Super+Shift+Minus` / `Super+Shift+Equal` | Make the focused window shorter / taller |
+| `Super+R` | Set the focused window to the next preset width: ⅓, ½, ⅔ |
+| `Super` + mouse wheel up/down | Scroll the scrolling layout |
 | `Super+Alt+Left/Right` | Switch to the previous or next workspace |
 | `Super+Alt+Shift+Left/Right` | Move the focused window to the adjacent workspace |
 | `Super+1` … `Super+9` | Switch directly to a workspace |
@@ -136,13 +138,14 @@ notification history, quick settings, a status bar, mobile wallpaper controls,
 an on-screen keyboard, rotation controls, and edge gestures. Cellular status,
 mobile data, SIM PIN handling, fingerprint presentation, wake gestures, and
 haptic feedback appear only when their corresponding hardware and system
-services are available. The public packages still target x86-64 PCs; mobile
-deployments currently use architecture-matched source builds.
+services are available. Phones and
+tablets run it from one image: see [Install on a phone](../install-on-a-phone/).
 
 ## Locking and ending the session
 
 `Super+L` closes the native security gate and shows the Flutter lock screen.
-Password authentication uses PAM. **Settings → Lock screen** can add a
+Password authentication uses PAM. **Settings → Lock screen and
+security** can add a
 six-digit lock PIN; the password stays available next to it. Fingerprint
 unlock needs a lock PIN: when fprintd is installed, the user has an enrolled
 finger, and a PIN is set, verification starts automatically while locked.

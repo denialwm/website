@@ -140,13 +140,13 @@ software cursor.
 
 ## Impeller at the compositor boundary
 
-Denial's Flutter engine is a Slimpeller build: it runs Impeller GLES, and
-Skia's Ganesh and Graphite renderers are not compiled in. The locked Flutter
-fork integrates Impeller with compositor-owned output backing stores
-rather than a window supplied by another desktop. It handles exact FBO
-selection, frames with no available target, existing-buffer damage, external
-texture lifetime, native fences, packed depth/stencil storage, and desktop
-backdrop effects.
+Denial's Flutter engine is a Slimpeller build: Skia's Ganesh and Graphite
+renderers are not compiled in. Where Vulkan cannot open the GPU, it runs
+Impeller GLES. For that path the locked Flutter fork integrates Impeller with
+compositor-owned output backing stores rather than a window supplied by another
+desktop. It handles exact FBO selection, frames with no available target,
+existing-buffer damage, external texture lifetime, native fences, packed
+depth/stencil storage, and desktop backdrop effects.
 
 ## Input and surface ownership
 
@@ -175,7 +175,7 @@ External clients use a separate versioned Unix control socket. The compositor
 validates requests, checks document revisions to prevent lost settings
 updates, and queues accepted work on its event loop. Live display changes are
 native transactions: the previous DRM and Flutter state remains available for
-the ten-second confirmation rollback.
+the fifteen-second confirmation rollback.
 
 ## Bundle compatibility and custom shells
 

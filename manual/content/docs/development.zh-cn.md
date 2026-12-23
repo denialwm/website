@@ -9,7 +9,9 @@ next: droidloom
 
 - `compositor/` 中的 Rust 合成器、控制客户端与 Portal；
 - `dart_shell/` 中的嵌入式 Flutter 桌面外壳，由 `plugins/` 中的插件组成；
-- `settings_app/` 中的独立 Flutter Settings 应用。
+- Settings：一个 GPUI 应用，源码位于
+  [denial-apps](https://github.com/denialwm/denial-apps)；构建时会获取
+  `settings/SOURCE_LOCK.json` 指定的提交。
 
 三者一起构建并使用同一个版本。
 
@@ -17,8 +19,10 @@ next: droidloom
 
 Denial 支持从源码构建 x86-64 和 ARM64 版本。下方命令和输出路径描述的是当前在 Arch
 开发主机上的一键式 x86-64 参考构建。ARM64 使用相同的固定版本 Denial、Flutter 和
-Skia 源码，并搭配架构匹配的 Flutter 引擎与桌面外壳 bundle；目前尚未发布官方 ARM64
-软件包。
+Skia 源码，并搭配架构匹配的 Flutter 引擎与桌面外壳 bundle。在 x86-64 机器上，
+`DENIAL_TARGET_ARCH=aarch64` 可以交叉构建，参见
+[Building Denial](https://github.com/denialwm/denial/blob/main/docs/BUILDING.md)。
+如果只想安装 Denial，请使用[已发布的软件包](../getting-started/)，两种架构都有。
 
 先为固定版本的工具链和 Rust 依赖执行一次引导：
 
@@ -42,7 +46,7 @@ tools/denial-pc test
 | 原生控制客户端 | `$XDG_CACHE_HOME/denial/pc-build/rust/release/denialctl` |
 | Denial Portal | `$XDG_CACHE_HOME/denial/pc-build/rust/release/denial-portal` |
 | Flutter 发布 bundle | `dart_shell/build/linux/x64/release/bundle` |
-| Settings 发布 bundle | `settings_app/build/linux/x64/release/bundle` |
+| Settings | `tools/denial-settings path` 输出的路径 |
 
 引导过程需要网络。后续构建会复用固定版本的缓存。请运行 `tools/denial-pc doctor`，不要
 猜测缺少的是哪一个 Smithay、DRM、GBM、EGL、libinput、udev 或 Xwayland 开发依赖。
@@ -53,7 +57,7 @@ tools/denial-pc test
 ```sh
 tools/denial-pc settings
 tools/denial-pc flutter-test
-tools/denial-pc flutter-test test/settings/settings_application_test.dart
+tools/denial-pc flutter-test test/platform/denial_wire_test.dart
 ```
 
 当前耦合世代为 Flutter 3.50.3 与 Dart 3.14.3。精确的 Flutter、Skia、引擎与 ABI
