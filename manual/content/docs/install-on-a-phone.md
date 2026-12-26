@@ -86,6 +86,16 @@ Where it does not, as on the RedMagic 11 Pro, they have to be written with
 the vendor's own flashing method. That is needed once: later kernels go in
 through Denial's installer (see [Updating](#updating)).
 
+{{< callout type="warning" >}}
+**Lenovo Idea Tab Pro (TB373FU):** some unlock guides replace the bootloader
+partition `lk` with the one from the Chinese model, TB375FC. After unlocking,
+put the TB373FU's own stock `lk` back before you write anything else. With the
+Chinese one left in place the tablet reaches fastboot but starts no system: it
+says "The current system is not compatible with the hardware" and powers off.
+Use only an `lk` made for the TB373FU, best the one from the firmware your
+tablet runs: with a wrong one it may not reach fastboot again.
+{{< /callout >}}
+
 The phone needs its stock firmware in place. The kernel loads the modem,
 audio and sensor firmware from the phone's stock partitions; the table names
 the stock release each boot image was tested with. With other firmware the
