@@ -138,7 +138,7 @@ export const DEVICES: DeviceEntry[] = [
     fingerprint: "yes",
     mobileData: "yes",
     modem: "untested",
-    displayOut: "untested",
+    displayOut: "yes",
     credit: { name: "Doctor Logix", url: "https://github.com/doctorlogix" },
   },
   {
