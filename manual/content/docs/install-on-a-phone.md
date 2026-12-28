@@ -30,7 +30,7 @@ before you install.
 | OnePlus Pad 3 | [erhai-boot-165.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-165.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | Yes, `boot` only | [noswad](https://github.com/TheNoswad) |
 | Motorola Edge 40 Pro | [rtwo-boot-aa414231-b24b025.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231-b24b025.zip) | `W1TRS36H.56-13-1-4` | Yes | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
-| Motorola Moto G42 | [hawao-boot-1.zip](https://packages.denialwm.org/images/boot/hawao/hawao-boot-1.zip) | `T2SES33.73-23-2-15` | Yes, `boot` only | [polhdez](https://github.com/polhdez) |
+| Motorola Moto G42 | [hawao-boot-1.zip](https://packages.denialwm.org/images/boot/hawao/hawao-boot-1.zip) | `T2SES33.73-23-2-15` | Yes, `boot` only | [absurd_thewired](https://github.com/polhdez) |
 
 The maintainer brought the device to Linux Perpetua and looks after its boot image.
 
