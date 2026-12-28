@@ -30,6 +30,7 @@ before you install.
 | OnePlus Pad 3 | [erhai-boot-165.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-165.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | Yes | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | Yes, `boot` only | [noswad](https://github.com/TheNoswad) |
 | Motorola Edge 40 Pro | [rtwo-boot-aa414231-b24b025.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231-b24b025.zip) | `W1TRS36H.56-13-1-4` | Yes | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
+| Motorola Moto G42 | [hawao-boot-1.zip](https://packages.denialwm.org/images/boot/hawao/hawao-boot-1.zip) | `T2SES33.73-23-2-15` | Yes, `boot` only | [polhdez](https://github.com/polhdez) |
 
 The maintainer brought the device to Linux Perpetua and looks after its boot image.
 
@@ -62,9 +63,10 @@ Two things are yours to do, and this guide does not cover them:
 2. Write `boot.img` to `boot` and `init_boot.img` to `init_boot`, on the
    active slot.
 
-The Google Pixel 6, OnePlus Nord CE 2 5G, Xiaomi Redmi Note 11 Pro+ 5G and
-Xiaomi 11T Pro have no `init_boot` partition. Their `boot.img` already carries
-the installer, so write only `boot.img` and skip `init_boot.img`.
+The Google Pixel 6, OnePlus Nord CE 2 5G, Xiaomi Redmi Note 11 Pro+ 5G,
+Xiaomi 11T Pro and Motorola Moto G42 have no `init_boot` partition. Their
+`boot.img` already carries the installer, so write only `boot.img` and skip
+`init_boot.img`.
 
 Where a phone's own bootloader accepts both from fastboot, the table above
 says so, and the commands are:
@@ -75,8 +77,8 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-On the Google Pixel 6, OnePlus Nord CE 2 5G, Xiaomi Redmi Note 11 Pro+ 5G and
-Xiaomi 11T Pro, leave out the `init_boot` line.
+On the Google Pixel 6, OnePlus Nord CE 2 5G, Xiaomi Redmi Note 11 Pro+ 5G,
+Xiaomi 11T Pro and Motorola Moto G42, leave out the `init_boot` line.
 
 Without a slot in the name, `fastboot` writes the active slot, the one the
 phone starts from. Name the other one (`boot_a`, `boot_b`) only if that is

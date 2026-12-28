@@ -27,6 +27,7 @@ Android 也可能失去它的加密数据：安装前请先阅读[加密与 Andr
 | OnePlus Pad 3 | [erhai-boot-165.zip](https://packages.denialwm.org/images/boot/erhai/erhai-boot-165.zip) | `Pakala.LA.1.0.r1-01218-STD.PROD-1` | 是 | [amenyxia](https://github.com/amenyxia) |
 | Google Pixel 6 | [oriole-boot-ec255f09.zip](https://packages.denialwm.org/images/boot/oriole/oriole-boot-ec255f09.zip) | `CP1A.260405.005` | 是，仅 `boot` | [noswad](https://github.com/TheNoswad) |
 | Motorola Edge 40 Pro | [rtwo-boot-aa414231-b24b025.zip](https://packages.denialwm.org/images/boot/rtwo/rtwo-boot-aa414231-b24b025.zip) | `W1TRS36H.56-13-1-4` | 是 | [noneuclidianliquid](https://github.com/kriscrossapplesauce2004) |
+| Motorola Moto G42 | [hawao-boot-1.zip](https://packages.denialwm.org/images/boot/hawao/hawao-boot-1.zip) | `T2SES33.73-23-2-15` | 是，仅 `boot` | [polhdez](https://github.com/polhdez) |
 
 维护者把该设备带到 Linux Perpetua，并负责它的 boot 镜像。
 
@@ -58,8 +59,8 @@ cd denial-mobile-2026.12.20 && sha256sum -c SHA256SUMS
 2. 把 `boot.img` 写入当前活动槽位的 `boot`，把 `init_boot.img` 写入它的
    `init_boot`。
 
-Google Pixel 6、OnePlus Nord CE 2 5G、Xiaomi Redmi Note 11 Pro+ 5G 和
-Xiaomi 11T Pro 没有 `init_boot` 分区。它们的 `boot.img` 已经包含安装程序，
+Google Pixel 6、OnePlus Nord CE 2 5G、Xiaomi Redmi Note 11 Pro+ 5G、
+Xiaomi 11T Pro 和 Motorola Moto G42 没有 `init_boot` 分区。它们的 `boot.img` 已经包含安装程序，
 所以只写入 `boot.img`，不需要 `init_boot.img`。
 
 如果手机自带的 bootloader 能通过 fastboot 写入这两个分区，上表会注明，命令是：
@@ -70,8 +71,8 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-在 Google Pixel 6、OnePlus Nord CE 2 5G、Xiaomi Redmi Note 11 Pro+ 5G 和
-Xiaomi 11T Pro 上，省略 `init_boot` 那一行。
+在 Google Pixel 6、OnePlus Nord CE 2 5G、Xiaomi Redmi Note 11 Pro+ 5G、
+Xiaomi 11T Pro 和 Motorola Moto G42 上，省略 `init_boot` 那一行。
 
 名称里不带槽位时，`fastboot` 写入当前活动槽位，也就是手机启动所用的那个。只有
 想把 Denial 装到另一个槽位时，才需要写明（`boot_a`、`boot_b`）。
