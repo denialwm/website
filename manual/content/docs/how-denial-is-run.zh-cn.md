@@ -13,9 +13,10 @@ Denial 和 Droidloom 的每个决定都经过我：做什么、怎么做、长�
 这是有意为之。只有当一个人把握全局时，桌面才会像一个完整的产品，
 而这种一致性正是大家喜欢它的重要原因。
 
-所以核心部分不设共同维护者，这是设计使然；Denial 也不接受拉取请求。
-[CONTRIBUTING.md](https://github.com/denialwm/denial/blob/HEAD/CONTRIBUTING.md)
-说明了原因，以及可以怎样帮忙。
+所以核心部分不设共同维护者，这是设计使然；Denial 和 Droidloom 也都不接受拉取请求。
+[Denial](https://github.com/denialwm/denial/blob/HEAD/CONTRIBUTING.md) 和
+[Droidloom](https://github.com/denialwm/droidloom/blob/HEAD/CONTRIBUTING.md)
+的贡献说明解释了原因，以及可以怎样帮忙。
 
 ## 项目开放的地方
 

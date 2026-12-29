@@ -14,9 +14,11 @@ how it works, how it looks, and what stays out. That is on purpose. A desktop
 feels like one product when one person holds the whole picture, and that
 consistency is a big part of why people like it.
 
-So the core has no co-maintainers, by design, and Denial takes no pull
-requests. [CONTRIBUTING.md](https://github.com/denialwm/denial/blob/HEAD/CONTRIBUTING.md)
-says why, and how to help instead.
+So the core has no co-maintainers, by design, and neither Denial nor Droidloom
+takes pull requests. The contributing pages of
+[Denial](https://github.com/denialwm/denial/blob/HEAD/CONTRIBUTING.md) and
+[Droidloom](https://github.com/denialwm/droidloom/blob/HEAD/CONTRIBUTING.md)
+say why, and how to help instead.
 
 ## Where the project is open
 
