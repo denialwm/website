@@ -33,7 +33,8 @@ Linux Perpetua 的[贡献指南](https://github.com/denialwm/linux-perpetua/blob
 有些请求出于原则会被婉拒：
 
 - 属于另一个桌面的协议和集成，例如 KDE 或 GNOME 自己的。
-  Denial 遵循不绑定特定桌面的标准：wayland-protocols、freedesktop 规范和门户（portal）。
+  Denial 遵循不绑定特定桌面的标准（wayland-protocols、freedesktop 规范和门户），
+  只在尚无标准的地方添加自己的扩展。
 - 已有标准工具做得很好的功能。
 
 ## 没有承诺

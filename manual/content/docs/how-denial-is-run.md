@@ -37,8 +37,9 @@ going. A declined idea can still be a good idea for another project.
 Some requests are declined on principle:
 
 - protocols and integrations that belong to another desktop, such as KDE's
-  or GNOME's own. Denial follows desktop-neutral standards:
-  wayland-protocols, freedesktop specifications and portals.
+  or GNOME's own. Denial follows desktop-neutral standards (wayland-protocols,
+  freedesktop specifications and portals), and adds its own extensions only
+  where no standard exists yet.
 - features that a standard tool already does well.
 
 ## No promises
