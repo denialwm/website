@@ -58,7 +58,8 @@ NetworkManager 与 ModemManager 都可用时，或使用
 优先读取它。“移动数据”磁贴更改 NetworkManager 的全局 WWAN 状态或 dmail 的数据状态，
 不会创建 APN 或运营商配置。主 SIM PIN 提示接受 4–8 位数字并显示剩余次数。它与
 设备解锁相互独立：解锁 SIM 不会认证 Denial 会话，设备认证也不会关闭阻塞的 SIM 提示。
-PUK 恢复和多 SIM 管理不在该界面范围内。
+PUK 恢复不在该界面范围内。dmail 同时使用两张 SIM 卡时，可在 **Settings → 移动网络** 中分别
+选择用于移动数据、通话和新对话的 SIM 卡。
 
 ## 蓝牙
 

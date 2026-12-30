@@ -36,7 +36,7 @@ fullscreen windows cover both.
 Choose a window layout in **Settings → Desktop layout**:
 
 - **Stacking** lets windows overlap and preserves freely positioned geometry.
-- **Tiling** uses a dynamic dwindle tree. Directional focus, swaps, edge
+- **Dwindle** tiles windows in a dynamic tree. Directional focus, swaps, edge
   resizing, and drag previews remain compositor operations; transient windows
   float.
 - **Scrolling** arranges full-height columns in a horizontal strip. Focus
@@ -115,9 +115,9 @@ locked; still treat the history as sensitive data.
 Notifications appear in the shell and stay in notification history until you
 close them or their application withdraws them; only transient notifications
 expire. Related notifications are grouped. Activating one runs its default
-action, or opens the window or application it names. Do Not Disturb suppresses ordinary banners, while critical alerts may
-still appear; lock-screen previews can show full content, the application only,
-or nothing.
+action, or opens the window or application it names. Do Not Disturb suppresses
+ordinary banners, while critical alerts may still appear. The lock screen shows
+all notifications or none, as set in **Settings → Notifications**.
 
 Applications exposing MPRIS appear in the system bar. The media popup provides
 metadata, artwork, and previous, play/pause, and next actions. Tray items can

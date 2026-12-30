@@ -68,8 +68,9 @@ data tile changes NetworkManager's global WWAN state, or dmail's data state; it
 does not create an APN or carrier profile. A primary SIM PIN prompt accepts
 4–8 digits and reports remaining attempts. It is separate from device unlock:
 unlocking the SIM never authenticates the Denial session, and device
-authentication does not dismiss a blocking SIM prompt. PUK recovery and
-multi-SIM management remain outside this interface.
+authentication does not dismiss a blocking SIM prompt. PUK recovery remains
+outside this interface. When dmail runs two SIMs, **Settings → Mobile network**
+chooses which one is for mobile data, calls, and new conversations.
 
 ## Bluetooth
 

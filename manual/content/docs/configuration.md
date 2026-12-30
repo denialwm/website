@@ -11,46 +11,51 @@ over the private control socket; `deniald` validates hardware and persistent
 state and remains the sole authority that writes configuration. Most changes
 apply to the running session.
 
+**Search settings** at the top of the list finds a page or a single setting by
+name.
+
 ## Settings pages
 
 | Page | What it controls |
 | --- | --- |
 | Wi-Fi | State, scanning, connections, and saved passwords |
-| Mobile network | Mobile data, SIM, and network |
+| Mobile network | Mobile data, preferred network, and the SIM cards |
 | Bluetooth | Adapter state, discovery, pairing, trust, and connected devices |
-| Display | Brightness, dark or light appearance, night light, display timeout, and always-on display |
-| Display configuration | Primary display, arrangement, resolution, refresh rate, scale, rotation, and variable refresh rate |
-| Colour | White balance, saturation, contrast, and look tables for each display |
+| Display | Brightness, dark or light appearance, screen timeout, app size, night light, and always-on display; on a phone also the [home screen and gesture pills](../mobile-and-tablets/#settings-for-a-phone) |
+| Display configuration | Primary display, arrangement, resolution, refresh rate, scale, rotation, variable refresh rate, and colour profile; Input Deck, which turns a touch display into a keyboard and touchpad for the other displays |
+| Colour | White balance, saturation, contrast, and look tables, for the whole screen or for one application |
 | Shortcuts | Compositor actions, applications, programs, shell commands, and touchpad gestures |
 | Physical input | Keyboard layouts and repeat, mouse, and touchpad |
-| Desktop layout | Stacking, dwindle tiling, or scrolling layout; monitor-local workspaces; system bar; clipboard tray; and spacing |
-| Desktop overlays | Launcher, dashboard, notification, and system-HUD placement and size |
-| Monitor | On a phone with a monitor plugged in: the monitor's scale, windows, and wallpaper |
-| Sound and vibration | Volume, ringtone, and vibration |
+| Desktop layout | Stacking, dwindle, or scrolling windows; snapping to screen edges; monitor-local workspaces; system bar; clipboard tray; and spacing |
+| Desktop overlays | Launcher, dashboard, notification, and system HUD placement and size |
+| Monitor | On a phone with a monitor plugged in: the monitor's scale, windows, and wallpaper, and whether the phone's own screen stays on |
+| Sound and vibration | Volumes, ringtone and other tones, and vibration, the keyboard's too |
 | Notifications | Do not disturb, lock-screen previews, waking the screen, and UnifiedPush |
-| Power | Idle lock, display-off and sleep timeouts, suspend mode, and the power button |
-| Battery | Level, health, and supported charge limits |
-| Lights | The device's own lights |
-| Storage | Used and free space |
+| Power | Idle lock; display-off and sleep timeouts, separate on battery; suspend mode; and the power button |
+| Battery | Level and health; where the hardware can, a charge limit and bypass charging, which runs the device from the charger and leaves the battery alone |
+| Lights | The colours of the device's own lights, and whether they go dark with the screen |
+| Storage | Used and free space, and what uses it |
 | You | Account name, display name, and profile photo |
 | Wallpaper and style | Wallpaper, accent, application theming, glass and blur, windows, cursor theme and size, motion, and lock-screen look |
-| Lock screen and security | Lock PIN, fingerprints, and the lock delay |
-| Privacy | Camera and microphone access, and showing letters while typing a password |
-| Location | GPS and the applications that may use it |
+| Lock screen and security | Lock PIN, fingerprints, the lock delay, always-on display, and the lock screen's shortcuts |
+| Privacy | Camera, microphone, and password letters; shown, but not available yet |
+| Location | GPS, Wi-Fi location, and the applications that may use your location |
 | Application environment | Variables for every application Denial launches, or for one |
 | Permissions | Ask, always allow, or never allow applications that request Denial's keyboard shortcuts |
 | Remote control | Automation protocols and the applications that may control the desktop |
 | Apps | Installed applications and default applications |
 | Android (Droidloom) | Android applications, through [Droidloom](../droidloom/) |
-| Language and keyboard | Shell and Settings language, and the on-screen keyboard |
-| Date and time | Time zone, 24-hour clock, and weather |
-| Plugins | The plugins your desktop is built from; needs `denial-plugin-manager` |
+| Language and keyboard | Shell and Settings language, and the [on-screen keyboard](../mobile-and-tablets/#on-screen-keyboard): layouts, suggestions, corrections, and size |
+| Date and time | Time and time zone, 24-hour clock, country, temperature unit, and weather |
+| Plugins | The options of the plugins you run; with `denial-plugin-manager`, also which plugins your desktop is built from |
 | Developer | Flutter shell workspace, builds, and recovery; shown when there is something to develop with |
 | About Denial | Support and credits |
 | About phone | Name, model, and versions |
 
 Wi-Fi, Mobile network, Bluetooth, Monitor, Lights, Plugins, and Developer are
-listed only where their hardware or software is present.
+listed only where their hardware or software is present. Within a page, too,
+Settings leaves out what your device cannot do. **Hotspot** is listed but
+faint: it does not work yet.
 
 Preferences live in:
 
@@ -59,10 +64,15 @@ $XDG_CONFIG_HOME/denial/settings.json
 ```
 
 or `~/.config/denial/settings.json` when `XDG_CONFIG_HOME` is unset. The file
-is versioned, migrated, revision-checked, and atomically replaced with mode
-`0600` by `deniald`. Use Settings instead of editing it while Denial is
-running; concurrent external changes are rejected instead of overwriting a
-newer revision.
+is versioned, migrated, and atomically replaced with mode `0600` by `deniald`.
+It holds only what differs from the defaults, so a setting you never changed
+follows Denial's default. An administrator can give everyone other defaults in
+`/etc/xdg/denial/settings.json`, which takes the same keys.
+
+Settings is the easier way to change it. When you edit the file by hand, a
+valid change applies as soon as you save it. Denial ignores an invalid one and
+keeps the settings in use, but saves no further changes until the file is
+valid again.
 
 Keyboard and shortcut candidates are compiled or validated before they become
 live. A failed update leaves both the active state and saved file unchanged.
@@ -171,11 +181,11 @@ Accepted values are `fractional` and `integer`.
 
 ## Appearance and application themes
 
-The colour-scheme preference changes Denial's complete semantic palette. The
-resolved scheme and accent are also published through the standard desktop
-Settings portal, so portal-aware applications can follow the shell. **No
-preference** keeps Denial's dark fallback while allowing applications to make
-their own choice.
+The colour-scheme preference, **Settings → Display → Appearance**, changes
+Denial's complete semantic palette. The resolved scheme and accent are also
+published through the standard desktop Settings portal, so portal-aware
+applications can follow the shell. **No preference** keeps Denial's dark
+fallback while allowing applications to make their own choice.
 
 The launcher defaults Qt applications to the portal-backed theme provider:
 
