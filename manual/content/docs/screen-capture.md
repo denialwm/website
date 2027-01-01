@@ -78,6 +78,10 @@ requests to `xdg-desktop-portal-wlr`; other desktop portal requests use the
 GTK backend. Denial draws the picker itself: it lists your screens and windows,
 and the app sees only the one you choose.
 
+Use `xdg-desktop-portal-wlr` 0.9.0 or newer. With older versions screen sharing
+can stop by itself, for example when an application records two screens at once.
+Check yours with `pacman -Q xdg-desktop-portal-wlr`.
+
 The complete path is:
 
 ```text

@@ -73,6 +73,9 @@ Arch 软件包安装的 Portal 路由会把 ScreenCast 和 Screenshot 请求发�
 `xdg-desktop-portal-wlr`；其他桌面 Portal 请求使用 GTK 后端。选择器由 Denial
 自行绘制：它会列出屏幕和窗口，应用只能看到你选择的那一个。
 
+请使用 `xdg-desktop-portal-wlr` 0.9.0 或更高版本。旧版本的屏幕共享可能会自行中断，
+例如在应用同时录制两个屏幕时。可用 `pacman -Q xdg-desktop-portal-wlr` 查看已安装的版本。
+
 完整路径如下：
 
 ```text
